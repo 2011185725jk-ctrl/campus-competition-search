@@ -76,7 +76,7 @@ function search(){
   tab==='saved'&&!saved.size?'点击结果中的「☆ 收藏」，即可在此生成分享链接。':'未找到匹配资料。试试缩短关键词、清空筛选，或到下方专题查阅原名单。');
  if(/申报书|商业计划书/.test(q))$('status').textContent=(found.length?'以下仅为相关条目。':'')+'暂未核实到挑战杯或国创赛完整申报书、商业计划书。可搜索「夏小满」看路演稿节选，或按学校查名单。';
  $('missing').hidden=found.length>0;
- if(/申报书|商业计划书/.test(q))add($('status'),'a',' 查看原件与访问说明 →',{href:'originals/'});
+ if(/申报书|商业计划书/.test(q)||(!found.length&&/ppt|路演|答辩/i.test(q)))add($('status'),'a',' 查看原件与访问说明 →',{href:'originals/'});
  $('batch').hidden=!found.length||tab!=='saved'&&!selection;
  $('share').hidden=found.length>24;
  tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===tab)));

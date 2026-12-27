@@ -28,6 +28,8 @@ for(const width of [1360,390,320]){
   const result=await page.locator('#list').innerText();
   assert(result.includes(title),query+' '+result.slice(0,110));
  }
+ await q.fill('纸韵东方');assert((await page.locator('#list').innerText()).includes('需认证'));
+ await q.fill('国创赛 答辩PPT');assert.equal(await page.locator('article').count(),0);
  await q.fill('商业计划书');assert((await status.textContent()).includes('尚未')||(await status.textContent()).includes('暂未'));
  await q.fill('启华科技');await page.click('[data-t=award]');
  assert.equal(await page.locator('article').count(),2);

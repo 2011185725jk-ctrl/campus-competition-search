@@ -50,6 +50,17 @@ for i,(code,page,prize,school,title,region) in enumerate(roster):
  if str(i) in info['related']:
   related=projects[info['related'][str(i)]]
   award['links'].append(related['links'][0])
+ if school=='苏州大学' and code in ('g25','r25'):
+  award['links'].append(['苏大赛道与组别公示','https://www.suda.edu.cn/suda_news/jxky/202510/4f2ed44e-3635-4895-a88b-abb51f5c8463.html'])
+  if code=='g25' and page==12 and prize=='金奖':
+   award['links'].append(['校内路演目录 · 需认证','https://cxcy.suda.edu.cn/wcxdswlysp/list.htm'])
+   award['warning']='可公开核对奖项。校方路演详情要求统一身份认证，未计入公开录像或 PPT。'
+   award['extra']+=' 校内路演'
+  if title.startswith('点“丝”成金'):
+   award['warning']='校方公示副标题略有不同，题名以名单 PDF 为准。'
+ if school=='苏州大学' and code=='b18' and prize in ('一等奖','二等奖'):
+  award['links'].append(['校内路演目录 · 需认证','https://cxcy.suda.edu.cn/wtzbwqgdxskwxskjzpjsly/list.htm'])
+  award['warning']='校方路演详情要求统一身份认证，未计入公开录像或 PPT。'
  if school=='苏州大学' and code=='s14' and title.startswith('迷流寻踪'):
   award['links'].append(projects['suda-metro']['links'][0])
   projects['suda-metro']['links'].append(award['links'][0])
@@ -108,6 +119,9 @@ for slug,(name,title,desc,ids,codes) in guides.items():
  if codes:
   block='<h2>公开名单</h2>'+''.join('<p>'+anchor(sources[c]['file'],sources[c]['series']+' '+sources[c]['edition']+' · '+str(counts[c])+' 条')+'</p>' for c in codes)
  if slug=='startup':block+=''.join(line(x) for x in awards if '启华科技' in x['title'])
+ if slug=='innovation':
+  block+='<h2>同一届金奖，不同组别</h2><p>苏州大学的三项金奖分别来自本科生创意组、本科生创业组和研究生创意组。先看校方公示的组别，再回到名单第 12 页查原题名。</p>'
+  block+=''.join(line(x) for x in awards if x['school']=='苏州大学' and x['award']=='金奖' and x['year']=='2025')
  if slug=='modeling':block+='<p><a href="../modeling-en/" lang="en">Read the English comparison guide →</a></p>'
  if slug in ['innovation','challenge-cup','startup']:block+='<p><a href="../originals/">查看原件、录像和校内访问说明 →</a></p>'
  guide(slug,title,desc,block+'<h2>选读资料</h2>'+''.join(line(projects[i]) for i in ids),'topic='+slug)

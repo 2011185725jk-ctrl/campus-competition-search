@@ -45,3 +45,10 @@ for slug in ('originals','modeling-en','schools','aust','njupt'):
     assert not any(tag in s for tag in ('@us-m','@proof','@cc19','@suda','@inno','@count'))
     if slug=='modeling-en':assert s.count('.pdf"')==3
 print('Passed: school counts, original links and English guide')
+
+restricted=[r for r in data if '统一身份认证' in r.get('warning','')]
+assert len(restricted)==6 and all(r['kinds']==['award'] for r in restricted)
+assert len([r for r in restricted if r['year']=='2025'])==3
+assert all('需认证' in r['links'][-1][0] for r in restricted)
+assert '主体赛' in ids['suda-metro']['award'] and '国际邀请赛' in ids['suda-media']['award']
+assert len(ids['suda-media']['links'])==2
