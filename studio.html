@@ -1,0 +1,26 @@
+<div class="intro"><small>赛寻　/　团队投稿</small><h1>把作品留给下一届</h1>
+<p>保留原发布地址，用团队自己的话讲一个难题。审核通过后，你们会有独立作品页和可下载的署名海报。署名可以用团队名、笔名或“匿名团队”。</p>
+<a href="../redact/">原稿里有姓名、印章或二维码？先在本机制作脱敏 PDF →</a></div>
+<div class="workbench"><form id="entry" autocomplete="off">
+<h2>作品信息</h2><p id="preset" hidden>已带入部分公开信息，请对照获奖公示逐项核实。署名、网址和授权须由团队自行填写。</p>
+<label>作品名称<input name="title" maxlength="80" required></label>
+<div class="pair"><label>公开署名<input name="credit" placeholder="团队名、笔名或匿名团队" maxlength="44" required></label><label>参赛学校<input name="school" maxlength="48" required></label></div>
+<label>赛事及赛道<input name="event" maxlength="54" placeholder="请写清届次、主赛或专项赛" required></label>
+<div class="pair"><label>参赛年份<input name="year" inputmode="numeric" pattern="(19|20)[0-9]{2}" maxlength="4" required></label><label>奖项全称<input name="award" maxlength="40" required></label></div>
+<label>团队手记<textarea name="summary" maxlength="220" rows="4" placeholder="哪次试验改变了方案？如果再答辩一次，你们会换掉哪一张图？选一件事写就好。" required></textarea></label>
+<h2>可以公开的来源</h2>
+<label>资料类型<select name="kind">@kinds</select></label>
+<label>团队或学校公开介绍页<input type="url" name="source" maxlength="300" required placeholder="https://"></label>
+<label>主办方或高校的获奖公示页<input type="url" name="proof" maxlength="300" required placeholder="https://"></label>
+<small>请使用无需登录的网页，链接不带参数、提取码或个人凭据。只公开项目介绍也欢迎。不要粘贴网盘、原始附件、证件或未发表内容。</small>
+<label class="consent"><input type="checkbox" id="consent" required><span>@consent</span></label>
+<label class="consent"><input type="checkbox" id="public" required><span>我知道 GitHub Issue 在提交时立即公开，账号名和历史记录可能长期可见。网站审核只决定是否收录。</span></label>
+<button class="go">检查并预览投稿内容</button><button type="reset">全部清空</button>
+<p role="alert" id="problem"></p>
+<section id="ready" hidden><h2>最后核对一次</h2><p>下方是将要公开的全部投稿字段。检查后复制到 GitHub，使用“团队投稿”模板提交。未点击 GitHub 提交前不会发布。</p>
+<textarea readonly id="payload" rows="10" aria-label="投稿文字"></textarea>
+<button type="button" id="copy" class="go">复制投稿文字</button>　<a href="@submit" target="_blank" rel="noreferrer">去 GitHub 提交 ↗</a></section>
+</form>
+<div class="pin"><small>排版预览 · 仅本机可见</small><div class="proofcard"><span id="pyear"></span><h2 id="ptitle">作品名称</h2><strong id="pcredit">团队署名</strong><p id="paward"></p><p id="psummary">这里会显示你们亲历的一段故事。</p></div>
+<p>赛寻不托管稿件。获奖依据、作品来源和授权经人工核对后，作品才会进入展厅及搜索结果。</p><a href="../rights/">查看授权范围和撤回方式 →</a></div></div>
+<script src="../studio/form.js" defer></script>

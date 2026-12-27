@@ -9,7 +9,7 @@ assert len(set(urls))==len(urls) and len(urls)>=140
 assert gzip.decompress((docs/'catalog.gz').read_bytes())==(docs/'catalog.json').read_bytes()
 data=json.loads((docs/'catalog.json').read_bytes())
 ids={r['id']:r for r in data}
-assert len(ids)==len(data)==9270
+assert len(ids)==len(data)==9272+len(list((docs.parent/"approved").glob("*.json")))
 assert [ids[i]['links'][0][1].split('#')[-1] for i in ['g25-324','s14-8']]==['page=42','page=1']
 class Links(HTMLParser):
     def handle_starttag(self,tag,attrs):
@@ -52,3 +52,11 @@ assert len([r for r in restricted if r['year']=='2025'])==3
 assert all('需认证' in r['links'][-1][0] for r in restricted)
 assert '主体赛' in ids['suda-metro']['award'] and '国际邀请赛' in ids['suda-media']['award']
 assert len(ids['suda-media']['links'])==2
+
+assert all(ids[k]['kinds']==['outline'] for k in ['nju-ks','nju-aj'])
+for slug in ['redact','studio']:
+    html=(docs/slug/'index.html').read_text('utf8')
+    assert "connect-src 'none'" in html and "form-action 'none'" in html
+assert (docs/'vendor/pdfjs-LICENSE.txt').is_file()
+assert all(key not in (docs/'studio/index.html').read_text('utf8') for key in ['@submit','@consent','@kinds'])
+assert len(list(docs.glob('**/*.pdf')))==0

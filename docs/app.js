@@ -22,16 +22,21 @@ function add(el,t,text,props={}){
  const node=document.createElement(t);node.textContent=text;Object.assign(node,props);el.append(node);return node;
 }
 function cite(r){
- return [r.school,r.title,r.event,r.year,r.award,r.links[0][0],r.links[0][1]].filter(Boolean).join(' · ');
+ return [r.credit,r.school,r.title,r.event,r.year,r.award,r.links[0][0],r.links[0][1]].filter(Boolean).join(' · ');
 }
 function card(r){
  const el=add($('list'),'article','');
  add(el,'small',[r.event.includes(r.year)?'':r.year,r.event,r.school,r.award].filter(Boolean).join(' · '));
  add(el,'h3',r.title);
+ if(r.credit)add(el,'strong','署名　'+r.credit);
  if(r.note)add(el,'p',r.note);
  if(r.warning)add(el,'small',r.warning);
  const links=add(el,'div','',{className:'actions'});
  for(const [label,url] of r.links)add(links,'a',label+' ↗',{href:url,target:'_blank',rel:'noopener noreferrer'});
+ if(!r.credit&&/挑战杯|国创赛|互联网\+/.test(r.event)){
+  const preset=new URLSearchParams({title:r.title,school:r.school,event:r.event,year:r.year,award:r.award});
+  add(links,'a','我是团队成员',{href:'studio/#'+preset.toString(),className:'invite'});
+ }
  add(links,'button','分享',{onclick:()=>copy(location.origin+location.pathname+'#list='+r.id)});
  add(links,'button','复制出处',{onclick:()=>copy(cite(r))});
  add(links,'button',saved.has(r.id)?'★ 已收藏':'☆ 收藏',{onclick:()=>{
@@ -47,9 +52,9 @@ function render(){
 
 }
 function prepare(r){
- const tag={video:'路演 视频 录像 答辩',fulltext:'全文 论文 报告',deck:'答辩 演示 ppt 幻灯片 全文',speech:'答辩稿 讲稿',excerpt:'技术文档 节选',award:'获奖名单',showcase:'项目介绍'};
+ const tag={outline:'创业计划书目录',video:'路演 视频 录像 答辩',fulltext:'全文 论文 报告',deck:'答辩 演示 ppt 幻灯片 全文',speech:'答辩稿 讲稿',excerpt:'技术文档 节选',award:'获奖名单',showcase:'项目介绍'};
  const extra=r.event.includes('Mathematical Modeling')?'数学建模':'';
- r.text=[r.title,r.event,r.school,r.year,r.award,r.extra,extra,...r.kinds.map(k=>tag[k])].map(fold).join(' ');
+ r.text=[r.title,r.event,r.school,r.year,r.award,r.extra,extra,...r.kinds.map(k=>r.teamKind&&k==='fulltext'?'全文':tag[k])].map(fold).join(' ');
  r.core=fold(r.title+' '+r.school);
  return r;
 }
@@ -74,7 +79,7 @@ function search(){
  $('status').textContent=(selection?'专题或分享范围 · ':'')+(found.length?
   (tab==='saved'?'本机收藏 · ':'')+(found.length-n)+' 个资料项目，'+n.toLocaleString('en-US')+' 条名单记录':
   tab==='saved'&&!saved.size?'点击结果中的「☆ 收藏」，即可在此生成分享链接。':'未找到匹配资料。试试缩短关键词、清空筛选，或到下方专题查阅原名单。');
- if(/申报书|商业计划书/.test(q))$('status').textContent=(found.length?'以下仅为相关条目。':'')+'暂未核实到挑战杯或国创赛完整申报书、商业计划书。可搜索「夏小满」看路演稿节选，或按学校查名单。';
+ if(/申报书|商业计划书/.test(q)&&!found.some(x=>x.teamKind?.includes('全文')))$('status').textContent=(found.length?'以下仅为相关条目。':'')+'当前筛选暂未匹配到核实过的全文。可搜索「夏小满」看路演稿节选，或按学校查名单。';
  $('missing').hidden=found.length>0;
  if(/申报书|商业计划书/.test(q)||(!found.length&&/ppt|路演|答辩/i.test(q)))add($('status'),'a',' 查看原件与访问说明 →',{href:'originals/'});
  $('batch').hidden=!found.length||tab!=='saved'&&!selection;

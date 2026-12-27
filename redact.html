@@ -1,0 +1,16 @@
+<div class="guide editor"><a href="../studio/">← 团队投稿</a><h1>给公开版留出空白</h1>
+<p>选取本机 PDF，拖动框选要涂黑的内容，或整页删除。Word 和 PowerPoint 请先导出 PDF。此页不上传文件，不执行原稿脚本，不保存草稿。</p>
+<p>请逐页检查人脸、校章、二维码、签名、学号和未公开数据。建议只保留你们有权公开的页面。按图片重新生成会丢失可搜索文字、链接、批注与无障碍阅读信息。</p>
+<label class="load">打开 PDF　<input type="file" accept=".pdf,application/pdf" id="file"></label>
+<p role="alert" id="message">建议用桌面浏览器。单份限 50 MB、120 页。</p>
+<div hidden id="desk">
+<div class="bar"><button id="back">← 上一页</button><strong id="num"></strong><button id="next">下一页 →</button><button id="drop">删除此页</button><button id="undo">撤销遮挡</button></div>
+<small>在页面上按住并拖动涂黑。可以放大浏览器，遮挡范围请比敏感内容略宽。</small>
+<canvas id="page" aria-label="本机 PDF 预览"></canvas>
+<p id="progress" aria-live="polite"></p>
+<button class="go" id="confirm">已核对此页，继续 →</button>
+<label class="consent"><input type="checkbox" id="checked"><span>已核对每个保留页和图表的公开权限。我会重新打开生成文件，检查遮挡、缺字和误删后再决定是否对外发布。</span></label>
+<button class="go" id="export" disabled>下载脱敏 PDF</button>　<button id="discard">清除本机预览</button>
+<p id="result" role="status"></p></div>
+<small>工具不自动识别人脸和敏感字段。加密、签名表单、复杂字体或扫描件可能无法正常显示。若缺页、缺字或保密范围不清，请勿分享。原件不会被修改。渲染使用 <a href="../vendor/pdfjs-LICENSE.txt">PDF.js 5.6.205</a>。</small></div>
+<script type="module" src="../redact/editor.mjs"></script>

@@ -1,6 +1,6 @@
 """Rebuild the public directory with Python 3.10+, offline."""
 from pathlib import Path
-import json,re
+import json,re,teams
 from html import escape as e
 from collections import Counter
 import gzip, hashlib
@@ -11,6 +11,7 @@ out.mkdir(exist_ok=True)
 site='https://2011185725jk-ctrl.github.io/campus-competition-search/'
 repo='https://github.com/2011185725jk-ctrl/campus-competition-search'
 skill='https://github.com/2011185725jk-ctrl/write-competition-application'
+approved=list(teams.accepted(root))
 feedback=repo+'/issues/new?template=feedback.md'
 def read(name):return json.loads((root/(name+'.json')).read_text('utf8'))
 entries,info,roster=map(read,['entries','info','roster'])
@@ -28,10 +29,10 @@ for x in entries:
  docs=x['docs']
  links=[[labels[d['kind']],d['url']] for d in docs]
  if x['id']=='cc19-bupt-deck':
-  links[0][0]='决赛 PPTX · 27 页'
-  links[1][0]='合订本 PDF · 44 页'
+  links[0]=['决赛 PPTX · 27 页',docs[0]['page']]
+  links[1]=['合订本 PDF · 44 页','https://github.com/dinosaur666/Challenge-Cup-2025/tree/40394ccfcd520ec0fdb88515c233dcda307bb6c1']
  links.append(['获奖依据',docs[0]['proof']])
- if docs[0]['page']!=docs[0]['url'] and docs[0]['page']!=docs[0]['proof']:links.append(['发布页',docs[0]['page']])
+ if docs[0]['page']!=links[0][1] and docs[0]['page']!=docs[0]['proof']:links.append(['发布页',docs[0]['page']])
  row=dict(id=x['id'],title=x['original'],school=x['school'],event=x['zhEvent'],year=x['year'],award=x['originalAward'],note=x['zhNote'],warning=x['caution'][0],links=links,kinds=[d['kind'] for d in docs],extra=' '.join(x[k] for k in ['terms','subjects','keywords','title','originalEvent','org']))
  projects[x['id']]=row
  rows.append(row)
@@ -68,11 +69,19 @@ for i,(code,page,prize,school,title,region) in enumerate(roster):
  awards.append(award)
 featured=['cc19-bupt-deck','inno-ustb','us-m31','cc19-hust-speech','cfa-rc-2026','inno2021-xmx']
 rows.sort(key=lambda x:featured.index(x['id']) if x['id'] in featured else len(featured))
-allrows=rows+awards
+for code,prize,title in [('ks','金奖','江苏康盛电子有限责任公司'),('aj','银奖','安捷智网结构健康监测有限责任公司')]:
+ row=dict(id='nju-'+code,school='南京大学',title=title+'创业计划书目录',year='2012',
+          event='第八届挑战杯创业计划竞赛',award=prize,kinds=['outline'],extra='小挑 商业计划书 目录',
+          note='校团委列出目录下载入口。附件返回网页，未确认附件内容和完整性。',warning='仅有目录发布页，不计作全文。',
+          links=[['校团委目录页','https://tuanwei.nju.edu.cn/4e/74/c24492a413300/page.htm'],['南大获奖报道','https://www.nju.edu.cn/info/3181/23661.htm']])
+ rows.append(row)
+ projects[row['id']]=row
+submitted=[teams.as_row(item,site) for item in approved]
+allrows=submitted+rows+awards
 assert len(set(x['id'] for x in allrows))==len(allrows)
 for x in allrows:
  for _,u in x['links']:safe(u)
-assert len(awards)==9183 and len(rows)==87 and sum(len(r['kinds']) for r in rows)==98
+assert len(awards)==9183 and len(rows)==89 and sum(len(r['kinds']) for r in rows)==100
 def compact(x):return json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
 def save(name,data):
  path=out/name
@@ -84,7 +93,7 @@ save('.nojekyll','')
 guides={
 'challenge-cup':('挑战杯','挑战杯答辩 PPT、技术文档与获奖名单','先看北邮决赛 PPT 第 5 页，再看技术汇编第 11 页。同一张架构图，哪些细节留给了书面稿？华中科技大学公开的是答辩稿。专项奖和主体赛分开核对。',['cc19-bupt-deck','cc19-hust-speech','cc-hnu','cc-hznu','cc17-wx-sjtu','cc17-wx-scu','cc17-wx-thu'],['b18','b17','t12','f12','s12','d12']),
 'innovation':('国创赛','中国国际大学生创新大赛 2025 获奖名单与项目介绍','先分清高教主赛道和青年红色筑梦之旅。想看机器人如何过墙角，从北科大“角壁智行”读起。以下是高校介绍，尚未核实到这些项目的完整申报书。',[x['id'] for x in rows if x['event']=='国创赛'],['g25','r25']),
-'startup':('创业计划','挑战杯创业计划竞赛金奖项目与路演稿','清华大学“启华科技”在第十四届小挑获主体赛金奖，在 2025 国创赛获高教主赛道银奖。下方列出两份名单的页码。想看商业模式的讲法，可另读互联网+ “夏小满”的删节讲稿。',['suda-metro','suda-media','inno2021-xmx','cc-qh','cc-zj','cc-jh'],['s14']),
+'startup':('创业计划','挑战杯创业计划竞赛金奖项目与路演稿','清华大学“启华科技”在第十四届小挑获主体赛金奖，在 2025 国创赛获高教主赛道银奖。下方列出两份名单的页码。想看商业模式的讲法，可另读互联网+ “夏小满”的删节讲稿。',['suda-metro','suda-media','nju-ks','nju-aj','inno2021-xmx','cc-qh','cc-zj','cc-jh'],['s14']),
 'modeling':('数学建模','数学建模获奖论文全文与同题对读','M3 的三支队伍解答同一道热浪题。先比较各队怎样定义高温，再看用电需求和预警阈值。另附国内赛题的病床安排论文，奖级按高校页面标注。',['us-m31','us-m32','us-m33','cn-gx-2009'],[]),
 'finance':('商业分析','CFA 研究挑战赛冠军报告与答辩演示','先看滑铁卢大学报告第 2 页的业务指标，再去第 7–9 页核对估值假设。把答辩演示中删减的假设列出来，准备评委追问。',[x['id'] for x in rows if x['id'].startswith('cfa-')],[]),
 'research':('研究论文','统计分析、科学写作与灾害研究获奖论文','按选题选择阅读方法。统计论文看比较对象，科学短文看定义和反例，灾害研究看证据边界。各赛事的参赛年龄与资格不同，请查当届规则。',[x['id'] for x in rows if x['id'].startswith(('jp-','gb-','us-colo'))],[])}
@@ -97,7 +106,7 @@ for name,count in school_counts.most_common():
 assert len(schools)==len(set(schools.values())) and all(school_counts[n] for n in schools.values())
 def line(x):
  links=''.join(anchor(u,a) for a,u in x['links'])
- meta=' · '.join(filter(None,[x['year'] if x['year'] not in x['event'] else '',x['event'],x['school'],x['award']]))
+ meta=' · '.join(filter(None,[x.get('credit'),x['year'] if x['year'] not in x['event'] else '',x['event'],x['school'],x['award']]))
  return f'<article id="{e(x["id"])}"><small>{e(meta)}</small><h3>{e(x["title"])}</h3><p>{e(x.get("note",""))}</p><small>{e(x.get("warning",""))}</small><div class="actions">{links}</div></article>'
 urls=[]
 def render(slug,title,desc,content,lang='zh-CN'):
@@ -105,12 +114,15 @@ def render(slug,title,desc,content,lang='zh-CN'):
  url=site+slug
  urls.append(url)
  data={'@context':'https://schema.org','@type':'CollectionPage' if slug else 'WebSite','name':title,'inLanguage':lang,'description':desc,'url':url}
- nav=f'<header><a class="brand" href="{prefix}"><img src="{prefix}mark.svg" width="34" height="34" alt="">赛寻</a><nav><a href="{prefix}#topics">竞赛专题</a><a href="{prefix}#schools">按学校查</a><a href="{repo}">GitHub ↗</a></nav></header>'
- save(slug+'index.html',f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ nav=f'<header><a class="brand" href="{prefix}"><img src="{prefix}mark.svg" width="34" height="34" alt="">赛寻</a><nav><a href="{prefix}schools/">高校</a><a href="{prefix}teams/">作品展</a><a href="{prefix}redact/">脱敏</a><a class="ink" href="{prefix}studio/">我要投稿</a></nav></header>'
+ policy=''
+ if slug in ('studio/','redact/'):
+  policy='''<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">'''
+ save(slug+'index.html',f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">{policy}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} | 赛寻</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{e(title)} · 赛寻"><meta property="og:type" content="website"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{site}share.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{prefix}mark.svg"><link rel="stylesheet" href="{prefix}style.css"><script type="application/ld+json">{compact(data)}</script></head>
-<body>{nav}<main>{content}</main><footer><b>赛寻</b>　独立开源项目，非赛事官网。请遵守原作者许可和当届比赛规则。<div><a href="{feedback}">反馈与补充资料</a>　<a href="{skill}">进阶排版 Skill ↗</a>　<a href="{prefix}sitemap.xml">站点地图</a></div></footer></body></html>""")
+<link rel="icon" href="{prefix}mark.svg"><link rel="stylesheet" href="{prefix}style.css"><link rel="stylesheet" href="{prefix}journal.css"><script type="application/ld+json">{compact(data)}</script></head>
+<body>{nav}<main>{content}</main><footer><b>赛寻</b>　独立开源项目，非赛事官网。请遵守原作者许可和当届比赛规则。<div><a href="{prefix}rights/">权利与撤回</a>　<a href="{feedback}">纠错</a>　<a href="{repo}">GitHub</a>　<a href="{skill}">进阶排版 Skill ↗</a>　<a href="{prefix}sitemap.xml">站点地图</a></div></footer></body></html>""")
 def guide(slug,title,desc,items,query):
  search='../#'+query
  render(slug+'/',title,desc,f'<div class="guide"><a href="../">← 全站搜索</a><h1>{e(title)}</h1><p>{e(desc)}</p><a class="go" href="{search}">在搜索页筛选与收藏 →</a>{items}<a class="go" href="{search}">检索更多资料 →</a></div>')
@@ -141,9 +153,24 @@ library=(root/'originals.html').read_text('utf-8-sig')
 for k in ['cc19-bupt-deck','cc19-hust-speech','suda-metro','suda-media','inno2021-xmx']:
  library=library.replace('@'+k,line(projects[k]))
 render('originals/','挑战杯决赛答辩 PPT 与国创赛资料核验','按原件、路演录像、演讲节选和校内访问分类，查看能公开核对的原文、页数与奖项。',library)
+def template(name):return (root/(name+'.html')).read_text('utf-8-sig')
+studio=template('studio').replace('@kinds',''.join('<option>'+t+'</option>' for t in teams.KINDS)).replace('@consent',e(teams.CONSENT)).replace('@submit',repo+'/issues/new?template=team.md')
+render('studio/','获奖团队自主投稿','预览团队署名，提供公开项目介绍与获奖来源，原件由团队保管。',studio)
+render('rights/','署名、授权与撤回','作品投稿范围、隐私和权利反馈渠道。',template('rights').replace('@rights',repo+'/issues/new?template=rights.md'))
+render('redact/','本机 PDF 脱敏','逐页遮挡敏感区域、移除整页后下载图片版 PDF。在浏览器中处理。',template('redact'))
+for item,row in zip(approved,submitted):
+ render(row['id']+'/',row['title']+' · '+row['credit']+' #'+str(item['issue']),item['summary'],teams.panel(item,repo))
+# Leave no previous team text at a withdrawn permalink after rebuilding.
+live_ids={r['id'] for r in submitted}
+for page in out.glob('team-*/index.html'):
+ if re.fullmatch('team-[0-9]+',page.parent.name) and page.parent.name not in live_ids:
+  if page.is_symlink() or page.parent.is_symlink():raise ValueError('Invalid output path')
+  save(page.parent.name+'/index.html','<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="robots" content="noindex"><title>已撤展</title><p>此作品已撤展。</p><a href="../teams/">返回作品展</a></html>')
+reviewed='<h2>团队署名作品</h2>'+''.join(line(x) for x in submitted) if submitted else ''
+render('teams/','获奖团队作品展','在团队自己的页面读原稿、查署名和获奖出处。',template('gallery').replace('@reviewed',reviewed))
 config={'schools':schools,'guides':{k:v[3] for k,v in guides.items()}}
 home=(root/'home.html').read_text('utf-8-sig').replace('@config',compact(config)).replace('@feedback',feedback).replace('@skill',skill)
-home=home.replace('@count',str(len(schools))).replace('@topics',''.join(f'<a href="{k}/">{v[0]}<span>↗</span></a>' for k,v in guides.items())).replace('@schools',''.join(f'<a href="{k}/">{v}</a>' for k,v in list(schools.items())[:12]))
+home=home.replace('89 个项目、100 条',f'{len(rows)+len(approved)} 个项目、{100+len(approved)} 条').replace('@count',str(len(schools))).replace('@topics',''.join(f'<a href="{k}/">{v[0]}<span>↗</span></a>' for k,v in guides.items())).replace('@schools',''.join(f'<a href="{k}/">{v}</a>' for k,v in list(schools.items())[:12]))
 render('','大学生竞赛资料搜索 · 挑战杯、国创赛获奖名单和数学建模论文','按学校、关键词或奖项查 9,183 条获奖记录，找答辩 PPT、技术文档与论文全文，定位原始名单页码，分享给队友。免费免登录。',home)
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 print(len(urls),'pages',len(allrows),'records')
