@@ -1,0 +1,37 @@
+# 赛寻 · 大学生竞赛资料搜索
+
+[打开赛寻](https://2011185725jk-ctrl.github.io/campus-competition-search/)　·　[挑战杯答辩材料](https://2011185725jk-ctrl.github.io/campus-competition-search/challenge-cup/)　·　[国创赛获奖查询](https://2011185725jk-ctrl.github.io/campus-competition-search/innovation/)　·　[数学建模论文](https://2011185725jk-ctrl.github.io/campus-competition-search/modeling/)
+
+查自己学校拿过哪些奖，看看往届团队是怎么答辩的。打开网页就能用，无需注册、安装或上传项目书。
+
+[![赛寻搜索首页](docs/share.png)](https://2011185725jk-ctrl.github.io/campus-competition-search/)
+
+## 不知道从哪开始？
+
+| 想解决的问题 | 打开一个例子 |
+|---|---|
+| 同一个项目，怎么又是金奖又是银奖？ | [对照「启华科技」两项赛事的名单和页码](https://2011185725jk-ctrl.github.io/campus-competition-search/#list=g25-324.s14-8) |
+| 技术文档里的哪些细节值得放进答辩？ | [看北邮答辩第 5 页与技术汇编第 11 页](https://2011185725jk-ctrl.github.io/campus-competition-search/#list=cc19-bupt-deck) |
+| 同一道热浪建模题，可以有哪些不同假设？ | [对读三篇 M3 获奖论文](https://2011185725jk-ctrl.github.io/campus-competition-search/#list=us-m31.us-m32.us-m33) |
+| 去哪里查本校的项目？ | [西安交通大学示例](https://2011185725jk-ctrl.github.io/campus-competition-search/xjtu/) · 也可以直接输入校名和关键词 |
+
+点「☆ 收藏」，在收藏夹中下载出处清单，或把最多 24 项资料的链接发给队友。搜索和收藏保存在当前浏览器环境中，分享链接只含公开条目编号。清理网站数据会清除收藏。本站没有嵌入第三方统计脚本。外部原件由各发布方托管，部分链接会直接下载文件。
+
+## 资料范围
+
+- 9 份公开名单，9,183 条获奖记录。覆盖第十二、十七、十八届挑战杯学术科技作品竞赛，第十四届挑战杯创业计划竞赛主体赛，以及中国国际大学生创新大赛（2025）高教主赛道、青年红色筑梦之旅赛道。
+- 85 个项目，共 96 份资料。其中 21 份全文、11 份演示、1 份技术文档节选、1 份答辩稿和 62 份项目介绍。与名单存在重合。国际赛事参赛层次不同，可按选题参考。
+- 暂未核实到挑战杯和国创赛完整申报书或商业计划书。名单只用于核对奖项。部分旧站可能无法访问，引用前请核对原始文件。
+- [补充资料、报告失效链接或分享使用反馈](https://github.com/2011185725jk-ctrl/campus-competition-search/issues/new?template=feedback.md)。请只提交公开网址，勿上传个人信息或未公开的参赛文件。
+
+## 本地运行
+
+下载仓库后运行 `python -m http.server 8000 --directory docs --bind 127.0.0.1`，打开 http://127.0.0.1:8000/ 。已包含静态页面和索引。
+
+更新数据后使用 Python 3.10+ 执行 `python build.py` 和 `python check.py`。浏览器回归测试需 Node.js、Playwright 和 Chromium，运行 `node smoke.cjs`，可通过环境变量 `BROWSER_PATH` 指定本机浏览器。
+
+初始数据取自 [竞赛助手 v11.4.1 的公开索引](https://github.com/2011185725jk-ctrl/write-competition-application/tree/73deadeb3bf267c0c6952dfb844ac4b3513cae84/docs)。entries.json 记录项目来源，info.json 记录名单发布方和原文件摘要，roster.json 按来源、页码、奖项、学校、题名、地区标志排列。每份名单的行序用于分享链接，更新请保留现有顺序，新增届次使用新来源编号，并核对构建脚本中的计数。
+
+代码采用 MIT 许可。请按原作者和赛事要求引用作品，使用检索工具可引用本仓库的 CITATION.cff。
+
+需要按自己的模板写申报书、整理图片和排版时，另见独立维护的 [竞赛助手 Skill](https://github.com/2011185725jk-ctrl/write-competition-application)。

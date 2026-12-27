@@ -1,0 +1,21 @@
+<section class="hero">
+<div class="kicker">COMPETITION INDEX　 /　 大学生竞赛资料库</div>
+<h1>大学生竞赛资料搜索<span>.</span></h1>
+<p>查获奖名单，读答辩原稿，找同题论文。</p>
+<form id="search"><input aria-label="学校、比赛、选题或奖项" type="search" maxlength="100" placeholder="学校、竞赛或关键词" id="q" autocomplete="off"><button>搜索</button></form>
+<div class="hot">试试　<button>挑战杯 PPT</button><button>国创赛 金奖</button><button>数学建模</button><button>启华科技</button></div>
+</section>
+<div class="layout">
+<section id="results">
+<div class="tabs"><button data-t="all">全部</button><button data-t="award">获奖名单</button><button data-t="fulltext">全文</button><button data-t="talk">答辩材料</button><button data-t="showcase">项目介绍</button><button data-t="saved">收藏夹</button></div>
+<div class="tools"><select id="event" aria-label="选择赛事"><option value="">所有赛事</option><option>挑战杯</option><option>国创赛</option><option>互联网+</option><option>数学建模</option><option>CFA</option></select><select id="year" aria-label="选择年份"><option value="">全部年份</option></select><select id="award" aria-label="选择奖项"><option value="">所有奖项</option></select><button id="reset">清空筛选</button></div>
+<div id="status" role="status">正在加载索引…</div><a href="@feedback" id="missing" hidden>没找到？告诉我们缺哪份公开资料 ↗</a><div id="batch" hidden><button id="share">复制清单链接</button><button id="download">下载出处清单</button></div>
+<div id="list"></div><button id="more" hidden>查看更多 ↓</button><noscript>请启用 JavaScript 搜索，或直接阅读下方竞赛专题与学校页。</noscript>
+</section>
+<aside><div id="topics"><h2>竞赛专题</h2>@topics</div>
+<div id="schools"><h2>按学校查</h2>@schools<p>其他学校可直接在搜索框输入校名。</p></div>
+<div><h2>资料范围</h2><p>9 份名单，9,183 条记录。另有 85 个项目、96 份公开资料。名单与项目可能重合。</p><p>暂未核实到挑战杯和国创赛完整申报书或商业计划书。</p>
+<a href="@feedback">提交公开资料或报错 ↗</a></div>
+<div><h2>准备写申报书？</h2><p>需要按官方模板整理自己的图文时，再使用进阶工具。</p><a href="@skill">竞赛助手 Skill ↗</a></div></aside></div>
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="config">@config</script><script src="app.js" defer></script>
