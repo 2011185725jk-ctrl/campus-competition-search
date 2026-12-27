@@ -3,7 +3,7 @@ from pathlib import Path
 import json,re
 from html import escape as e
 from collections import Counter
-import gzip
+import gzip, hashlib
 from urllib.parse import urlsplit
 root=Path(__file__).resolve().parent
 out=root/'docs'
@@ -27,11 +27,18 @@ projects={}
 for x in entries:
  docs=x['docs']
  links=[[labels[d['kind']],d['url']] for d in docs]
+ if x['id']=='cc19-bupt-deck':
+  links[0][0]='决赛 PPTX · 27 页'
+  links[1][0]='合订本 PDF · 44 页'
  links.append(['获奖依据',docs[0]['proof']])
  if docs[0]['page']!=docs[0]['url'] and docs[0]['page']!=docs[0]['proof']:links.append(['发布页',docs[0]['page']])
  row=dict(id=x['id'],title=x['original'],school=x['school'],event=x['zhEvent'],year=x['year'],award=x['originalAward'],note=x['zhNote'],warning=x['caution'][0],links=links,kinds=[d['kind'] for d in docs],extra=' '.join(x[k] for k in ['terms','subjects','keywords','title','originalEvent','org']))
  projects[x['id']]=row
  rows.append(row)
+for row in read('recordings'):
+ assert row['kinds']==['video'] and row['links'][0][1].startswith('https://cxcy.suda.edu.cn/')
+ rows.append(row)
+ projects[row['id']]=row
 assert set(info['related'].values())<=projects.keys()
 counts=Counter()
 awards=[]
@@ -43,6 +50,10 @@ for i,(code,page,prize,school,title,region) in enumerate(roster):
  if str(i) in info['related']:
   related=projects[info['related'][str(i)]]
   award['links'].append(related['links'][0])
+ if school=='苏州大学' and code=='s14' and title.startswith('迷流寻踪'):
+  award['links'].append(projects['suda-metro']['links'][0])
+  projects['suda-metro']['links'].append(award['links'][0])
+  projects['suda-metro']['warning']+='名单作“泄漏”，学院视频标题作“泄露”。'
  awards.append(award)
 featured=['cc19-bupt-deck','inno-ustb','us-m31','cc19-hust-speech','cfa-rc-2026','inno2021-xmx']
 rows.sort(key=lambda x:featured.index(x['id']) if x['id'] in featured else len(featured))
@@ -50,7 +61,7 @@ allrows=rows+awards
 assert len(set(x['id'] for x in allrows))==len(allrows)
 for x in allrows:
  for _,u in x['links']:safe(u)
-assert len(awards)==9183 and len(rows)==85 and sum(len(r['kinds']) for r in rows)==96
+assert len(awards)==9183 and len(rows)==87 and sum(len(r['kinds']) for r in rows)==98
 def compact(x):return json.dumps(x,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
 def save(name,data):
  path=out/name
@@ -62,23 +73,29 @@ save('.nojekyll','')
 guides={
 'challenge-cup':('挑战杯','挑战杯答辩 PPT、技术文档与获奖名单','先看北邮决赛 PPT 第 5 页，再看技术汇编第 11 页。同一张架构图，哪些细节留给了书面稿？华中科技大学公开的是答辩稿。专项奖和主体赛分开核对。',['cc19-bupt-deck','cc19-hust-speech','cc-hnu','cc-hznu','cc17-wx-sjtu','cc17-wx-scu','cc17-wx-thu'],['b18','b17','t12','f12','s12','d12']),
 'innovation':('国创赛','中国国际大学生创新大赛 2025 获奖名单与项目介绍','先分清高教主赛道和青年红色筑梦之旅。想看机器人如何过墙角，从北科大“角壁智行”读起。以下是高校介绍，尚未核实到这些项目的完整申报书。',[x['id'] for x in rows if x['event']=='国创赛'],['g25','r25']),
-'startup':('创业计划','挑战杯创业计划竞赛金奖项目与路演稿','清华大学“启华科技”在第十四届小挑获主体赛金奖，在 2025 国创赛获高教主赛道银奖。下方列出两份名单的页码。想看商业模式的讲法，可另读互联网+ “夏小满”的删节讲稿。',['inno2021-xmx','cc-qh','cc-zj','cc-jh'],['s14']),
+'startup':('创业计划','挑战杯创业计划竞赛金奖项目与路演稿','清华大学“启华科技”在第十四届小挑获主体赛金奖，在 2025 国创赛获高教主赛道银奖。下方列出两份名单的页码。想看商业模式的讲法，可另读互联网+ “夏小满”的删节讲稿。',['suda-metro','suda-media','inno2021-xmx','cc-qh','cc-zj','cc-jh'],['s14']),
 'modeling':('数学建模','数学建模获奖论文全文与同题对读','M3 的三支队伍解答同一道热浪题。先比较各队怎样定义高温，再看用电需求和预警阈值。另附国内赛题的病床安排论文，奖级按高校页面标注。',['us-m31','us-m32','us-m33','cn-gx-2009'],[]),
 'finance':('商业分析','CFA 研究挑战赛冠军报告与答辩演示','先看滑铁卢大学报告第 2 页的业务指标，再去第 7–9 页核对估值假设。把答辩演示中删减的假设列出来，准备评委追问。',[x['id'] for x in rows if x['id'].startswith('cfa-')],[]),
 'research':('研究论文','统计分析、科学写作与灾害研究获奖论文','按选题选择阅读方法。统计论文看比较对象，科学短文看定义和反例，灾害研究看证据边界。各赛事的参赛年龄与资格不同，请查当届规则。',[x['id'] for x in rows if x['id'].startswith(('jp-','gb-','us-colo'))],[])}
 schools={'thu':'清华大学','zju':'浙江大学','sjtu':'上海交通大学','xjtu':'西安交通大学','bupt':'北京邮电大学','hust':'华中科技大学','ustb':'北京科技大学','scu':'四川大学','npu':'西北工业大学','zzu':'郑州大学','nuaa':'南京航空航天大学','dlut':'大连理工大学'}
+schools.update(read('campuses'))
+school_counts=Counter(r['school'] for r in awards)
+for name,count in school_counts.most_common():
+ if count>=20 and name not in schools.values():
+  schools['uni-'+hashlib.sha256(name.encode()).hexdigest()[:10]]=name
+assert len(schools)==len(set(schools.values())) and all(school_counts[n] for n in schools.values())
 def line(x):
  links=''.join(anchor(u,a) for a,u in x['links'])
  meta=' · '.join(filter(None,[x['year'] if x['year'] not in x['event'] else '',x['event'],x['school'],x['award']]))
  return f'<article id="{e(x["id"])}"><small>{e(meta)}</small><h3>{e(x["title"])}</h3><p>{e(x.get("note",""))}</p><small>{e(x.get("warning",""))}</small><div class="actions">{links}</div></article>'
 urls=[]
-def render(slug,title,desc,content):
+def render(slug,title,desc,content,lang='zh-CN'):
  prefix='../' if slug else './'
  url=site+slug
  urls.append(url)
- data={'@context':'https://schema.org','@type':'CollectionPage' if slug else 'WebSite','name':title,'inLanguage':'zh-CN','description':desc,'url':url}
+ data={'@context':'https://schema.org','@type':'CollectionPage' if slug else 'WebSite','name':title,'inLanguage':lang,'description':desc,'url':url}
  nav=f'<header><a class="brand" href="{prefix}"><img src="{prefix}mark.svg" width="34" height="34" alt="">赛寻</a><nav><a href="{prefix}#topics">竞赛专题</a><a href="{prefix}#schools">按学校查</a><a href="{repo}">GitHub ↗</a></nav></header>'
- save(slug+'index.html',f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ save(slug+'index.html',f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} | 赛寻</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{e(title)} · 赛寻"><meta property="og:type" content="website"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{site}share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{prefix}mark.svg"><link rel="stylesheet" href="{prefix}style.css"><script type="application/ld+json">{compact(data)}</script></head>
@@ -91,15 +108,28 @@ for slug,(name,title,desc,ids,codes) in guides.items():
  if codes:
   block='<h2>公开名单</h2>'+''.join('<p>'+anchor(sources[c]['file'],sources[c]['series']+' '+sources[c]['edition']+' · '+str(counts[c])+' 条')+'</p>' for c in codes)
  if slug=='startup':block+=''.join(line(x) for x in awards if '启华科技' in x['title'])
+ if slug=='modeling':block+='<p><a href="../modeling-en/" lang="en">Read the English comparison guide →</a></p>'
+ if slug in ['innovation','challenge-cup','startup']:block+='<p><a href="../originals/">查看原件、录像和校内访问说明 →</a></p>'
  guide(slug,title,desc,block+'<h2>选读资料</h2>'+''.join(line(projects[i]) for i in ids),'topic='+slug)
+campus_links=''.join(f'<a href="../{k}/">{e(v)} <small>{school_counts[v]} 条</small></a>' for k,v in sorted(schools.items(),key=lambda kv:-school_counts[kv[1]]))
+render('schools/','大学生竞赛获奖名单 · 按学校查','按校名查看挑战杯与国创赛获奖项目，逐项核对名单出处。',f'<div class="guide"><a href="../">← 回到搜索</a><h1>按学校查获奖项目</h1><p>已整理 {len(schools)} 个学校专页。其他学校请在首页输入全称。数字只表示本库收录的名单条数，不作院校排名。</p><div class="campuses">{campus_links}</div></div>')
 for slug,school in schools.items():
  group=[x for x in awards if x['school']==school]
  n=sum('国创赛' in x['event'] for x in group)
  desc=f'本库收录{school}国创赛 {n} 条、挑战杯 {len(group)-n} 条获奖记录。仅覆盖已整理的届次与赛道，按名单顺序列出。页码从 PDF 首页算起。'
- guide(slug,school+'挑战杯与国创赛获奖项目查询',desc,''.join(line(x) for x in allrows if x['school']==school),'school='+slug)
+ guide(slug,school+'挑战杯与国创赛获奖项目查询',desc,'<p><a href="../schools/">查看其他学校 →</a></p>'+''.join(line(x) for x in allrows if x['school']==school),'school='+slug)
+english=(root/'modeling-en.html').read_text('utf-8-sig')
+for idx in ['us-m31','us-m32','us-m33']:
+ item=projects[idx]
+ english=english.replace('@'+idx,safe(item['links'][0][1])).replace('@proof',safe(item['links'][-1][1]))
+render('modeling-en/','Heat wave models · Three winning M3 Challenge papers','Compare assumptions, thresholds and electricity forecasts using published MathWorks Math Modeling Challenge papers.',english,'en')
+library=(root/'originals.html').read_text('utf-8-sig')
+for k in ['cc19-bupt-deck','cc19-hust-speech','suda-metro','suda-media','inno2021-xmx']:
+ library=library.replace('@'+k,line(projects[k]))
+render('originals/','挑战杯决赛答辩 PPT 与国创赛资料核验','按原件、路演录像、演讲节选和校内访问分类，查看能公开核对的原文、页数与奖项。',library)
 config={'schools':schools,'guides':{k:v[3] for k,v in guides.items()}}
 home=(root/'home.html').read_text('utf-8-sig').replace('@config',compact(config)).replace('@feedback',feedback).replace('@skill',skill)
-home=home.replace('@topics',''.join(f'<a href="{k}/">{v[0]}<span>↗</span></a>' for k,v in guides.items())).replace('@schools',''.join(f'<a href="{k}/">{v}</a>' for k,v in schools.items()))
+home=home.replace('@count',str(len(schools))).replace('@topics',''.join(f'<a href="{k}/">{v[0]}<span>↗</span></a>' for k,v in guides.items())).replace('@schools',''.join(f'<a href="{k}/">{v}</a>' for k,v in list(schools.items())[:12]))
 render('','大学生竞赛资料搜索 · 挑战杯、国创赛获奖名单和数学建模论文','按学校、关键词或奖项查 9,183 条获奖记录，找答辩 PPT、技术文档与论文全文，定位原始名单页码，分享给队友。免费免登录。',home)
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 print(len(urls),'pages',len(allrows),'records')

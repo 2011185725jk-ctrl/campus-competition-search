@@ -2,6 +2,8 @@
 
 [打开赛寻](https://2011185725jk-ctrl.github.io/campus-competition-search/)　·　[挑战杯答辩材料](https://2011185725jk-ctrl.github.io/campus-competition-search/challenge-cup/)　·　[国创赛获奖查询](https://2011185725jk-ctrl.github.io/campus-competition-search/innovation/)　·　[数学建模论文](https://2011185725jk-ctrl.github.io/campus-competition-search/modeling/)
 
+[国奖原件与路演](https://2011185725jk-ctrl.github.io/campus-competition-search/originals/)　·　[132 个高校专页](https://2011185725jk-ctrl.github.io/campus-competition-search/schools/)　·　[English · Compare M3 papers](https://2011185725jk-ctrl.github.io/campus-competition-search/modeling-en/)
+
 查自己学校拿过哪些奖，看看往届团队是怎么答辩的。打开网页就能用，无需注册、安装或上传项目书。
 
 [![赛寻搜索首页](docs/share.png)](https://2011185725jk-ctrl.github.io/campus-competition-search/)
@@ -20,7 +22,7 @@
 ## 资料范围
 
 - 9 份公开名单，9,183 条获奖记录。覆盖第十二、十七、十八届挑战杯学术科技作品竞赛，第十四届挑战杯创业计划竞赛主体赛，以及中国国际大学生创新大赛（2025）高教主赛道、青年红色筑梦之旅赛道。
-- 85 个项目，共 96 份资料。其中 21 份全文、11 份演示、1 份技术文档节选、1 份答辩稿和 62 份项目介绍。与名单存在重合。国际赛事参赛层次不同，可按选题参考。
+- 87 个项目，共 98 份资料。其中 21 份全文、11 份演示、1 份项目文档合订本（导读只取技术正文）、1 份答辩稿、2 段高校发布的路演录像和 62 份项目介绍。与名单存在重合。国际赛事参赛层次不同，可按选题参考。
 - 暂未核实到挑战杯和国创赛完整申报书或商业计划书。名单只用于核对奖项。部分旧站可能无法访问，引用前请核对原始文件。
 - [补充资料、报告失效链接或分享使用反馈](https://github.com/2011185725jk-ctrl/campus-competition-search/issues/new?template=feedback.md)。请只提交公开网址，勿上传个人信息或未公开的参赛文件。
 
@@ -31,6 +33,8 @@
 更新数据后使用 Python 3.10+ 执行 `python build.py` 和 `python check.py`。浏览器回归测试需 Node.js、Playwright 和 Chromium，运行 `node smoke.cjs`，可通过环境变量 `BROWSER_PATH` 指定本机浏览器。
 
 初始数据取自 [竞赛助手 v11.4.1 的公开索引](https://github.com/2011185725jk-ctrl/write-competition-application/tree/73deadeb3bf267c0c6952dfb844ac4b3513cae84/docs)。entries.json 记录项目来源，info.json 记录名单发布方和原文件摘要，roster.json 按来源、页码、奖项、学校、题名、地区标志排列。每份名单的行序用于分享链接，更新请保留现有顺序，新增届次使用新来源编号，并核对构建脚本中的计数。
+
+高校页包含手选学校及名单中至少有 20 条记录的学校，按原校名精确匹配。新增专题使用 campuses.json，校方视频单列在 recordings.json。
 
 代码采用 MIT 许可。请按原作者和赛事要求引用作品，使用检索工具可引用本仓库的 CITATION.cff。
 

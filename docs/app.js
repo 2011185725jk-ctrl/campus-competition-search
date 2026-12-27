@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const config=JSON.parse($('config').textContent);
-const aliases={北邮:'北京邮电大学',西交大:'西安交通大学',西交:'西安交通大学',西工大:'西北工业大学',上交:'上海交通大学',上交大:'上海交通大学',浙大:'浙江大学',北科大:'北京科技大学',北大:'北京大学',华科:'华中科技大学',华科大:'华中科技大学',北航:'北京航空航天大学',南航:'南京航空航天大学',川大:'四川大学',郑大:'郑州大学',大工:'大连理工大学',中科大:'中国科学技术大学',哈工大:'哈尔滨工业大学',北理工:'北京理工大学',西电:'西安电子科技大学',国创:'国创赛',数模:'数学建模'};
+const aliases={安理大:'安徽理工大学',南邮:'南京邮电大学',苏大:'苏州大学',武大:'武汉大学',复旦:'复旦大学',南大:'南京大学',华南理工:'华南理工大学',北邮:'北京邮电大学',西交大:'西安交通大学',西交:'西安交通大学',西工大:'西北工业大学',上交:'上海交通大学',上交大:'上海交通大学',浙大:'浙江大学',北科大:'北京科技大学',北大:'北京大学',华科:'华中科技大学',华科大:'华中科技大学',北航:'北京航空航天大学',南航:'南京航空航天大学',川大:'四川大学',郑大:'郑州大学',大工:'大连理工大学',中科大:'中国科学技术大学',哈工大:'哈尔滨工业大学',北理工:'北京理工大学',西电:'西安电子科技大学',国创:'国创赛',数模:'数学建模'};
 const fold=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}+#]/gu,'');
 const tabs=[...document.querySelectorAll('[data-t]')];
 let rows=[],byId,tab='all',selection=null,found=[],limit=12,timer;
@@ -47,7 +47,7 @@ function render(){
 
 }
 function prepare(r){
- const tag={fulltext:'全文 论文 报告',deck:'答辩 演示 ppt 幻灯片',speech:'答辩稿 讲稿',excerpt:'技术文档 节选',award:'获奖名单',showcase:'项目介绍'};
+ const tag={video:'路演 视频 录像 答辩',fulltext:'全文 论文 报告',deck:'答辩 演示 ppt 幻灯片 全文',speech:'答辩稿 讲稿',excerpt:'技术文档 节选',award:'获奖名单',showcase:'项目介绍'};
  const extra=r.event.includes('Mathematical Modeling')?'数学建模':'';
  r.text=[r.title,r.event,r.school,r.year,r.award,r.extra,extra,...r.kinds.map(k=>tag[k])].map(fold).join(' ');
  r.core=fold(r.title+' '+r.school);
@@ -56,16 +56,18 @@ function prepare(r){
 function search(){
  if(!byId)return;
  const q=$('q').value.trim(),event=$('event').value,award=$('award').value,year=$('year').value;
- const words=q.replace(/(挑战杯|国创赛|国创|数学建模|数模|一等奖|金奖|银奖|特等奖|答辩|全文|论文|ppt|20\d\d年?)/gi,' $1 ').split(/[\s,，、]+/).map(s=>fold(s.replace(/^(20\d\d)年$/,'$1'))).filter(Boolean).map(w=>Object.hasOwn(aliases,w)?aliases[w]:w);
+ const words=q.replace(/国奖|国赛/g,' ').replace(/(挑战杯|国创赛|国创|路演|视频|数学建模|数模|一等奖|金奖|银奖|特等奖|答辩|全文|论文|ppt|20\d\d年?)/gi,' $1 ').split(/[\s,，、]+/).map(s=>fold(s.replace(/^(20\d\d)年$/,'$1'))).filter(Boolean).map(w=>Object.hasOwn(aliases,w)?aliases[w]:w);
  const pool=selection||rows;
  found=pool.filter(r=>{
   if(tab==='saved'&&!saved.has(r.id))return false;
   if(!['all','saved'].includes(tab)&&!(tab==='talk'?r.kinds.some(k=>['speech','deck','excerpt'].includes(k)):r.kinds.includes(tab)))return false;
+  if(/国奖|国赛/.test(q)&&!/(挑战杯|国创赛|互联网\+|全国大学生数学建模)/.test(r.event))return false;
+  if(words.includes('视频')&&!r.kinds.includes('video'))return false;
   if(words.includes('ppt')&&!r.kinds.includes('deck'))return false;
-  if(words.includes('全文')&&!r.kinds.includes('fulltext'))return false;
-  if(words.includes('答辩')&&!r.kinds.some(k=>['deck','speech','excerpt'].includes(k)))return false;
+  if(words.includes('全文')&&!r.kinds.includes('fulltext')&&!(r.kinds.includes('deck')&&words.includes('ppt')))return false;
+  if(words.includes('答辩')&&!r.kinds.some(k=>['deck','speech','excerpt','video'].includes(k)))return false;
   if(year&&r.year!==year||award&&r.award!==award||event&&!(r.event.includes(event)||(event==='数学建模'&&r.event.includes('Mathematical Modeling'))))return false;
-  return (!q||words.length>0)&&words.every(w=>r.text.includes(w));
+  return (!q||words.length>0||/国奖|国赛/.test(q))&&words.every(w=>r.text.includes(w));
  });
  if(q)found.sort((a,b)=>words.filter(w=>b.core.includes(w)).length-words.filter(w=>a.core.includes(w)).length);
  const n=found.filter(r=>r.kinds.includes('award')).length;
@@ -74,6 +76,7 @@ function search(){
   tab==='saved'&&!saved.size?'点击结果中的「☆ 收藏」，即可在此生成分享链接。':'未找到匹配资料。试试缩短关键词、清空筛选，或到下方专题查阅原名单。');
  if(/申报书|商业计划书/.test(q))$('status').textContent=(found.length?'以下仅为相关条目。':'')+'暂未核实到挑战杯或国创赛完整申报书、商业计划书。可搜索「夏小满」看路演稿节选，或按学校查名单。';
  $('missing').hidden=found.length>0;
+ if(/申报书|商业计划书/.test(q))add($('status'),'a',' 查看原件与访问说明 →',{href:'originals/'});
  $('batch').hidden=!found.length||tab!=='saved'&&!selection;
  $('share').hidden=found.length>24;
  tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===tab)));

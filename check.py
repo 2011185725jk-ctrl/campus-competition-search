@@ -5,11 +5,11 @@ from urllib.parse import urljoin, urlsplit
 site='https://2011185725jk-ctrl.github.io/campus-competition-search/'
 docs=Path(__file__).resolve().parent/'docs'
 urls=[n.text for n in ET.parse(docs/'sitemap.xml').iterfind('.//{*}loc')]
-assert len(set(urls))==len(urls)==19
+assert len(set(urls))==len(urls) and len(urls)>=140
 assert gzip.decompress((docs/'catalog.gz').read_bytes())==(docs/'catalog.json').read_bytes()
 data=json.loads((docs/'catalog.json').read_bytes())
 ids={r['id']:r for r in data}
-assert len(ids)==len(data)==9268
+assert len(ids)==len(data)==9270
 assert [ids[i]['links'][0][1].split('#')[-1] for i in ['g25-324','s14-8']]==['page=42','page=1']
 class Links(HTMLParser):
     def handle_starttag(self,tag,attrs):
@@ -32,3 +32,16 @@ for url in urls:
     Links().feed(text)
 assert len(titles)==len(urls) and (docs/'share.png').is_file()
 print('Passed: static links, metadata, index compression, stable sample IDs')
+
+from collections import Counter
+counts=Counter(x['school'] for x in data if x['kinds']==['award'])
+assert counts['南京邮电大学']==22 and counts['安徽理工大学']==26
+assert len([x for x in data if x['kinds']==['video']])==2
+assert len(ids['suda-metro']['links'])==3
+assert ids['cc19-bupt-deck']['links'][0][0].endswith('27 页')
+assert len(ids['cc19-bupt-deck']['links'])>=3
+for slug in ('originals','modeling-en','schools','aust','njupt'):
+    s=(docs/slug/'index.html').read_text('utf8')
+    assert not any(tag in s for tag in ('@us-m','@proof','@cc19','@suda','@inno','@count'))
+    if slug=='modeling-en':assert s.count('.pdf"')==3
+print('Passed: school counts, original links and English guide')

@@ -8,3 +8,9 @@
 h3{text-wrap:balance}
 @media(max-width:370px){.kicker{font-size:9px;letter-spacing:.25px}.hero{background-size:60px}.hot{gap:5px}}
 @media(min-width:371px) and (max-width:425px){.kicker{letter-spacing:.4px}}
+
+.campuses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:0 24px}
+.campuses a{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.campuses small{white-space:nowrap}
+.guide h2{margin-top:34px}.guide p{overflow-wrap:anywhere}
+@media(max-width:415px){.tabs{font-size:12px}.tabs button{padding:12px 0}}

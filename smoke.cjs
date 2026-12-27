@@ -23,7 +23,7 @@ for(const width of [1360,390,320]){
   await page.setViewportSize({width,height:940});
  }
  assert((await status.textContent()).includes('9,183'));
- for(const [query,title] of [['北邮 答辩','推理大模型'],['数模','Heat wave'],['启华科技','启华科技'],['西交大 粉擎速递','粉擎速递'],['挑战杯PPT','推理大模型'],['国创赛金奖','角壁智行'],['水凝胶','水凝胶']]){
+ for(const [query,title] of [['苏大 路演视频','迷流寻踪'],['南邮','新信向柔'],['安理大','爆轰引擎'],['挑战杯 答辩PPT全文','推理大模型'],['北邮 答辩','推理大模型'],['数模','Heat wave'],['启华科技','启华科技'],['西交大 粉擎速递','粉擎速递'],['挑战杯PPT','推理大模型'],['国创赛金奖','角壁智行'],['水凝胶','水凝胶']]){
   await q.fill(query);await q.press('Enter');
   const result=await page.locator('#list').innerText();
   assert(result.includes(title),query+' '+result.slice(0,110));
@@ -40,7 +40,7 @@ for(const width of [1360,390,320]){
  const download=page.waitForEvent('download');await page.click('#download');
  assert(fs.readFileSync(await (await download).path(),'utf8').includes('#page=42'));
  await page.click('#reset');await page.click('#more');assert.equal(await page.locator('article').count(),24);
- for(const slug of ['','challenge-cup/','finance/','xjtu/','modeling/']){
+ for(const slug of ['','originals/','schools/','modeling-en/','aust/','njupt/','challenge-cup/','finance/','xjtu/','modeling/']){
   if(slug)await page.goto(site+slug);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width+' '+slug);
  }

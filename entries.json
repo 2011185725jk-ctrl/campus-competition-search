@@ -78,12 +78,12 @@
   "method": "speed",
   "subjects": "大语言模型 大模型 模型量化 量化 推理速度 推理加速 算子优化 算子融合 并行计算 模型精度 昇腾 LLM",
   "keywords": "LLM inference speed AI BUPT ParCIS SH-05 Huawei 515501 operator optimization parallel computing quantization 北邮 推理加速",
-  "zhNote": "先对读答辩第 5 页与技术汇编原文件第 11 页的架构图。再翻到答辩第 16–19 页，看加速后精度有没有变化。",
+  "zhNote": "27 页决赛 PPT 与 44 页合订本。先对读 PPT 第 5 页与合订本第 11 页的架构图，再核对 PPT 第 16–19 页的精度和速度。",
   "read": "Compare the architecture on slide 5 with page 11 of the team’s compilation. On slides 16–19, check whether faster inference changed accuracy.",
   "zhEvent": "挑战杯 · 揭榜挂帅",
   "legacy": false,
   "caution": [
-   "",
+   "合订本包含报名表及项目总体文档。建议从文件第 7 页读到第 42 页，勿转载个人信息。",
    ""
   ]
  },
