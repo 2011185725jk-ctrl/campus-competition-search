@@ -6,6 +6,8 @@
 
 查自己学校拿过哪些奖，看看往届团队是怎么答辩的。打开网页就能用，无需注册、安装或上传项目书。
 
+**给下一届留一句话**　如果再答辩一次，你会改哪一页？[写一则团队手记](https://2011185725jk-ctrl.github.io/campus-competition-search/studio/) · [下载征稿海报](https://2011185725jk-ctrl.github.io/campus-competition-search/invite.png)
+
 [![赛寻搜索首页](docs/share.png)](https://2011185725jk-ctrl.github.io/campus-competition-search/)
 
 ## 你的团队也可以留下一页
