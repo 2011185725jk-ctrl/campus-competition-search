@@ -21,6 +21,6 @@
 <textarea readonly id="payload" rows="10" aria-label="投稿文字"></textarea>
 <button type="button" id="copy" class="go">复制投稿文字</button>　<a href="@submit" target="_blank" rel="noreferrer">去 GitHub 提交 ↗</a></section>
 </form>
-<div class="pin"><small>排版预览 · 仅本机可见</small><div class="proofcard"><span id="pyear"></span><h2 id="ptitle">作品名称</h2><strong id="pcredit">团队署名</strong><p id="paward"></p><p id="psummary">这里会显示你们亲历的一段故事。</p></div>
+<div class="pin"><small>排版预览 · 仅本机可见</small><canvas width="540" height="720" id="localArt" aria-label="本地试排海报"></canvas><div class="proofcard"><span id="pyear"></span><h2 id="ptitle">作品名称</h2><strong id="pcredit">团队署名</strong><p id="paward"></p><p id="psummary">这里会显示你们亲历的一段故事。</p></div>
 <p>赛寻不托管稿件。获奖依据、作品来源和授权经人工核对后，作品才会进入展厅及搜索结果。</p><a href="../rights/">查看授权范围和撤回方式 →</a></div></div>
-<script src="../studio/form.js" defer></script>
+<script src="../card.js" defer></script><script src="../studio/form.js" defer></script>

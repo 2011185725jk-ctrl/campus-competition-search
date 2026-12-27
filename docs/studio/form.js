@@ -5,7 +5,13 @@ function clearDraft(){
  get('ready').hidden=true;get('payload').value='';get('problem').textContent='';
  get('copy').textContent='复制投稿文字';
 }
+let frame;
 function preview(){
+ cancelAnimationFrame(frame);
+ frame=requestAnimationFrame(()=>{
+  const data=Object.fromEntries(new FormData(form));
+  drawEdition(get("localArt"),{...data,title:data.title||"作品名称",credit:data.credit||"团队署名",event:data.event||"赛事与赛道"});
+ });
  clearDraft();
  get('pyear').textContent=[field('year'),field('school')].filter(Boolean).join(' · ');
  for(const [k,fallback] of Object.entries({title:'作品名称',credit:'团队署名',summary:'这里会显示你们亲历的一段故事。'}))

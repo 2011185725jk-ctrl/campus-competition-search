@@ -45,10 +45,15 @@ try{
  if(process.env.TEST_TEAM){
   await page.goto(base+'team-123/');
   await page.waitForSelector('#poster:not([hidden])');
+  for(const width of [320,390,1320]){
+   await page.setViewportSize({width,height:940});
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   if(process.env.PREVIEW)await page.screenshot({path:process.env.PREVIEW+'work'+width+'.png',fullPage:true});
+  }
   const downloaded=page.waitForEvent('download');
   await page.click('#savePoster');
   const image=fs.readFileSync(await (await downloaded).path());
-  assert.equal(image.readUInt32BE(16),1080);assert.equal(image.readUInt32BE(20),1440);
+  assert.equal(image.readUInt32BE(16),2160);assert.equal(image.readUInt32BE(20),2880);
   if(process.env.PREVIEW)fs.writeFileSync(process.env.PREVIEW+'poster.png',image);
  }
  if(process.env.TEST_PDF){

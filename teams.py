@@ -60,12 +60,12 @@ def panel(item,repo):
     v={k:esc(str(x)) for k,x in item.items()}
     identity=json.dumps({k:item[k] for k in ('year','event','issue','school','title','credit','award')},ensure_ascii=False)
     citation=' · '.join(v[k] for k in ['credit','title','event','year','award','source'])
-    return f"""<div class="guide"><a href="../teams/">← 作品展</a>
+    return f"""<div class="guide edition"><section><a href="../teams/">← 作品展</a>
 <div class="byline">团队投稿　/　{v['school']}　·　{v['year']}</div>
 <h1>{v['title']}</h1><p>署名　<strong>{v['credit']}</strong></p>
-<p>{v['event']}　{v['award']}</p><h2>团队手记</h2><p>{v['summary']}</p>
+<p>{v['event']}　{v['award']}</p><h2>团队手记</h2><p class="memo">{v['summary']}</p>
 <a class="go" href="{v['source']}" rel="noreferrer ugc">查看{v['kind']} ↗</a>　<a href="{v['proof']}" rel="noreferrer ugc">核对奖项 ↗</a>
-<h2>署名海报</h2><canvas hidden width="1080" height="1440" id="poster" aria-label="署名海报"></canvas>
-<button class="go" disabled id="savePoster">下载作品海报</button>
+</section><aside><h2>署名海报</h2><canvas hidden width="2160" height="2880" id="poster" aria-label="署名海报"></canvas>
+<button class="go" disabled id="savePoster">下载高清海报 · PNG</button></aside><section class="sources">
 <h2>引用与使用</h2><p id="ref">{citation}</p><button class="go" id="cite">复制出处</button><br><small>如需复用作品、图片或表格，请先向权利人取得相应许可。</small>
-<p><a href="{repo}/issues/{v['issue']}">查看投稿声明</a>　<a href="../rights/">更正署名或撤回</a></p></div><script type="application/json" id="identity">{identity}</script><script src="../card.js" defer></script>"""
+<p><a href="{repo}/issues/{v['issue']}">查看投稿声明</a>　<a href="../rights/">更正署名或撤回</a></p></section></div><script type="application/json" id="identity">{identity}</script><script src="../card.js" defer></script>"""
