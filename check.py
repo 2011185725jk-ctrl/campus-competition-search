@@ -45,7 +45,7 @@ assert len(ids['cc19-bupt-deck']['links'])>=3
 for slug in ('originals','modeling-en','schools','aust','njupt'):
     s=(docs/slug/'index.html').read_text('utf8')
     assert not any(tag in s for tag in ('@us-m','@proof','@cc19','@suda','@inno','@count'))
-    if slug=='modeling-en':assert s.count('.pdf"')==3
+    if slug=='modeling-en':assert sorted(re.findall(r'\.pdf#page=(\d+)"',s))==['10','8','9']
 print('Passed: school counts, original links and English guide')
 
 restricted=[r for r in data if '统一身份认证' in r.get('warning','')]
@@ -85,3 +85,15 @@ assert (docs/'vendor/qrcode-LICENSE.txt').is_file()
 assert (docs/'schoolcard/preview.png').is_file()
 assert site+'schoolcard/preview.png' in (docs/'schoolcard/index.html').read_text('utf8')
 print('Passed: school-specific cards for',len(schools),'landing pages and',sum(counts.values()),'award page links')
+
+import workshop
+for slug,exercise in workshop.SHEET.items():
+    page=(docs/slug/'index.html').read_text('utf8')
+    assert site+slug+'/preview.png' in page and (docs/slug/'preview.png').is_file()
+    assert page.count('class="pick"')==page.count('class="task"')==3
+    assert "connect-src 'none'" in page and workshop.RELEASE+exercise['file'] in page
+    pages=sorted(re.findall(r'#page=(\d+)"',page))
+    assert pages==(['1','42'] if slug=='award-check' else ['10','8','9'])
+assert all('warning threshold' not in (docs/slug/'index.html').read_text('utf8') for slug in ['modeling-en','model-check-en'])
+assert '图 7–10' in ids['us-m32']['note']
+print('Passed: three printable reading exercises and exact PDF anchors')

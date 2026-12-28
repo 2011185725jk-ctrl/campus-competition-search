@@ -1,6 +1,6 @@
 """Rebuild the public directory with Python 3.10+, offline."""
 from pathlib import Path
-import json,re,teams
+import json,re,teams,workshop
 from html import escape as e
 from collections import Counter
 import gzip, hashlib
@@ -94,7 +94,7 @@ guides={
 'challenge-cup':('挑战杯','挑战杯答辩 PPT、技术文档与获奖名单','先看北邮决赛 PPT 第 5 页，再看技术汇编第 11 页。同一张架构图，哪些细节留给了书面稿？华中科技大学公开的是答辩稿。专项奖和主体赛分开核对。',['cc19-bupt-deck','cc19-hust-speech','cc-hnu','cc-hznu','cc17-wx-sjtu','cc17-wx-scu','cc17-wx-thu'],['b18','b17','t12','f12','s12','d12']),
 'innovation':('国创赛','中国国际大学生创新大赛 2025 获奖名单与项目介绍','先分清高教主赛道和青年红色筑梦之旅。想看机器人如何过墙角，从北科大“角壁智行”读起。以下是高校介绍，尚未核实到这些项目的完整申报书。',[x['id'] for x in rows if x['event']=='国创赛'],['g25','r25']),
 'startup':('创业计划','挑战杯创业计划竞赛金奖项目与路演稿','清华大学“启华科技”在第十四届小挑获主体赛金奖，在 2025 国创赛获高教主赛道银奖。下方列出两份名单的页码。想看商业模式的讲法，可另读互联网+ “夏小满”的删节讲稿。',['suda-metro','suda-media','nju-ks','nju-aj','inno2021-xmx','cc-qh','cc-zj','cc-jh'],['s14']),
-'modeling':('数学建模','数学建模获奖论文全文与同题对读','M3 的三支队伍解答同一道热浪题。先比较各队怎样定义高温，再看用电需求和预警阈值。另附国内赛题的病床安排论文，奖级按高校页面标注。',['us-m31','us-m32','us-m33','cn-gx-2009'],[]),
+'modeling':('数学建模','数学建模获奖论文全文与同题对读','M3 的三支队伍解答同一道热浪题。翻到三份 PDF 的第 10、9、8 页，比较他们怎样改变输入、检验室温预测。另附国内赛题的病床安排论文，奖级按高校页面标注。',['us-m31','us-m32','us-m33','cn-gx-2009'],[]),
 'finance':('商业分析','CFA 研究挑战赛冠军报告与答辩演示','先看滑铁卢大学报告第 2 页的业务指标，再去第 7–9 页核对估值假设。把答辩演示中删减的假设列出来，准备评委追问。',[x['id'] for x in rows if x['id'].startswith('cfa-')],[]),
 'research':('研究论文','统计分析、科学写作与灾害研究获奖论文','按选题选择阅读方法。统计论文看比较对象，科学短文看定义和反例，灾害研究看证据边界。各赛事的参赛年龄与资格不同，请查当届规则。',[x['id'] for x in rows if x['id'].startswith(('jp-','gb-','us-colo'))],[])}
 schools={'thu':'清华大学','zju':'浙江大学','sjtu':'上海交通大学','xjtu':'西安交通大学','bupt':'北京邮电大学','hust':'华中科技大学','ustb':'北京科技大学','scu':'四川大学','npu':'西北工业大学','zzu':'郑州大学','nuaa':'南京航空航天大学','dlut':'大连理工大学'}
@@ -122,8 +122,13 @@ def render(slug,title,desc,content,lang='zh-CN'):
   policy=('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; connect-src \'self\'; '
           'img-src \'self\' blob: data:; style-src \'self\'; base-uri \'none\'; form-action \'none\'; object-src \'none\'">'
           '<link rel="stylesheet" href="../school.css">')
- if slug in ('studio/','studio-en/','redact/'):
+ if slug in ('studio/','studio-en/','redact/') or slug.rstrip('/') in workshop.SHEET:
   policy='''<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">'''
+ if slug.rstrip('/') in workshop.SHEET:
+  policy+='<link rel="stylesheet" href="../workshop.css">'
+  image=slug+'preview.png'
+  if slug.startswith('model-check'):
+   policy+=f'<link rel="alternate" hreflang="en" href="{site}model-check-en/"><link rel="alternate" hreflang="zh-CN" href="{site}model-check/">'
  if slug in ('studio/','studio-en/'):
   policy+='<link rel="stylesheet" href="../studio/note.css">'
   image=slug+'preview.png'
@@ -149,7 +154,8 @@ for slug,(name,title,desc,ids,codes) in guides.items():
   block+='<p><a href="https://www.moe.gov.cn/srcsite/A08/s7056/202602/t20260227_1429516.html" target="_blank" rel="noopener noreferrer">教育部公布的获奖通知及附件 ↗</a>　<a href="../schoolcard/#start=g25-96">选几项做苏州大学选题卡 →</a></p>'
   block+='<h2>同一届金奖，不同组别</h2><p>苏州大学的三项金奖分别来自本科生创意组、本科生创业组和研究生创意组。先看校方公示的组别，再回到名单第 12 页查原题名。</p>'
   block+=''.join(line(x) for x in awards if x['school']=='苏州大学' and x['award']=='金奖' and x['year']=='2025')
- if slug=='modeling':block+='<p><a href="../modeling-en/" lang="en">Read the English comparison guide →</a></p>'
+ if slug=='modeling':block+='<p><a href="../model-check/">三人读图练习 · 带一张 A4 纸去组会 →</a>　<a href="../modeling-en/" lang="en">English →</a></p>'
+ if slug in ('startup','innovation','challenge-cup'):block+='<p><a href="../award-check/">启华科技拿了金奖，还是银奖？用两份名单查一次 →</a></p>'
  if slug in ['innovation','challenge-cup','startup']:block+='<p><a href="../originals/">查看原件、录像和校内访问说明 →</a></p>'
  guide(slug,title,desc,block+'<h2>选读资料</h2>'+''.join(line(projects[i]) for i in ids),'topic='+slug)
 campus_links=''.join(f'<a href="../{k}/">{e(v)} <small>{school_counts[v]} 条</small></a>' for k,v in sorted(schools.items(),key=lambda kv:-school_counts[kv[1]]))
@@ -171,6 +177,7 @@ for k in ['cc19-bupt-deck','cc19-hust-speech','suda-metro','suda-media','inno202
  library=library.replace('@'+k,line(projects[k]))
 render('originals/','挑战杯决赛答辩 PPT 与国创赛资料核验','按原件、路演录像、演讲节选和校内访问分类，查看能公开核对的原文、页数与奖项。',library)
 def template(name):return (root/(name+'.html')).read_text('utf-8-sig')
+workshop.make(render,projects,allrows)
 studio=template('studio').replace('@kinds',''.join('<option>'+t+'</option>' for t in teams.KINDS)).replace('@consent',e(teams.CONSENT)).replace('@submit',repo+'/issues/new?template=team.md')
 render('studio/','给下一届留一句话 · 获奖团队投稿','用一句备赛经验做一张署名手记卡，本机保存，无需注册。获奖团队可另行申请展示。',studio)
 labels=('Project overview','Full application','Full business plan','Full presentation','Excerpt','Pitch recording')

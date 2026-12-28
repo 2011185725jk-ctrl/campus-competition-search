@@ -12,6 +12,13 @@
 
 [![赛寻搜索首页](docs/share.png)](https://2011185725jk-ctrl.github.io/campus-competition-search/)
 
+## 组会只有十分钟
+
+- [“启华科技”拿了金奖还是银奖？](https://2011185725jk-ctrl.github.io/campus-competition-search/award-check/) 三个人各查一处，把校方报道、挑战杯和国创赛两份名单对齐。
+- [模拟 1,000 次，等于实测 1,000 次吗？](https://2011185725jk-ctrl.github.io/campus-competition-search/model-check/) 按页码读三篇 M3 获奖论文的敏感性分析，再用一组自拟数据算误差。[English worksheet](https://2011185725jk-ctrl.github.io/campus-competition-search/model-check-en/)
+
+手机可直接作答、核对出处，也可以[下载 A4 练习纸](https://github.com/2011185725jk-ctrl/campus-competition-search/releases/tag/workshop-01)。均为本站原创阅读练习，原文在各自发布方网站。
+
 ## 你的团队也可以留下一页
 
 [预览署名和投稿](https://2011185725jk-ctrl.github.io/campus-competition-search/studio/)　·　[作品展](https://2011185725jk-ctrl.github.io/campus-competition-search/teams/)　·　[在本机处理 PDF](https://2011185725jk-ctrl.github.io/campus-competition-search/redact/)
