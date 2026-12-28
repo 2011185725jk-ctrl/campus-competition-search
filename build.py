@@ -122,13 +122,21 @@ def render(slug,title,desc,content,lang='zh-CN'):
   policy=('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; connect-src \'self\'; '
           'img-src \'self\' blob: data:; style-src \'self\'; base-uri \'none\'; form-action \'none\'; object-src \'none\'">'
           '<link rel="stylesheet" href="../school.css">')
- if slug in ('studio/','redact/'):
+ if slug in ('studio/','studio-en/','redact/'):
   policy='''<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">'''
+ if slug in ('studio/','studio-en/'):
+  policy+='<link rel="stylesheet" href="../studio/note.css">'
+  image=slug+'preview.png'
+  policy+=f'<link rel="alternate" hreflang="en" href="{site}studio-en/"><link rel="alternate" hreflang="zh-CN" href="{site}studio/">'
+ footer=f'<footer><b>赛寻</b>　独立开源项目，非赛事官网。请遵守原作者许可和当届比赛规则。<div><a href="{prefix}rights/">权利与撤回</a>　<a href="{feedback}">纠错</a>　<a href="{repo}">GitHub</a>　<a href="{skill}">进阶排版 Skill ↗</a>　<a href="{prefix}sitemap.xml">站点地图</a></div></footer>'
+ if lang=='en':
+  footer=f'<footer><b>Saixun</b>　Independent student project index. Check event rules and obtain permission before reusing work.<div><a href="{repo}/issues/new?template=rights.md" rel="noreferrer">Request removal</a>　<a href="{repo}">GitHub</a>　<a href="{prefix}studio-en/">Field notes</a>　<a href="{prefix}sitemap.xml">Sitemap</a></div></footer>'
+  nav='<header><a class="brand" href="../"><img src="../mark.svg" width="32" height="32" alt="">Saixun</a><nav><a href="../modeling-en/">Papers</a><a href="../teams/">Projects</a><a href="../studio/" lang="zh-CN">中文</a></nav></header>'
  save(slug+'index.html',f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">{policy}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} | 赛寻</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{e(title)} · 赛寻"><meta property="og:type" content="website"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{site}{image}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{prefix}mark.svg"><link rel="stylesheet" href="{prefix}style.css"><link rel="stylesheet" href="{prefix}journal.css"><script type="application/ld+json">{compact(data)}</script></head>
-<body>{nav}<main>{content}</main><footer><b>赛寻</b>　独立开源项目，非赛事官网。请遵守原作者许可和当届比赛规则。<div><a href="{prefix}rights/">权利与撤回</a>　<a href="{feedback}">纠错</a>　<a href="{repo}">GitHub</a>　<a href="{skill}">进阶排版 Skill ↗</a>　<a href="{prefix}sitemap.xml">站点地图</a></div></footer></body></html>""")
+<body>{nav}<main>{content}</main>{footer}</body></html>""")
 def guide(slug,title,desc,items,query):
  search='../#'+query
  render(slug+'/',title,desc,f'<div class="guide"><a href="../">← 全站搜索</a><h1>{e(title)}</h1><p>{e(desc)}</p><a class="go" href="{search}">在搜索页筛选与收藏 →</a>{items}<a class="go" href="{search}">检索更多资料 →</a></div>')
@@ -164,7 +172,12 @@ for k in ['cc19-bupt-deck','cc19-hust-speech','suda-metro','suda-media','inno202
 render('originals/','挑战杯决赛答辩 PPT 与国创赛资料核验','按原件、路演录像、演讲节选和校内访问分类，查看能公开核对的原文、页数与奖项。',library)
 def template(name):return (root/(name+'.html')).read_text('utf-8-sig')
 studio=template('studio').replace('@kinds',''.join('<option>'+t+'</option>' for t in teams.KINDS)).replace('@consent',e(teams.CONSENT)).replace('@submit',repo+'/issues/new?template=team.md')
-render('studio/','获奖团队自主投稿','预览团队署名，提供公开项目介绍与获奖来源，原件由团队保管。',studio)
+render('studio/','给下一届留一句话 · 获奖团队投稿','用一句备赛经验做一张署名手记卡，本机保存，无需注册。获奖团队可另行申请展示。',studio)
+labels=('Project overview','Full application','Full business plan','Full presentation','Excerpt','Pitch recording')
+kind_menu=''.join(f'<option value="{e(t)}">{e(label)} · {e(t)}</option>' for t,label in zip(teams.KINDS,labels,strict=True))
+english=(template('studio-en').replace('@kinds',kind_menu).replace('@consent',e(teams.CONSENT_EN))
+         .replace('@submit',repo+'/issues/new?template=team-en.md').replace('@rights',repo+'/issues/new?template=rights.md'))
+render('studio-en/','A note for next year’s team','Make a free, credited field note for your student team. Save the image locally. Applying for a public project page is optional.',english,'en')
 render('rights/','署名、授权与撤回','作品投稿范围、隐私和权利反馈渠道。',template('rights').replace('@rights',repo+'/issues/new?template=rights.md'))
 render('redact/','本机 PDF 脱敏','逐页遮挡敏感区域、移除整页后下载图片版 PDF。在浏览器中处理。',template('redact'))
 for item,row in zip(approved,submitted):

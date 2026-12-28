@@ -1,0 +1,43 @@
+<form id="entry" autocomplete="off">
+ <section class="compose">
+  <div class="paperinput">
+   <div class="notehead"><span>SAIXUN　/　FIELD NOTES</span><a href="../studio/" lang="zh-CN">中文</a></div>
+   <h1>A note for next year’s team</h1>
+   <p class="lead">Which figure did you redraw three times? Save one lesson for the next team.</p>
+   <label>One detail you wish you’d known<textarea name="summary" maxlength="220" rows="4" required placeholder="For example, we replaced the accuracy chart with the three cases we missed."></textarea></label>
+   <div class="notehead"><small id="count">0 / 220</small><button type="button" class="promptnext" id="another">Try another prompt</button></div>
+   <label>Credit on card (optional)<input name="credit" maxlength="44" placeholder="Team, pen name or anonymous"></label>
+   <label class="consent"><input type="checkbox" id="addQR"><span>Add a QR code to this blank editor. No draft text is encoded.</span></label>
+   <div class="noteActions"><button type="button" class="ink" id="saveNote">Save card ↓</button><button type="button" id="reviewNote" class="promptnext">Preview</button><a href="#publish">Submit a story ↓</a></div>
+   <p id="noteAlert" role="status"></p>
+   <small>Saving a card does not publish it. Use your own words. Leave out contact details, private data and confidential work.</small>
+  </div>
+  <div class="artpad"><canvas id="note" width="1620" height="2160" role="img" aria-label="Private note preview"></canvas><p>Local preview　/　1620 × 2160 PNG</p></div>
+ </section>
+ <div class="workbench" id="publish">
+  <div class="registration">
+   <span class="overline">OPTIONAL　/　AWARD RECIPIENTS</span>
+   <h2>Pair the note with your project</h2>
+   <p>To apply for a project page, add a credit above (or “Anonymous team”) and the details below. We check the award and permissions before listing a project. No attachments.</p>
+   <p id="preset" hidden>Check the prefilled details against the official list. Credit, sources and permissions are always yours to supply.</p>
+   <label>Project title<input name="title" maxlength="80" required></label>
+   <label>School or university<input name="school" maxlength="48" required></label>
+   <label>Competition and category<input name="event" maxlength="54" required></label>
+   <div class="pair"><label>Year<input name="year" inputmode="numeric" pattern="(19|20)[0-9]{2}" maxlength="4" required></label><label>Exact award<input name="award" maxlength="40" required></label></div>
+   <label>Public material<select name="kind">@kinds</select></label>
+   <label>Public team or university project page<input type="url" name="source" maxlength="300" required placeholder="https://"></label>
+   <label>Public results page from the organizer or university<input type="url" name="proof" maxlength="300" required placeholder="https://"></label>
+   <small>Use public HTTPS pages with no login, query strings or access codes. A project introduction is enough. Originals stay with you.</small>
+   <label class="consent"><input type="checkbox" id="consent" required><span>@consent</span></label>
+   <label class="consent"><input type="checkbox" id="public" required><span>I understand a GitHub issue is public immediately, including my GitHub handle. History and copies may remain after removal. Site review only affects listing here.</span></label>
+   <button class="go">Review my submission</button><button type="reset">Clear all</button>
+   <p role="alert" id="problem"></p>
+   <section id="ready" hidden><h2>Review before posting</h2><p>Copy the entire text into the GitHub issue template. Posting the issue makes it public. The material type appears in Chinese alongside its English label in the selector.</p>
+   <textarea readonly id="payload" rows="10" aria-label="Submission text"></textarea>
+   <button type="button" id="copy" class="go">Copy entry</button>　<a href="@submit" target="_blank" rel="noreferrer">Open GitHub form ↗</a></section>
+  </div>
+  <div class="pin"><small>PROJECT PREVIEW　/　UNPUBLISHED</small><canvas width="540" height="720" id="localArt" aria-label="Poster preview"></canvas><div class="proofcard"><span id="pyear"></span><h2 id="ptitle">Project</h2><strong id="pcredit">Credit</strong><p id="paward"></p><p id="psummary"></p></div>
+  <p>Get permission from all contributors and rights holders. We do not host original files. To request a correction or removal, share the public link and request only. Never post personal information.</p><a href="@rights" rel="noreferrer">Request removal on GitHub ↗</a><p><a href="../modeling-en/">Compare three award papers →</a></p></div>
+ </div>
+</form>
+<script src="../vendor/qrcode-1.4.4.js" defer></script><script src="../card.js" defer></script><script src="../studio/form.js" defer></script><script src="../studio/note.js" defer></script>

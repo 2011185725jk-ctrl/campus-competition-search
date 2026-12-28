@@ -10,6 +10,9 @@ FIELDS = dict(title=80, credit=44, school=48, event=54, year=4, award=40,
               summary=220, source=300, proof=300, kind=24)
 KINDS = ('项目介绍','申报书全文','商业计划书全文','答辩演示全文','原稿节选','路演录像')
 CONSENT = '我已获团队授权和署名同意，允许赛寻免费、非独占展示上述文字、署名和来源链接。已核对原站公开权限、第三方素材和隐私，未授权赛寻转载原件。'
+CONSENT_EN = ('I have team authorization and permission for the credit. I grant Saixun a free, '
+              'non-exclusive right to display this text, credit and links. I checked public access, '
+              'third-party rights and privacy. This does not authorize redistribution of original files.')
 RISK = re.compile(r'[＠@]|\d{7,}|(?:学号|证件号|身份证|住址|手机号|电话|微信|联系地址|邮箱)|[<>\x00-\x1f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]')
 def public_url(s):
     u=urlsplit(s)
@@ -25,7 +28,7 @@ def public_url(s):
 
 def validate(record):
     import unicodedata
-    if set(record)!=set(FIELDS)|{'consent','issue'} or record.get('consent')!=CONSENT:
+    if set(record)!=set(FIELDS)|{'consent','issue'} or record.get('consent') not in (CONSENT,CONSENT_EN):
         raise ValueError('字段或授权声明缺失')
     if type(record['issue'])!=int or record['issue']<1:raise ValueError('投稿编号无效')
     for key,n in FIELDS.items():

@@ -11,6 +11,10 @@ sample=dict(issue=123,credit='示例团队 · 演示用',title='校园旧书流�
 
 def test():
     teams.validate(sample)
+    teams.validate({**sample,'credit':'Anonymous team','consent':teams.CONSENT_EN})
+    try:teams.validate({**sample,'consent':teams.CONSENT_EN[:60]})
+    except ValueError:pass
+    else:raise AssertionError('incomplete permission')
     for k,v in [('credit','example@example.org'),('issue',True),('consent',''),('title','</script>'),
                 ('summary','138 0013 8000'),('source','http://open.org/'),
                 ('proof','https://127.0.0.1/'),('source','https://site.org/a.pdf'),

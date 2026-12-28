@@ -8,7 +8,7 @@
 
 **[选三项，做一张本校选题卡](https://2011185725jk-ctrl.github.io/campus-competition-search/schoolcard/)**　输入学校，挑选一到三个项目。卡片标明赛事、奖项和名单页码，队友扫码就能打开同一组原始出处。试试[南邮](https://2011185725jk-ctrl.github.io/campus-competition-search/schoolcard/#start=g25-56)、[西安交大](https://2011185725jk-ctrl.github.io/campus-competition-search/schoolcard/#start=g25-226)或[苏大](https://2011185725jk-ctrl.github.io/campus-competition-search/schoolcard/#start=g25-96)。仅统计收录范围，未合并不同校名，不作为排名或获奖证明。
 
-**给下一届留一句话**　如果再答辩一次，你会改哪一页？[写一则团队手记](https://2011185725jk-ctrl.github.io/campus-competition-search/studio/) · [下载征稿海报](https://2011185725jk-ctrl.github.io/campus-competition-search/invite.png)
+**给下一届留一句话**　如果再答辩一次，你会改哪一页？[做一张手记卡](https://2011185725jk-ctrl.github.io/campus-competition-search/studio/) · [English](https://2011185725jk-ctrl.github.io/campus-competition-search/studio-en/) · [下载征稿海报](https://2011185725jk-ctrl.github.io/campus-competition-search/invite.png)
 
 [![赛寻搜索首页](docs/share.png)](https://2011185725jk-ctrl.github.io/campus-competition-search/)
 
@@ -16,7 +16,9 @@
 
 [预览署名和投稿](https://2011185725jk-ctrl.github.io/campus-competition-search/studio/)　·　[作品展](https://2011185725jk-ctrl.github.io/campus-competition-search/teams/)　·　[在本机处理 PDF](https://2011185725jk-ctrl.github.io/campus-competition-search/redact/)
 
-评委追问了哪张图？队友最后改动了哪个假设？只分享一段你们自己的经验也可以。保留原发布地址，署名可以用团队名或笔名。通过人工审核后，会有可检索的独立作品页、可复制的出处和一张 1080 × 1440 的署名海报。
+写一句自己的备赛经验，就能在本机保存 1620 × 2160 的手记卡。无需账号，保存不会投稿。二维码默认关闭，打开后也只指向制卡页。
+
+愿意公开作品的获奖团队可以继续填写介绍和获奖公示的原网址。署名可用团队名或笔名。通过人工审核后，会有可检索的独立作品页、可复制的出处和一张 2160 × 2880 的署名海报。
 
 **GitHub Issue 和投稿账号会立即公开。** 请勿提交原件、附件、联系方式、未公开数据或他人身份信息。投稿授权仅涉及介绍、署名和来源链接。[授权和撤回](https://2011185725jk-ctrl.github.io/campus-competition-search/rights/) · [维护者审核步骤](REVIEW.md)
 

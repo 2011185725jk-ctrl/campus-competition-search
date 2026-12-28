@@ -17,7 +17,7 @@ try{
  });
  for(const width of [1320,390,320]){
   await page.setViewportSize({width,height:940});
-  for(const slug of ['teams','studio','rights','redact']){
+  for(const slug of ['teams','studio','studio-en','rights','redact']){
    await page.goto(base+slug+'/');
    if(process.env.PREVIEW&&width!==320)await page.screenshot({path:process.env.PREVIEW+slug+width+'.png'});
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),width+' '+slug);
@@ -39,8 +39,51 @@ try{
  const payload=JSON.parse(await page.inputValue('#payload'));
  assert.equal(payload.credit,fields.credit);assert(payload.consent.includes('非独占'));
  for(const [key,bad] of [['summary','138 0013 8000'],['source','https://foo.org/x?secret=info'],['proof','https://intranet.local/p'],['credit','abc@example.com']]){
-  await page.fill('[name='+key+']',bad);await submit();assert(await page.isHidden('#ready'));assert.equal(await page.inputValue('#payload'),'');
+  await page.fill('[name='+key+']',bad);
+  assert(!await page.isChecked('#consent')&&!await page.isChecked('#public'));
+  await page.check('#consent');await page.check('#public');
+  await submit();assert(await page.isHidden('#ready'));assert.equal(await page.inputValue('#payload'),'');
   await page.fill('[name='+key+']',fields[key]);
+ }
+ for(const slug of ['studio','studio-en']){
+  await page.goto(base+slug+'/');
+  const en=slug.endsWith('-en');
+  const known=await page.evaluate(()=>document.getElementById('note').getAttribute('aria-label'));
+  assert(known.includes(en?'Illustrative example':'虚构示例'));
+  const traffic=[];
+  const onRequest=r=>traffic.push(r.url().slice(0,104));
+  page.on('request',onRequest);
+  assert(!await page.isChecked('#addQR'));
+  await page.click('#saveNote');assert((await page.innerText('#noteAlert')).length>8);
+  await page.fill('[name=summary]','personal@example.com');await page.click('#saveNote');
+  assert.match(await page.innerText('#noteAlert'),/Remove|去掉/);
+  const own=en?'We drew three clock faces. That helped us see where the handoff was late.':'我们用三只时钟画出等待时间，第一次看清交接到底慢在哪里。';
+  await page.fill('[name=summary]',own);
+  await page.click('#another');assert.equal(await page.inputValue('[name=summary]'),own);
+  await page.fill('[name=credit]',en?'Private example QZ76':'测试手记 QZ76');
+  await page.check('#addQR');
+  const [download]=await Promise.all([page.waitForEvent('download'),page.click('#saveNote')]);
+  assert(download.suggestedFilename().endsWith('.png'));
+  if(process.env.PREVIEW)await download.saveAs(process.env.PREVIEW+slug+'-qr.png');
+  assert((await page.getAttribute('#note','aria-label')).includes(own));
+  assert.equal(page.url(),base+slug+'/');
+  assert(!await page.isChecked('#consent')&&!await page.isChecked('#public'));
+  await page.fill('[name=summary]','墨'.repeat(220));await page.fill('[name=credit]','甲'.repeat(44));
+  await page.waitForFunction(()=>document.querySelector('#count').textContent.startsWith('220'));
+  if(process.env.PREVIEW)await page.locator('#note').screenshot({path:process.env.PREVIEW+slug+'long.png'});
+  const more={...fields,title:'Example',credit:'Demo',summary:own,school:'Test University',event:'Demo contest',award:'Sample'};
+  for(const [k,v]of Object.entries(more))await page.fill('[name='+k+']',v);
+  await page.check('#consent');await page.check('#public');
+  await submit();await page.waitForSelector('#ready');
+  const obj=JSON.parse(await page.inputValue('#payload'));
+  assert(obj.consent.includes(en?'non-exclusive':'非独占'));assert.equal(obj.kind,'项目介绍');
+  assert.deepEqual(Object.keys(obj).sort(),[...Object.keys(more),'kind','consent'].sort());
+  assert.equal(obj.summary,own);
+  assert(await page.evaluate(()=>Object.keys(localStorage).length===0&&Object.keys(sessionStorage).length===0));
+  await page.click('button[type=reset]');
+  await page.waitForFunction(()=>!document.querySelector('#payload').value&&document.getElementById('count').textContent==='0 / 220');
+  assert.equal((await page.getAttribute('#note','aria-label')),known);
+  page.off('request',onRequest);assert.deepEqual(traffic,[]);
  }
  if(process.env.TEST_TEAM){
   await page.goto(base+'team-123/');

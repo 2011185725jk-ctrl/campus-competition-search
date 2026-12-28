@@ -1,9 +1,15 @@
 'use strict';
 const get=id=>document.getElementById(id),form=get('entry');
 const field=k=>form.elements.namedItem(k).value.trim();
+const english=document.documentElement.lang==='en';
+const say=(zh,en)=>english?en:zh;
+function risky(value){
+ const s=value.normalize('NFKC');
+ return /[@<>]|https?:\/\/|www\.|\d{7,}|学号|证件号|身份证|住址|手机号|电话|微信|联系地址|邮箱|[\x00-\x1f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/i.test(s)||/\d{9,}/.test(s.replace(/[\s()+-]/g,''));
+}
 function clearDraft(){
  get('ready').hidden=true;get('payload').value='';get('problem').textContent='';
- get('copy').textContent='复制投稿文字';
+ get('copy').textContent=say('复制投稿文字','Copy entry');
 }
 let frame;
 function preview(){
@@ -14,11 +20,14 @@ function preview(){
  });
  clearDraft();
  get('pyear').textContent=[field('year'),field('school')].filter(Boolean).join(' · ');
- for(const [k,fallback] of Object.entries({title:'作品名称',credit:'团队署名',summary:'这里会显示你们亲历的一段故事。'}))
+ for(const [k,fallback] of Object.entries({title:say('作品名称','Project title'),credit:say('团队署名','Team credit'),summary:say('这里会显示你们亲历的一段故事。','Your note will appear here.')}))
    get('p'+k).textContent=field(k)||fallback;
  get('paward').textContent=[field('event'),field('award')].filter(Boolean).join(' / ');
 }
-form.addEventListener('input',preview);
+form.addEventListener('input',e=>{
+ if(e.target.name){get('consent').checked=false;get('public').checked=false;}
+ preview();
+});
 form.addEventListener('change',preview);
 form.addEventListener('reset',()=>setTimeout(preview,0));
 window.addEventListener('pageshow',preview);
@@ -49,9 +58,12 @@ form.onsubmit=e=>{
  for(const [k,v] of Object.entries(data)){
   const s=v.normalize('NFKC');
   if(k==='source'||k==='proof'){
-   if(!sourceOK(v)){get('problem').textContent='请检查两个来源。仅接受简洁的公开 HTTPS 网页地址，不接受 IP、附件、含参数或编码的地址。';return}
-  }else if(!v||/[@<>]|https?:\/\/|www\.|\d{7,}|学号|证件号|身份证|住址|手机号|电话|微信|联系地址|邮箱|[\x00-\x1f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/i.test(s)||/\d{9,}/.test(s.replace(/[\s()+-]/g,''))){
-   get('problem').textContent='请检查高亮字段，删除联系方式、长号码、换行、网址或特殊标记。';form.elements.namedItem(k).focus();return
+   if(!sourceOK(v)){get('problem').textContent=say('请检查两个来源。仅接受简洁的公开 HTTPS 网页地址，不接受 IP、附件、含参数或编码的地址。','Use simple public HTTPS pages. No IP addresses, attachments, encoded links or query strings.');return}
+  }else if(!v||risky(s)){
+   const msg=k==='credit'&&!v?say('投稿须填写署名，可填“匿名团队”。','A credit is needed to submit. You can write “Anonymous team”.'):say('请填写单行文字，删除联系方式、长号码、网址或特殊标记。','Use one line of text. Remove contacts, long numbers, links and markup.');
+   get('problem').textContent=msg;
+   if(k==='credit'||k==='summary')get('noteAlert').textContent=msg;
+   form.elements.namedItem(k).focus();return
   }
  }
  data.consent=get('consent').nextElementSibling.textContent;
@@ -60,6 +72,6 @@ form.onsubmit=e=>{
  get('ready').scrollIntoView({block:'center'});
 };
 get('copy').onclick=async()=>{
- try{await navigator.clipboard.writeText(get('payload').value);get('copy').textContent='已复制'}
- catch{get('payload').select();get('copy').textContent='请手动复制选中的文字'}
+ try{await navigator.clipboard.writeText(get('payload').value);get('copy').textContent=say('已复制','Copied')}
+ catch{get('payload').select();get('copy').textContent=say('请手动复制选中的文字','Copy the selected text')}
 };

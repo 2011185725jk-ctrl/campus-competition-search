@@ -1,6 +1,7 @@
 'use strict';
 // A drawing is rendered locally, including in the unpublished preview.
 function drawEdition(canvas,d){
+ const en=document.documentElement.lang==='en';
  const c=canvas.getContext('2d'),topic=d.title+' '+d.event;
  const mode=/机器人|芯片|工程|检测|技术|智能|计算|算法|机械|设备|robot/i.test(topic)?1:
    /城市|乡|环保|生态|农|水|社区|社会|校园|调查/.test(topic)?2:0;
@@ -39,7 +40,7 @@ function drawEdition(canvas,d){
   return y+size*1.2*lines.length;
  }
  rect(0,0,W,1440,paper);
- print('赛 寻    /    '+(d.issue?'获奖团队手记':'本机预览'),39,34,1,ink);
+ print(en?'SAIXUN    /    PRIVATE PREVIEW':'赛 寻    /    '+(d.issue?'获奖团队手记':'本机预览'),39,34,1,ink);
  c.textAlign='right';c.fillText(d.year||'',1012,73);c.textAlign='left';
  rect(66,105,948,3,ink);
  let y=print(d.event,133,34,2,mid);
@@ -71,7 +72,7 @@ function drawEdition(canvas,d){
  y=print(d.credit,y+12,42,2,ink,700,true);
  print(d.school,y+8,32,2,ink,400);
  rect(66,1340,948,2,ink);
- print(d.issue?document.querySelector('link[rel=canonical]').href:'预览仅供本人核对，审核收录后生成作品链接',1360,24,1,ink,400);
+ print(d.issue?document.querySelector('link[rel=canonical]').href:en?'Local preview only. Subject to review.':'预览仅供本人核对，审核收录后生成作品链接',1360,24,1,ink,400);
 }
 {
  const poster=document.querySelector('#poster');

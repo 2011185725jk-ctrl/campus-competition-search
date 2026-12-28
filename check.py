@@ -1,4 +1,6 @@
 from pathlib import Path
+import re
+from html import unescape
 from html.parser import HTMLParser
 import gzip,json,xml.etree.ElementTree as ET
 from urllib.parse import urljoin, urlsplit
@@ -54,16 +56,20 @@ assert '主体赛' in ids['suda-metro']['award'] and '国际邀请赛' in ids['s
 assert len(ids['suda-media']['links'])==2
 
 assert all(ids[k]['kinds']==['outline'] for k in ['nju-ks','nju-aj'])
-for slug in ['redact','studio']:
+for slug in ['redact','studio','studio-en']:
     html=(docs/slug/'index.html').read_text('utf8')
     assert "connect-src 'none'" in html and "form-action 'none'" in html
 assert (docs/'vendor/pdfjs-LICENSE.txt').is_file()
 assert all(key not in (docs/'studio/index.html').read_text('utf8') for key in ['@submit','@consent','@kinds'])
+for form in ['studio','studio-en']:
+    content=(docs/form/'index.html').read_text('utf8')
+    assert all(key not in content for key in ['@submit','@consent','@kinds','@rights'])
+    assert site+form+'/preview.png' in content and (docs/form/'preview.png').is_file()
+    assert content.count('id="consent" required')==content.count('id="public" required')==1
+    assert not re.search(r'<input\b[^>]*\schecked\b',content,flags=re.I)
 assert len(list(docs.glob('**/*.pdf')))==0
 
 # Public cards may contain only an exact school label and IDs with page-level sources.
-import re
-from html import unescape
 for record in (r for r in data if r['kinds']==['award']):
     assert re.fullmatch(r'[a-z]\d+-\d+',record['id'])
     assert re.fullmatch(r'https://[^#]+#page=[1-9]\d*',record['links'][0][1])
