@@ -6,6 +6,8 @@
 
 查自己学校拿过哪些奖，看看往届团队是怎么答辩的。打开网页就能用，无需注册、安装或上传项目书。
 
+**[选三项，做一张本校选题卡](https://2011185725jk-ctrl.github.io/campus-competition-search/schoolcard/)**　输入学校，挑选一到三个项目。卡片标明赛事、奖项和名单页码，队友扫码就能打开同一组原始出处。试试[南邮](https://2011185725jk-ctrl.github.io/campus-competition-search/schoolcard/#start=g25-56)、[西安交大](https://2011185725jk-ctrl.github.io/campus-competition-search/schoolcard/#start=g25-226)或[苏大](https://2011185725jk-ctrl.github.io/campus-competition-search/schoolcard/#start=g25-96)。仅统计收录范围，未合并不同校名，不作为排名或获奖证明。
+
 **给下一届留一句话**　如果再答辩一次，你会改哪一页？[写一则团队手记](https://2011185725jk-ctrl.github.io/campus-competition-search/studio/) · [下载征稿海报](https://2011185725jk-ctrl.github.io/campus-competition-search/invite.png)
 
 [![赛寻搜索首页](docs/share.png)](https://2011185725jk-ctrl.github.io/campus-competition-search/)
@@ -48,6 +50,6 @@
 
 高校页包含手选学校及名单中至少有 20 条记录的学校，按原校名精确匹配。新增专题使用 campuses.json，校方视频单列在 recordings.json。
 
-自有代码采用 MIT 许可。浏览器渲染使用 Mozilla PDF.js 5.6.205，保留 [Apache 2.0 许可](docs/vendor/pdfjs-LICENSE.txt) 和原始文件声明。本站的代码许可不涵盖投稿文字、署名或第三方作品。请按原作者和赛事要求引用作品，使用检索工具可引用本仓库的 CITATION.cff。
+自有代码采用 MIT 许可。选题卡在本地使用 [qrcode-generator 1.4.4](https://github.com/kazuhikoarase/qrcode-generator) 绘制二维码，保留 [Kazuhiko Arase 的 MIT 许可](docs/vendor/qrcode-LICENSE.txt)。浏览器渲染使用 Mozilla PDF.js 5.6.205，保留 [Apache 2.0 许可](docs/vendor/pdfjs-LICENSE.txt) 和原始文件声明。本站的代码许可不涵盖投稿文字、署名或第三方作品。请按原作者和赛事要求引用作品，使用检索工具可引用本仓库的 CITATION.cff。
 
-需要按自己的模板写申报书、整理图片和排版时，另见独立维护的 [竞赛助手 Skill](https://github.com/2011185725jk-ctrl/write-competition-application)。
+[用自己的摘要练三道答辩追问](https://2011185725jk-ctrl.github.io/write-competition-application/defense/)。需要按自己的模板写申报书、整理图片和排版时，另见独立维护的 [竞赛助手 Skill](https://github.com/2011185725jk-ctrl/write-competition-application)。

@@ -60,3 +60,22 @@ for slug in ['redact','studio']:
 assert (docs/'vendor/pdfjs-LICENSE.txt').is_file()
 assert all(key not in (docs/'studio/index.html').read_text('utf8') for key in ['@submit','@consent','@kinds'])
 assert len(list(docs.glob('**/*.pdf')))==0
+
+# Public cards may contain only an exact school label and IDs with page-level sources.
+import re
+from html import unescape
+for record in (r for r in data if r['kinds']==['award']):
+    assert re.fullmatch(r'[a-z]\d+-\d+',record['id'])
+    assert re.fullmatch(r'https://[^#]+#page=[1-9]\d*',record['links'][0][1])
+plain=(docs/'schools/index.html').read_text('utf8')
+schools=re.findall(r'<a href="\.\./([a-z0-9-]+)/">([^<]+) <small>(\d+) 条</small>',plain)
+assert len(schools)>=132
+for slug,label,count in schools:
+    page=(docs/slug/'index.html').read_text('utf8')
+    matches=re.findall(r'href="\.\./schoolcard/#start=([^"]+)"',page)
+    assert len(matches)==1 and ids[matches[0]]['school']==unescape(label),slug
+    assert int(count)==counts[unescape(label)]
+assert (docs/'vendor/qrcode-LICENSE.txt').is_file()
+assert (docs/'schoolcard/preview.png').is_file()
+assert site+'schoolcard/preview.png' in (docs/'schoolcard/index.html').read_text('utf8')
+print('Passed: school-specific cards for',len(schools),'landing pages and',sum(counts.values()),'award page links')

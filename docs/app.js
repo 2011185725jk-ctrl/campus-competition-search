@@ -80,6 +80,10 @@ function search(){
   (tab==='saved'?'本机收藏 · ':'')+(found.length-n)+' 个资料项目，'+n.toLocaleString('en-US')+' 条名单记录':
   tab==='saved'&&!saved.size?'点击结果中的「☆ 收藏」，即可在此生成分享链接。':'未找到匹配资料。试试缩短关键词、清空筛选，或到下方专题查阅原名单。');
  if(/申报书|商业计划书/.test(q)&&!found.some(x=>x.teamKind?.includes('全文')))$('status').textContent=(found.length?'以下仅为相关条目。':'')+'当前筛选暂未匹配到核实过的全文。可搜索「夏小满」看路演稿节选，或按学校查名单。';
+ const firstAward=found.find(r=>r.kinds.includes('award'));
+ if(firstAward&&found.filter(r=>r.kinds.includes('award')).every(r=>r.school===firstAward.school)){
+  add($('status'),'a','　做本校选题卡 →',{href:'schoolcard/#start='+firstAward.id});
+ }
  $('missing').hidden=found.length>0;
  if(/申报书|商业计划书/.test(q)||(!found.length&&/ppt|路演|答辩/i.test(q)))add($('status'),'a',' 查看原件与访问说明 →',{href:'originals/'});
  $('batch').hidden=!found.length||tab!=='saved'&&!selection;

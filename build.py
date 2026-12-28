@@ -116,11 +116,17 @@ def render(slug,title,desc,content,lang='zh-CN'):
  data={'@context':'https://schema.org','@type':'CollectionPage' if slug else 'WebSite','name':title,'inLanguage':lang,'description':desc,'url':url}
  nav=f'<header><a class="brand" href="{prefix}"><img src="{prefix}mark.svg" width="34" height="34" alt="">赛寻</a><nav><a href="{prefix}schools/">高校</a><a href="{prefix}teams/">作品展</a><a href="{prefix}redact/">脱敏</a><a class="ink" href="{prefix}studio/">我要投稿</a></nav></header>'
  policy=''
+ image='share.png'
+ if slug=='schoolcard/':
+  image='schoolcard/preview.png'
+  policy=('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; connect-src \'self\'; '
+          'img-src \'self\' blob: data:; style-src \'self\'; base-uri \'none\'; form-action \'none\'; object-src \'none\'">'
+          '<link rel="stylesheet" href="../school.css">')
  if slug in ('studio/','redact/'):
   policy='''<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">'''
  save(slug+'index.html',f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">{policy}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} | 赛寻</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
-<meta property="og:title" content="{e(title)} · 赛寻"><meta property="og:type" content="website"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{site}share.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="{e(title)} · 赛寻"><meta property="og:type" content="website"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{site}{image}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{prefix}mark.svg"><link rel="stylesheet" href="{prefix}style.css"><link rel="stylesheet" href="{prefix}journal.css"><script type="application/ld+json">{compact(data)}</script></head>
 <body>{nav}<main>{content}</main><footer><b>赛寻</b>　独立开源项目，非赛事官网。请遵守原作者许可和当届比赛规则。<div><a href="{prefix}rights/">权利与撤回</a>　<a href="{feedback}">纠错</a>　<a href="{repo}">GitHub</a>　<a href="{skill}">进阶排版 Skill ↗</a>　<a href="{prefix}sitemap.xml">站点地图</a></div></footer></body></html>""")
 def guide(slug,title,desc,items,query):
@@ -132,22 +138,25 @@ for slug,(name,title,desc,ids,codes) in guides.items():
   block='<h2>公开名单</h2>'+''.join('<p>'+anchor(sources[c]['file'],sources[c]['series']+' '+sources[c]['edition']+' · '+str(counts[c])+' 条')+'</p>' for c in codes)
  if slug=='startup':block+=''.join(line(x) for x in awards if '启华科技' in x['title'])
  if slug=='innovation':
+  block+='<p><a href="https://www.moe.gov.cn/srcsite/A08/s7056/202602/t20260227_1429516.html" target="_blank" rel="noopener noreferrer">教育部公布的获奖通知及附件 ↗</a>　<a href="../schoolcard/#start=g25-96">选几项做苏州大学选题卡 →</a></p>'
   block+='<h2>同一届金奖，不同组别</h2><p>苏州大学的三项金奖分别来自本科生创意组、本科生创业组和研究生创意组。先看校方公示的组别，再回到名单第 12 页查原题名。</p>'
   block+=''.join(line(x) for x in awards if x['school']=='苏州大学' and x['award']=='金奖' and x['year']=='2025')
  if slug=='modeling':block+='<p><a href="../modeling-en/" lang="en">Read the English comparison guide →</a></p>'
  if slug in ['innovation','challenge-cup','startup']:block+='<p><a href="../originals/">查看原件、录像和校内访问说明 →</a></p>'
  guide(slug,title,desc,block+'<h2>选读资料</h2>'+''.join(line(projects[i]) for i in ids),'topic='+slug)
 campus_links=''.join(f'<a href="../{k}/">{e(v)} <small>{school_counts[v]} 条</small></a>' for k,v in sorted(schools.items(),key=lambda kv:-school_counts[kv[1]]))
-render('schools/','大学生竞赛获奖名单 · 按学校查','按校名查看挑战杯与国创赛获奖项目，逐项核对名单出处。',f'<div class="guide"><a href="../">← 回到搜索</a><h1>按学校查获奖项目</h1><p>已整理 {len(schools)} 个学校专页。其他学校请在首页输入全称。数字只表示本库收录的名单条数，不作院校排名。</p><div class="campuses">{campus_links}</div></div>')
+render('schools/','大学生竞赛获奖名单 · 按学校查','按校名查看挑战杯与国创赛获奖项目，逐项核对名单出处。',f'<div class="guide"><a href="../">← 回到搜索</a><h1>按学校查获奖项目</h1><p><a href="../schoolcard/">输入学校，做一张带名单页码的选题卡 →</a></p><p>已整理 {len(schools)} 个学校专页。其他学校请在首页输入全称。数字只表示本库收录的名单条数，不作院校排名。</p><div class="campuses">{campus_links}</div></div>')
 for slug,school in schools.items():
  group=[x for x in awards if x['school']==school]
  n=sum('国创赛' in x['event'] for x in group)
  desc=f'本库收录{school}国创赛 {n} 条、挑战杯 {len(group)-n} 条获奖记录。仅覆盖已整理的届次与赛道，按名单顺序列出。页码从 PDF 首页算起。'
- guide(slug,school+'挑战杯与国创赛获奖项目查询',desc,'<p><a href="../schools/">查看其他学校 →</a></p>'+''.join(line(x) for x in allrows if x['school']==school),'school='+slug)
+ entry=f'<p><a href="../schoolcard/#start={group[0]["id"]}">做{e(school)}选题卡 →</a>　<a href="../schools/">查看其他学校 →</a></p>'
+ guide(slug,school+'挑战杯与国创赛获奖项目查询',desc,entry+''.join(line(x) for x in allrows if x['school']==school),'school='+slug)
 english=(root/'modeling-en.html').read_text('utf-8-sig')
 for idx in ['us-m31','us-m32','us-m33']:
  item=projects[idx]
  english=english.replace('@'+idx,safe(item['links'][0][1])).replace('@proof',safe(item['links'][-1][1]))
+render('schoolcard/','高校选题卡 · 按校查挑战杯和国创赛获奖项目','按校名挑选一到三个项目，查看奖项和名单原始页码，保存一张带二维码的选题卡。扫码可回到同一组选题。',(root/'schoolcard.html').read_text('utf-8-sig'))
 render('modeling-en/','Heat wave models · Three winning M3 Challenge papers','Compare assumptions, thresholds and electricity forecasts using published MathWorks Math Modeling Challenge papers.',english,'en')
 library=(root/'originals.html').read_text('utf-8-sig')
 for k in ['cc19-bupt-deck','cc19-hust-speech','suda-metro','suda-media','inno2021-xmx']:

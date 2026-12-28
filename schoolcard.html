@@ -1,0 +1,47 @@
+<section class="schooltool" aria-label="高校选题卡">
+ <a href="../schools/" class="back">← 高校资料页</a>
+ <div class="headnote">赛寻　／　选题会</div>
+ <h1>本校国奖选题卡</h1>
+ <p class="sintro">挑一到三个项目。队友扫码，就能回到同一份名单核对奖项和页码。</p>
+ <div id="showcase" hidden>
+  <div class="paperblock">
+   <canvas id="sheet" width="1080" height="1440" role="img" aria-label="本校选题卡，完整内容见下方原始出处"></canvas>
+   <div class="cardops">
+    <button id="generate" class="ink">存为图片 ↓</button><button id="link">复制组会链接</button><button id="previewPicks">换题 ↓</button>
+   </div>
+   <p id="notify" role="status"></p>
+   <p class="quiet">二维码只含公开记录编号。图片为选读资料，不能用作获奖证明。</p>
+  </div>
+  <div class="selection">
+   <div class="schoolsearch">
+    <label for="college">查找学校</label>
+    <input id="college" type="search" autocomplete="off" spellcheck="false" maxlength="110" placeholder="输入校名、简称或关键词，如「南邮」">
+    <div id="candidates"></div>
+   </div>
+   <div id="current">
+    <h2 id="selectedSchool"></h2>
+    <p id="counts"></p>
+    <div class="picksTitle"><h3>原始出处</h3><span id="num"></span></div>
+    <ol id="picks"></ol>
+    <div class="setops"><button id="cycle">换一组 ↻</button><button id="edit">自己选项目 ↓</button><a id="open" href="../">收藏这组 →</a></div>
+   </div>
+   <div class="schoolsearch">
+    <div id="topicsWithin">
+     <label for="topic">在本校选题</label>
+     <input id="topic" type="search" autocomplete="off" spellcheck="false" maxlength="70" placeholder="按项目名称、赛道或奖项筛选">
+     <p id="filterStatus" class="quiet" role="status"></p>
+     <div id="choices"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <p id="loading" role="status">正在整理公开名单…</p>
+ <div class="sfoot">
+  <h2>组会上，先把题目读准</h2>
+  <p>从题名里圈出对象、场景和方法。对照名单页确认项目、学校和奖项。要讨论效果，请继续查团队公开材料，题名和获奖记录都不能证明具体性能。</p>
+  <p><a href="../originals/">找原稿和路演 ↗</a>　<a href="https://2011185725jk-ctrl.github.io/write-competition-application/defense/#q=survey" target="_blank" rel="noopener noreferrer">换自己的摘要练答辩 ↗</a></p>
+  <p class="quiet">数据来自本站整理的 9 份公开名单，覆盖部分届次和赛道。按名单中的学校字段原样分组，未合并更名、校区或联队，条数只表示收录范围。团队署名和成员信息不进入选题卡。</p>
+ </div>
+</section>
+<script src="../vendor/qrcode-1.4.4.js" defer></script>
+<script src="../school.js" defer></script>
