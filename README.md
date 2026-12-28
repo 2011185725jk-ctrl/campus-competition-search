@@ -14,6 +14,8 @@
 
 ## 组会只有十分钟
 
+**[拿一道题考考队友](https://2011185725jk-ctrl.github.io/campus-competition-search/group/)**　召回率从 80% 到 95%，能写“提升了 15%”吗？两人用一分钟各说一次理由，展开答案看怎么改。可以直接[换成调查题](https://2011185725jk-ctrl.github.io/campus-competition-search/group/#survey)，或[带整套练习去教室](https://github.com/2011185725jk-ctrl/campus-competition-search/releases/download/workshop-01/group-practice.zip)。解压后打开「点我开始.html」，可离线答题和导出 Word，查官方出处需联网。
+
 - [“启华科技”拿了金奖还是银奖？](https://2011185725jk-ctrl.github.io/campus-competition-search/award-check/) 三个人各查一处，把校方报道、挑战杯和国创赛两份名单对齐。
 - [模拟 1,000 次，等于实测 1,000 次吗？](https://2011185725jk-ctrl.github.io/campus-competition-search/model-check/) 按页码读三篇 M3 获奖论文的敏感性分析，再用一组自拟数据算误差。[English worksheet](https://2011185725jk-ctrl.github.io/campus-competition-search/model-check-en/)
 

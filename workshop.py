@@ -84,7 +84,7 @@ def content(slug,doc,records):
  <div class="credit"><div><a target="_blank" rel="noopener noreferrer" href="{src(doc['key'])}">{esc(doc['source'])} ↗</a>
  <p>{esc(doc['extra'])}</p><small>{t("练习由赛寻编写。引文请标注原作者和出处。","Exercise by Saixun. Cite the original teams and sources.")}</small></div>
  <div class="scan"><canvas id="qr" width="270" height="270" role="img" aria-label="{t("扫码打开在线题与答案","Online worksheet and answers")}"></canvas><a href="{BASE}{slug}/">{t("扫码核对答案","Scan to check")}</a></div></div>
- <div class="further">{links}<a href="../studio{'-en' if en else ''}/">{t('留一句复盘','Save a note')}</a></div>
+ <div class="further">{links}<a href="../group/">{t('一分钟练答辩','Practice in Chinese')}</a><a href="../studio{'-en' if en else ''}/">{t('留一句复盘','Save a note')}</a></div>
  </div><script src="../vendor/qrcode-1.4.4.js" defer></script><script src="../workshop.js" defer></script>'''
 
 def make(render,projects,allrows):

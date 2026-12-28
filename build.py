@@ -117,6 +117,9 @@ def render(slug,title,desc,content,lang='zh-CN'):
  nav=f'<header><a class="brand" href="{prefix}"><img src="{prefix}mark.svg" width="34" height="34" alt="">赛寻</a><nav><a href="{prefix}schools/">高校</a><a href="{prefix}teams/">作品展</a><a href="{prefix}redact/">脱敏</a><a class="ink" href="{prefix}studio/">我要投稿</a></nav></header>'
  policy=''
  image='share.png'
+ if slug=='group/':
+  image='group/preview.png'
+  policy="""<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../group.css">"""
  if slug=='schoolcard/':
   image='schoolcard/preview.png'
   policy=('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; connect-src \'self\'; '
@@ -178,6 +181,7 @@ for k in ['cc19-bupt-deck','cc19-hust-speech','suda-metro','suda-media','inno202
 render('originals/','挑战杯决赛答辩 PPT 与国创赛资料核验','按原件、路演录像、演讲节选和校内访问分类，查看能公开核对的原文、页数与奖项。',library)
 def template(name):return (root/(name+'.html')).read_text('utf-8-sig')
 workshop.make(render,projects,allrows)
+render('group/','组会第一问 · 60 秒模拟答辩','五道项目答辩练习。两人选同一题，计时回答，看改写示例，再导出 Word 排练单。含可打印组会练习和离线包。',template('group'))
 studio=template('studio').replace('@kinds',''.join('<option>'+t+'</option>' for t in teams.KINDS)).replace('@consent',e(teams.CONSENT)).replace('@submit',repo+'/issues/new?template=team.md')
 render('studio/','给下一届留一句话 · 获奖团队投稿','用一句备赛经验做一张署名手记卡，本机保存，无需注册。获奖团队可另行申请展示。',studio)
 labels=('Project overview','Full application','Full business plan','Full presentation','Excerpt','Pitch recording')

@@ -33,6 +33,10 @@ for url in urls:
     assert text.count('<h1>')==1 and 'property="og:image"' in text
     Links().feed(text)
 assert len(titles)==len(urls) and (docs/'share.png').is_file()
+group=(docs/'group/index.html').read_text('utf8')
+assert group.count('data-choice=')==5 and "connect-src 'none'" in group
+assert site+'group/preview.png' in group and (docs/'group/preview.png').is_file()
+assert '/workshop-01/group-practice.zip' in group and 'id="reason"' in group
 print('Passed: static links, metadata, index compression, stable sample IDs')
 
 from collections import Counter

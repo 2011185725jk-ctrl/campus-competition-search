@@ -1,0 +1,52 @@
+/* Small-group drill. All selectors stay local to this page. */
+.practice{max-width:970px;margin:0 auto 55px;--dark:#113b40;--bright:#e4fa90;line-height:1.75}
+.practice h1,.practice h2,.practice h3,.practice p{margin:0}
+.practice h1,.practice h2,.practice h3{line-height:1.35;letter-spacing:0}
+.prelude,.pickers,.timerbar,.after,#take{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.prelude{justify-content:space-between;margin:33px 0 7px;font-size:14px;color:#0f5a5a;font-weight:600}
+.practice h1{font-size:clamp(34px,4.2vw,48px)}
+.practice p.deck{margin:7px 0 23px;font-size:17px;color:#435754}
+.practice button,.practice a{touch-action:manipulation}
+.practice button:focus-visible,.practice a:focus-visible,.practice summary:focus-visible{outline:3px solid #e37e46;outline-offset:3px}
+.pickers{margin-bottom:15px;gap:9px}
+.pickers button{border:1px solid #bbc9c1;border-radius:4px;padding:7px 16px;font-size:15px;white-space:nowrap;line-height:1.55}
+.pickers button[aria-pressed=true]{color:white;background:#105a59;border-color:#105a59;font-weight:700}
+.pickers button:hover{text-decoration:none;box-shadow:0 0 0 2px #a0b7ad}
+.spot{display:grid;grid-template-columns:minmax(0,1fr) 248px;overflow:hidden;border-radius:12px}
+.taskbox{display:flex;flex-direction:column;justify-content:space-between;background:#103b41;color:#fff;padding:clamp(25px,3vw,39px);gap:20px;min-height:320px}
+.cap{color:#c6e5e3;font-size:14px;letter-spacing:.04em}
+.taskbox h2{color:white;line-height:1.35;font:700 clamp(25px,3.05vw,36px)/1.38 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;max-width:18em;text-wrap:balance}
+.taskbox #question{margin-top:13px;font-size:17px;color:#d4ede8}
+.timerbar{gap:15px 20px}
+#time{font:700 clamp(32px,3.4vw,44px)/1.15 Arial,sans-serif;color:var(--bright);font-variant-numeric:tabular-nums;letter-spacing:.025em}
+#time.done{color:#ffc19d}
+#clock,#shareQuestion{font-weight:700;border-radius:5px;font-size:15px;line-height:1.5;padding:11px 20px;cursor:pointer}
+#clock{background:var(--bright);color:var(--dark)}
+#again{color:#fff;font-size:15px;padding:8px 0}
+.invite{background:#e2eee9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;text-align:center;padding:20px 14px;min-width:0}
+#qr{width:156px;height:auto;image-rendering:pixelated;background:#fff;border-radius:6px}
+#shareQuestion{color:white;background:#125451}
+#shareNote{font-size:13px;line-height:1.55;color:#425853;min-height:21px}
+#manualCopy{max-width:100%;width:100%;font-size:14px}
+#reason{margin:16px 0 20px;border-block:1px solid #b8c5bf;background:transparent;border-radius:0;padding:0}
+#reason summary{cursor:pointer;padding:15px 3px;color:#114848;font-weight:bold}
+.inside{padding:3px 4px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px}
+.inside h3{font-size:18px;color:#12383a;margin-bottom:8px}
+.inside p.caution{grid-column:1/-1;border-left:3px solid #b3532c;padding-left:14px;font-size:15px;color:#633f2c}
+.after{gap:13px 22px}.after a{font-weight:650;font-size:16px}
+.after .toSkill{background:#105653;color:white;display:inline-block;padding:11px 20px;border-radius:5px}
+.practice p.local,.practice p.extra{font-size:14px;color:#546361;margin-top:12px}
+.nextset{margin-top:40px}.nextset h2,#take h2{font-size:26px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:15px}
+.choices a{display:flex;flex-direction:column;align-items:start;color:#304d4b;border-top:2px solid #224945;padding:14px 0 0}
+.choices a b{font-size:18px;color:#143e41;margin-bottom:5px}
+.choices a span{display:block;color:#126560;font-size:15px;font-weight:600;margin-top:auto;padding-top:10px}
+#take{padding:24px 28px;background:#efece2;gap:18px 34px;border-radius:9px;margin:30px 0 18px}
+#take>div{flex:1 1 415px}#take p{margin-top:6px;font-size:15px;color:#495550}
+#take a{background:#143f43;color:white;padding:13px 22px;text-align:center;border-radius:5px;font-weight:bold}
+#take a small{display:block;font-weight:400;font-size:13px;color:#d1ede9}
+.practice .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:800px){.spot{grid-template-columns:minmax(0,1fr) 208px}.taskbox{gap:18px;padding:22px;min-height:270px}.timerbar{gap:12px}.choices{gap:17px}.pickers button{padding:7px 12px}.choices a b{font-size:17px}}
+@media(max-width:670px){.practice{margin-bottom:30px}.prelude{margin-top:22px;font-size:13px}.practice p.deck{margin:6px 0 13px;font-size:15px;text-wrap:balance}.pickers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:12px}.pickers button{padding:10px 0;font-size:clamp(12px,3.8vw,14px)}.spot,.choices,.inside{grid-template-columns:1fr}.taskbox h2{font-size:clamp(23px,6.35vw,29px)}.taskbox #question{font-size:15px;margin-top:9px}.taskbox{min-height:246px;gap:15px;padding:22px 19px}.cap{font-size:13px}.invite{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;text-align:left;padding:13px 18px;gap:6px 13px}#shareNote{flex:1 1 110px;min-height:0}#clock,#shareQuestion{font-size:14px;padding:10px 12px}#again{font-size:14px}#qr{display:none}#reason{margin:12px 0 16px}#reason summary{padding:13px 0}.after a{font-size:15px}.after{gap:12px 16px}.after .toSkill{padding:10px 14px}.nextset{margin-top:28px}.choices{gap:13px}.choices a{padding:10px 0 2px}.choices a span{padding-top:4px}#take{padding:18px;margin-top:23px}#take a{display:flex;align-items:center;gap:15px;padding:11px 15px}}
+@media(max-width:365px){#time{font-size:26px}.timerbar{gap:11px}.prelude{font-size:12px}.taskbox{padding:18px 15px}#shareNote{font-size:12px}#take a{font-size:14px}}
+@media print{.pickers,.invite,.timerbar,.after,footer,header,.extra,#take,.prelude a{display:none}.spot{display:block}.taskbox,.taskbox h2,.taskbox #question,.cap{color:#111;background:white;padding:0}.taskbox{min-height:0}.nextset{break-inside:avoid}}

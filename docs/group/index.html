@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../group.css"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组会第一问 · 60 秒模拟答辩 | 赛寻</title><meta name="description" content="五道项目答辩练习。两人选同一题，计时回答，看改写示例，再导出 Word 排练单。含可打印组会练习和离线包。"><link rel="canonical" href="https://2011185725jk-ctrl.github.io/campus-competition-search/group/">
+<meta property="og:title" content="组会第一问 · 60 秒模拟答辩 · 赛寻"><meta property="og:type" content="website"><meta property="og:description" content="五道项目答辩练习。两人选同一题，计时回答，看改写示例，再导出 Word 排练单。含可打印组会练习和离线包。"><meta property="og:url" content="https://2011185725jk-ctrl.github.io/campus-competition-search/group/"><meta property="og:image" content="https://2011185725jk-ctrl.github.io/campus-competition-search/group/preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../journal.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"组会第一问 · 60 秒模拟答辩","inLanguage":"zh-CN","description":"五道项目答辩练习。两人选同一题，计时回答，看改写示例，再导出 Word 排练单。含可打印组会练习和离线包。","url":"https://2011185725jk-ctrl.github.io/campus-competition-search/group/"}</script></head>
+<body><header><a class="brand" href="../"><img src="../mark.svg" width="34" height="34" alt="">赛寻</a><nav><a href="../schools/">高校</a><a href="../teams/">作品展</a><a href="../redact/">脱敏</a><a class="ink" href="../studio/">我要投稿</a></nav></header><main><div class="practice">
+  <div class="prelude"><span>赛寻　×　竞赛助手</span><a href="#take">带走整套练习 ↓</a></div>
+  <h1>组会第一问</h1>
+  <p class="deck">两人就能练。一个人念题，另一个人用一分钟解释。先不看答案。</p>
+  <div class="pickers" role="group" aria-label="换一道练习">
+    <button type="button" data-choice="vision" aria-pressed="true">视觉检测</button>
+    <button type="button" data-choice="survey" aria-pressed="false">社会调查</button>
+    <button type="button" data-choice="venture" aria-pressed="false">商业计划</button>
+    <button type="button" data-choice="model" aria-pressed="false">数学建模</button>
+    <button type="button" data-choice="design" aria-pressed="false">文创设计</button>
+  </div>
+  <div class="spot">
+    <div class="taskbox">
+      <div class="cap" id="counter">第 1 题　/　虚构练习</div>
+      <div aria-live="polite">
+        <h2 id="line">召回率从 80% 到 95%，能写“提升了 15%”吗？</h2>
+        <p id="question">评委追问一句，你拿哪个数作分母？</p>
+      </div>
+      <div class="timerbar">
+        <span id="time" role="timer" aria-label="剩余时间">01:00</span>
+        <button type="button" id="clock">开始计时</button>
+        <button type="button" id="again">重置</button>
+      </div>
+      <span class="sr" id="timerNote" role="status"></span>
+    </div>
+    <div class="invite">
+      <canvas id="qr" width="360" height="360" role="img" aria-label="扫码打开同一道题"></canvas>
+      <button type="button" id="shareQuestion">复制给队友</button>
+      <small id="shareNote" role="status">只复制题目和链接，计时各自开始。</small>
+      <textarea id="manualCopy" aria-label="手动复制邀请" rows="4" readonly hidden></textarea>
+    </div>
+  </div>
+  <details id="reason">
+    <summary>答完再看，怎样改这句话？</summary>
+    <div class="inside">
+      <div><h3>先核对</h3><p id="why">两轮测试口径一致时，95 减 80 是 15 个百分点。拿 15 除以原来的 80，相对提升幅度是 18.75%。</p></div>
+      <div><h3>可以这样说</h3><p id="say">在相同测试集和统计口径下，召回率从 80% 提高到 95%，提高了 15 个百分点。</p></div>
+      <p class="caution" id="check">请队友找出两轮测试使用的样本清单和漏检数。口径不同就先别写相对提升。</p>
+    </div>
+  </details>
+  <div class="after">
+    <a class="toSkill" id="deep" href="https://2011185725jk-ctrl.github.io/write-competition-application/defense/#q=vision">继续练三问，导出 Word →</a>
+    <a href="https://2011185725jk-ctrl.github.io/write-competition-application/defense/#mine">换自己的摘要或 Word ↗</a>
+  </div>
+  <p class="local">练习按本地规则出题。无需注册，项目原文留在浏览器。跳转后只会带上所选公开题号。</p>
+  <section class="nextset"><h2>组会还有十分钟</h2>
+    <div class="choices">
+      <a href="../award-check/"><b>查一次国奖</b>同一所学校的同名项目，为什么一个金奖、一个银奖？<span>三人分查原件 →</span></a>
+      <a href="../model-check/"><b>读三篇数模论文</b>模拟 1,000 次，就能证明模型预测准确吗？<span>翻到对应图号 →</span></a>
+      <a href="../schoolcard/"><b>挑三个本校选题</b>查自己学校的获奖记录，选三项，做一张带出处的卡片。<span>用校名查 →</span></a>
+    </div>
+  </section>
+  <section id="take">
+    <div><h2>整套带去教室</h2><p>五道答辩题、Word 排练单示例、三张中英文练习纸、四所高校选题卡。解压后打开「点我开始.html」，没网络也能答题。查看官方原件和扫码需联网。</p></div>
+    <a href="https://github.com/2011185725jk-ctrl/campus-competition-search/releases/download/workshop-01/group-practice.zip">下载离线包 ↓<small>ZIP · 约 2.4 MB</small></a>
+  </section>
+  <p class="extra">哪一道题让你改了稿子里的哪句话？<a href="https://github.com/2011185725jk-ctrl/campus-competition-search/issues/new?template=feedback.md">公开反馈 ↗</a> 需登录 GitHub。请勿贴原稿或个人信息。也可以<a href="../studio/">只在本机保存手记</a>。</p>
+  <noscript><p>计时与换题需要启用 JavaScript。你仍可阅读第一题和解析，或下载离线包。</p></noscript>
+</div>
+<script src="../vendor/qrcode-1.4.4.js" defer></script>
+<script src="../group.js" defer></script>
+</main><footer><b>赛寻</b>　独立开源项目，非赛事官网。请遵守原作者许可和当届比赛规则。<div><a href="../rights/">权利与撤回</a>　<a href="https://github.com/2011185725jk-ctrl/campus-competition-search/issues/new?template=feedback.md">纠错</a>　<a href="https://github.com/2011185725jk-ctrl/campus-competition-search">GitHub</a>　<a href="https://github.com/2011185725jk-ctrl/write-competition-application">进阶排版 Skill ↗</a>　<a href="../sitemap.xml">站点地图</a></div></footer></body></html>
