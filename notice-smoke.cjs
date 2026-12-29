@@ -21,6 +21,9 @@ async function run(b,width,pocket){
   await r.fulfill({path:path.join(docs,f)});
  });
  await p.clock.setFixedTime(new Date('2026-12-29T01:00Z'));await p.goto(url+'#extract');await p.waitForSelector('#extract[open]');
+ // Edge may request the tab icon after the document load event. Establish the
+ // idle baseline before entering any text. No requests are exempt after input.
+ await p.waitForLoadState('networkidle');
  if(pocket)assert(!requests.some(r=>r!==file));
  const network=requests.length;
  const control=(i,name='select')=>p.locator('#snippets li').nth(i).locator(name);

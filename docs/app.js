@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const config=JSON.parse($('config').textContent);
-const aliases={安理大:'安徽理工大学',南邮:'南京邮电大学',苏大:'苏州大学',武大:'武汉大学',复旦:'复旦大学',南大:'南京大学',华南理工:'华南理工大学',北邮:'北京邮电大学',西交大:'西安交通大学',西交:'西安交通大学',西工大:'西北工业大学',上交:'上海交通大学',上交大:'上海交通大学',浙大:'浙江大学',北科大:'北京科技大学',北大:'北京大学',华科:'华中科技大学',华科大:'华中科技大学',北航:'北京航空航天大学',南航:'南京航空航天大学',川大:'四川大学',郑大:'郑州大学',大工:'大连理工大学',中科大:'中国科学技术大学',哈工大:'哈尔滨工业大学',北理工:'北京理工大学',西电:'西安电子科技大学',国创:'国创赛',数模:'数学建模'};
+const aliases={南理工:'南京理工大学',njust:'南京理工大学',安理大:'安徽理工大学',南邮:'南京邮电大学',苏大:'苏州大学',武大:'武汉大学',复旦:'复旦大学',南大:'南京大学',华南理工:'华南理工大学',北邮:'北京邮电大学',西交大:'西安交通大学',西交:'西安交通大学',西工大:'西北工业大学',上交:'上海交通大学',上交大:'上海交通大学',浙大:'浙江大学',北科大:'北京科技大学',北大:'北京大学',华科:'华中科技大学',华科大:'华中科技大学',北航:'北京航空航天大学',南航:'南京航空航天大学',川大:'四川大学',郑大:'郑州大学',大工:'大连理工大学',中科大:'中国科学技术大学',哈工大:'哈尔滨工业大学',北理工:'北京理工大学',西电:'西安电子科技大学',国创:'国创赛',数模:'数学建模'};
 const fold=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}+#]/gu,'');
 const tabs=[...document.querySelectorAll('[data-t]')];
 let rows=[],byId,tab='all',selection=null,found=[],limit=12,timer;
@@ -97,7 +97,7 @@ function suggestDates(q){
  box.hidden=!!selection||tab!=='all'||!q||!!outside||(!looking&&!campus);
  if(box.hidden)return false;
  const race=contest||$('event').value;
- const absent=(!campus&&/大学|学院|北大|清华|南大|南邮|安理大|武大|浙大|苏大/.test(key.replace(/中国国际大学生创新大赛|大学生/g,'')))||
+ const absent=(!campus&&/大学|学院|北大|清华|南大|南理工|njust|南邮|安理大|武大|浙大|苏大/.test(key.replace(/中国国际大学生创新大赛|大学生/g,'')))||
    (campus&&race&&campus[1].events&&!campus[1].events.includes(race));
  if(absent&&!looking){box.hidden=true;return false;}
  const parts=[];
@@ -114,7 +114,9 @@ function search(){
  if(!byId)return;
  const q=$('q').value.trim(),event=$('event').value,award=$('award').value,year=$('year').value;
  const dateHint=suggestDates(q);
- const words=q.replace(/国奖|国赛/g,' ').replace(/(挑战杯|国创赛|国创|路演|视频|数学建模|数模|一等奖|金奖|银奖|特等奖|答辩|全文|论文|ppt|20\d\d年?)/gi,' $1 ').split(/[\s,，、]+/).map(s=>fold(s.replace(/^(20\d\d)年$/,'$1'))).filter(Boolean).map(w=>Object.hasOwn(aliases,w)?aliases[w]:w);
+ // Split a leading abbreviation, never the middle of 华南理工、河南理工 or 闽南理工学院.
+ const query=q.normalize('NFKC').replace(/(^|[\s,、])(南京理工大学|南理工|njust)的?(?=[\p{Script=Han}0-9])/giu,'$1$2 ');
+ const words=query.replace(/国奖|国赛/g,' ').replace(/(挑战杯|国创赛|国创|路演|视频|数学建模|数模|一等奖|金奖|银奖|特等奖|答辩|全文|论文|ppt|20\d\d年?)/gi,' $1 ').split(/[\s,，、]+/).map(s=>fold(s.replace(/^(20\d\d)年$/,'$1'))).filter(Boolean).map(w=>Object.hasOwn(aliases,w)?aliases[w]:w);
  const pool=selection||rows;
  found=pool.filter(r=>{
   if(tab==='saved'&&!saved.has(r.id))return false;
@@ -128,14 +130,15 @@ function search(){
   return (!q||words.length>0||/国奖|国赛/.test(q))&&words.every(w=>r.text.includes(w));
  });
  if(q)found.sort((a,b)=>words.filter(w=>b.core.includes(w)).length-words.filter(w=>a.core.includes(w)).length);
- const n=found.filter(r=>r.kinds.includes('award')).length;
+ const awards=found.filter(r=>r.kinds.includes('award')),n=awards.length;
  $('status').textContent=(selection?'专题或分享范围 · ':'')+(found.length?
   (tab==='saved'?'本机收藏 · ':'')+(found.length-n)+' 个资料项目，'+n.toLocaleString('en-US')+' 条名单记录':
   tab==='saved'&&!saved.size?'点击结果中的「☆ 收藏」，即可在此生成分享链接。':'未找到匹配资料。试试缩短关键词、清空筛选，或到下方专题查阅原名单。');
  if(/申报书|商业计划书/.test(q)&&!found.some(x=>x.teamKind?.includes('全文')))$('status').textContent=(found.length?'以下仅为相关条目。':'')+'当前筛选暂未匹配到核实过的全文。可搜索「夏小满」看路演稿节选，或按学校查名单。';
- const firstAward=found.find(r=>r.kinds.includes('award'));
- if(firstAward&&found.filter(r=>r.kinds.includes('award')).every(r=>r.school===firstAward.school)){
-  add($('status'),'a','　做本校选题卡 →',{href:'schoolcard/#start='+firstAward.id});
+ if(n&&awards.every(r=>r.school===awards[0].school)){
+  // Preserve the filtered order when it fits on one card. Never put the query in a URL.
+  const target=n<=3?'pick='+awards.map(r=>r.id).join('.'):'start='+awards[0].id;
+  add($('status'),'a',n<=3?'　把这 '+n+' 条做成选题卡 →':'　做本校选题卡 →',{href:'schoolcard/#'+target});
  }
  if(!found.length&&dateHint)$('status').textContent=dateHint;
  $('missing').hidden=found.length>0||!!dateHint;

@@ -4,14 +4,15 @@
  const $=id=>document.getElementById(id);
  const base='https://2011185725jk-ctrl.github.io/campus-competition-search/';
  const official='https://www.moe.gov.cn/srcsite/A08/s7056/202602/t20260227_1429516.html';
- const aliases={西交:'西安交通大学',西交大:'西安交通大学',南邮:'南京邮电大学',苏大:'苏州大学',北邮:'北京邮电大学',安理大:'安徽理工大学',北大:'北京大学',上交:'上海交通大学',上交大:'上海交通大学',南大:'南京大学',浙大:'浙江大学',湖大:'湖南大学',武大:'武汉大学',哈工大:'哈尔滨工业大学',华科:'华中科技大学',华科大:'华中科技大学',中科大:'中国科学技术大学',北航:'北京航空航天大学',南航:'南京航空航天大学',北理工:'北京理工大学',西工大:'西北工业大学',西电:'西安电子科技大学',复旦:'复旦大学',川大:'四川大学',郑大:'郑州大学',大工:'大连理工大学',北科大:'北京科技大学',华南理工:'华南理工大学',深大:'深圳大学',厦大:'厦门大学'};
+ const aliases={南理工:'南京理工大学',njust:'南京理工大学',西交:'西安交通大学',西交大:'西安交通大学',南邮:'南京邮电大学',苏大:'苏州大学',北邮:'北京邮电大学',安理大:'安徽理工大学',北大:'北京大学',上交:'上海交通大学',上交大:'上海交通大学',南大:'南京大学',浙大:'浙江大学',湖大:'湖南大学',武大:'武汉大学',哈工大:'哈尔滨工业大学',华科:'华中科技大学',华科大:'华中科技大学',中科大:'中国科学技术大学',北航:'北京航空航天大学',南航:'南京航空航天大学',北理工:'北京理工大学',西工大:'西北工业大学',西电:'西安电子科技大学',复旦:'复旦大学',川大:'四川大学',郑大:'郑州大学',大工:'大连理工大学',北科大:'北京科技大学',华南理工:'华南理工大学',深大:'深圳大学',厦大:'厦门大学'};
  const samples=['苏州大学','南京邮电大学','西安交通大学','安徽理工大学'];
  const ink='#0e4141',paper='#fff9eb',rust='#a6371b',sand='#f2d594',muted='#465c58';
  const normalize=t=>t.normalize('NFKC').toLowerCase().replace(/[^\p{L}\d]/gu,'');
  const groups=new Map(),index=new Map();
  let school='',selected=[],cursor=0,pool=[],url='',matches=[],ready=false;
  const page=r=>r.links[0][1].split('#page=')[1];
- const line=r=>r.event+'　'+r.award;
+ const event=r=>r.year&&!r.event.includes(r.year)?r.year+' · '+r.event:r.event;
+ const line=r=>event(r)+'　'+r.award;
  function create(parent,tag,value,props={}){
   const node=document.createElement(tag);node.textContent=value;Object.assign(node,props);parent.append(node);return node;
  }
@@ -64,13 +65,24 @@
   fill(62,115,956,2,'#90af9e');
   block(school,62,136,955,133,2,75,31,paper);
   text('本库收录 '+pool.length+' 条名单记录，选读 '+selected.length+' 条',64,305,34,'#d7e6db',500);
-  const gap=742/selected.length;
+  const pair=selected.length===2;
+  // Reserve space for one shared reading prompt on two-project comparisons.
+  const gap=pair?294:742/selected.length;
   selected.forEach((v,i)=>{
    const y=390+i*gap;
    if(i)fill(62,y-24,956,2,'#c7cdbc');
+   if(pair){
+    fill(62,y,132,58,ink);
+    text(v.year,128,y+42,36,paper,700,'center',116);
+    text(v.event.replace(v.year+' ',''),214,y+40,30,ink,650,'left',482);
+    text(v.award,771,y+40,31,rust,700,'center',115);
+    text('名单第 '+page(v)+' 页',1016,y+40,29,muted,500,'right',180);
+    block(v.title,62,y+76,954,178,4,55,30,ink);
+    return;
+   }
    text('0'+(i+1),63,y+38,40,rust,700);
-   text(line(v),153,y+34,30,rust,650,'left',625);
-   text('名单第 '+page(v)+' 页',1015,y+34,29,muted,500,'right',218);
+   text(line(v),153,y+34,30,rust,650,'left',634);
+   text('名单第 '+page(v)+' 页',1015,y+34,29,muted,500,'right',199);
    block(v.title,153,y+60,860,gap-98,selected.length===3?3:5,selected.length===3?48:57,30,ink);
    if(selected.length===1){
     fill(150,y+474,863,2,'#c7cdbc');
@@ -79,6 +91,13 @@
     text('要验证效果，还缺什么实验或调查记录？',151,y+669,34,muted);
    }
   });
+  if(pair){
+   const shortTitle=v=>v.title.split(/[—–\-：:]/u,1)[0].trim();
+   const same=shortTitle(selected[0]).length>=2&&shortTitle(selected[0])===shortTitle(selected[1]);
+   fill(62,960,956,132,'#ebe7d8');fill(62,960,7,132,rust);
+   text(same?'同一个简称，能把两条获奖记录合在一起吗？':'对照两条题名，你能看出哪些不同？',90,1011,36,ink,700,'left',902);
+   text(same?'分开核对赛事、年份和全称。仅凭简称不能认定是同一团队。':'圈出对象、场景和方法。要比较效果，还需要哪些证据？',90,1063,29,muted,500,'left',902);
+  }
   fill(0,1128,1080,312,ink);
   text('扫码查这组题的原始出处',64,1234,48,sand,700,'left',646);
   text('可以换学校、换题目，再发给队友。',65,1304,34,paper,500,'left',645);
@@ -95,7 +114,7 @@
   $('sheet').setAttribute('aria-label',school+'，已选 '+selected.length+' 条。完整题名和链接见原始出处。');
  }
  function listSchools(){
-  const value=$('college').value.trim(),term=normalize(Object.prototype.hasOwnProperty.call(aliases,value)?aliases[value]:value);
+  const value=normalize($('college').value),term=normalize(Object.prototype.hasOwnProperty.call(aliases,value)?aliases[value]:value);
   let suggestions=term?matches.filter(t=>t.norm.includes(term)).sort((a,b)=>Number(b.norm===term)-Number(a.norm===term)||Number(b.norm.startsWith(term))-Number(a.norm.startsWith(term))):[];
   if(!term)suggestions=samples.filter(k=>groups.has(k)).map(k=>({name:k}));
   const box=$('candidates');box.replaceChildren();

@@ -38,7 +38,7 @@ const first=(name)=>rows.find(r=>r.school===name).id;
     await pg.setViewportSize({width,height:950});
    }
   }
-  for(const [alias,name]of [['南邮','南京邮电大学'],['西交大','西安交通大学'],['安理大','安徽理工大学'],['苏大','苏州大学']]){
+  for(const [alias,name]of [['南邮','南京邮电大学'],['西交大','西安交通大学'],['安理大','安徽理工大学'],['南理工','南京理工大学'],['ＮＪＵＳＴ','南京理工大学'],['苏大','苏州大学']]){
    await p('college').fill(alias);await p('college').press('Enter');
    assert.equal(await p('selectedSchool').textContent(),name);
    assert((await p('picks').locator('a').first().getAttribute('href')).includes('#page='));
@@ -67,7 +67,7 @@ const first=(name)=>rows.find(r=>r.school===name).id;
   assert((await p('picks').innerText()).includes('第 28 页'));
   await pg.goto(base+'#pick=__proto__');await pg.waitForFunction(()=>document.getElementById('notify').innerText.includes('无法识别'));
   if(width===1340){
-   const selected=[...new Set([rows.sort((a,b)=>b.title.length-a.title.length)[0].id,rows.sort((a,b)=>b.school.length-a.school.length)[0].id])];
+   const selected=[...new Set([[...rows].sort((a,b)=>b.title.length-a.title.length)[0].id,[...rows].sort((a,b)=>b.school.length-a.school.length)[0].id])];
    for(const id of selected){
     await pg.goto(base+'#pick='+id);await pg.waitForFunction(()=>document.querySelectorAll('#picks li').length===1);
     if(out)await p('sheet').screenshot({path:out+id+'-test.png'});
@@ -78,6 +78,30 @@ const first=(name)=>rows.find(r=>r.school===name).id;
   await pg.goto(site);
   await pg.waitForSelector('#list article');await p('q').fill('南邮');
   await pg.waitForSelector('#status a[href*="schoolcard/"]');
+  const target=()=>pg.locator('#status a[href*="schoolcard/"]').getAttribute('href');
+  for(const [term,name] of [['南理工','南京理工大学'],['NJUST','南京理工大学'],['华南理工','华南理工大学'],['河南理工','河南理工大学'],['湖南理工学院','湖南理工学院'],['闽南理工学院','闽南理工学院']]){
+   await p('q').fill(term);
+   assert.equal(await target(),'schoolcard/#start='+first(name),term);
+   assert((await p('status').innerText()).includes(rows.filter(r=>r.school===name).length+' 条名单记录'));
+  }
+  for(const term of ['南理工 珊影','南理工珊影','南京理工大学的珊影','NJUST 珊影','珊影']){
+   await p('q').fill(term);
+   assert.equal(await target(),'schoolcard/#pick=r25-12.s14-52',term);
+  }
+  await p('q').fill('南理工挑战杯 珊影');
+  assert.equal(await target(),'schoolcard/#pick=s14-52');
+  await p('q').fill('南理工国创赛报名');
+  assert.equal(await pg.locator('#datesHit a').getAttribute('href'),'deadlines/#extract');
+  await pg.goto(site+'schoolcard/#pick=s14-52.r25-12');
+  await pg.waitForSelector('#picks li');
+  assert.match(await p('picks').innerText(),/2024[\s\S]*挑战杯[\s\S]*第 1 页[\s\S]*国创赛[\s\S]*2025[\s\S]*第 2 页/);
+  await pg.goto(site+'#list=s14-52.r25-12.s14-53');
+  await pg.waitForSelector('#status a[href$="pick=s14-52.r25-12.s14-53"]');
+  await pg.locator('#status a').first().click();
+  await pg.waitForSelector('#picks li');
+  assert.deepEqual(await pg.locator('#picks strong').allTextContents(),['s14-52','r25-12','s14-53'].map(id=>rows.find(r=>r.id===id).title));
+  await pg.goto(site+'#list=s14-52.g25-96');await pg.waitForSelector('#list article');
+  assert.equal(await pg.locator('#status a[href*="schoolcard/"]').count(),0);
   assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   console.log(width,'school + contests + source + choice + share and privacy + direct links passed');
   await pg.close();
