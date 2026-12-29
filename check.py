@@ -101,3 +101,33 @@ for slug,exercise in workshop.SHEET.items():
 assert all('warning threshold' not in (docs/slug/'index.html').read_text('utf8') for slug in ['modeling-en','model-check-en'])
 assert '图 7–10' in ids['us-m32']['note']
 print('Passed: three printable reading exercises and exact PDF anchors')
+
+# The calendar is independent of the historical award count. Never import pasted
+# notices or contacts into the data, the structured markup or the portable copy.
+import schedule, hashlib, base64
+calendar=json.loads((docs.parent/'schedule.json').read_text('utf8'))
+dates=schedule.validate(calendar)
+page=(docs/'deadlines/index.html').read_text('utf8')
+pocket=(docs/'deadlines/pocket.html').read_text('utf8')
+assert (docs/'deadlines/preview.png').read_bytes()[:8]==b'\x89PNG\r\n\x1a\n'
+for release in (page,pocket):
+    payload=re.search(r'<script type="application/json" id="datesData">(.*?)</script>', release)
+    assert payload and json.loads(payload[1])==calendar
+    assert "connect-src 'none'" in release and "form-action 'none'" in release
+    for row in dates.values():
+        assert release.count('id="'+row['id']+'"')==1
+        assert 'href="'+row['source']+'"' in release
+        assert 'datetime="'+row['date']+'"' in release
+    assert release.count('class="saveDay"')==sum(r['who'] in ('学生','答辩') for r in dates.values())
+assert 'noindex' in pocket and '2009 Kazuhiko Arase' in pocket
+assert '<script src' not in pocket and 'href="../' not in pocket
+for source in re.findall(r'<(?:script|style)>(.*?)</(?:script|style)>',pocket,flags=re.S):
+    key=base64.b64encode(hashlib.sha256(source.encode()).digest()).decode()
+    assert "'sha256-"+key+"'" in pocket
+assert all(k in dates for k in ('sspu-ic','sspu-gcs','xjtu-sign','xjtu-submit'))
+assert dates['sspu-ic']['date']=='2027-01-03' and dates['sspu-ic']['when']=='18:00' and dates['sspu-gcs']['date']=='2027-01-11'
+assert dates['xjtu-sign']['date']=='2027-01-08' and dates['xjtu-submit']['date']=='2027-02-22'
+assert dates['xjtu-sign']['source']==dates['xjtu-submit']['source']
+assert dates['sdu-mgmt']['when']=='24:00' and dates['chd-files']['who']=='学院'
+assert 'id="datesHit"' in (docs/'index.html').read_text('utf8')
+print('Passed: timeline, source notices, offline data and CSP for',len(dates),'public milestones')

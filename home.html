@@ -5,17 +5,17 @@
 <form id="search"><input aria-label="学校、比赛、选题或奖项" type="search" maxlength="100" placeholder="学校、竞赛或关键词" id="q" autocomplete="off"><button>搜索</button></form>
 <div class="hot">试试　<button>挑战杯 PPT</button><button>国创赛 金奖</button><button>数学建模</button><button>启华科技</button></div>
 </section>
-<div class="dispatch"><b>选题会</b><span>我们学校，哪些题目拿过国奖？</span><a href="schoolcard/">做一张本校选题卡 →</a></div>
+<div class="dispatch"><b>校赛</b><span>院里哪天收件？</span><a href="deadlines/">查 2027 挑战杯、国创赛交稿日历 →</a></div>
 <div class="layout">
 <section id="results">
 <div class="tabs"><button data-t="all">全部</button><button data-t="award">获奖名单</button><button data-t="fulltext">全文</button><button data-t="talk">答辩与路演</button><button data-t="showcase">项目介绍</button><button data-t="saved">收藏夹</button></div>
 <div class="tools"><select id="event" aria-label="选择赛事"><option value="">所有赛事</option><option>挑战杯</option><option>国创赛</option><option>互联网+</option><option>数学建模</option><option>CFA</option></select><select id="year" aria-label="选择年份"><option value="">全部年份</option></select><select id="award" aria-label="选择奖项"><option value="">所有奖项</option></select><button id="reset">清空筛选</button></div>
 <div id="status" role="status">正在加载索引…</div><a href="@feedback" id="missing" hidden>没找到？告诉我们缺哪份公开资料 ↗</a><div id="batch" hidden><button id="share">复制清单链接</button><button id="download">下载出处清单</button></div>
-<div id="list"></div><button id="more" hidden>查看更多 ↓</button><noscript>请启用 JavaScript 搜索，或直接阅读下方竞赛专题与学校页。</noscript>
+<p hidden id="datesHit"><a href="deadlines/"></a></p><div id="list"></div><button id="more" hidden>查看更多 ↓</button><noscript>请启用 JavaScript 搜索，或直接阅读下方竞赛专题与学校页。</noscript>
 </section>
 <aside><div id="topics"><h2>竞赛专题</h2><a href="originals/"><b>国奖原件与路演</b><span>↗</span></a>@topics</div>
 <div><h2>组会练习</h2><p><a href="group/">两个人，一分钟，改掉一句答辩稿 →</a></p><p><a href="award-check/">同一个题目，金奖还是银奖？</a></p><p><a href="model-check/">三篇数模论文，怎么对着读？</a></p></div>
-<div id="schools"><h2>按学校查</h2>@schools<p><a href="schools/">全部 @count 个高校专页 →</a></p></div>
+<div id="schools"><h2>按学校查</h2><p><a href="schoolcard/">做一张本校选题卡 →</a></p>@schools<p><a href="schools/">全部 @count 个高校专页 →</a></p></div>
 <div><h2>资料范围</h2><p>9 份名单，9,183 条记录。另有 89 个项目、100 条公开资料索引（含 2 条目录）。名单与项目可能重合。</p><p>暂未核实到挑战杯和国创赛完整申报书或商业计划书。</p>
 <a href="@feedback">提交公开资料或报错 ↗</a></div>
 <div><h2>打算怎么答辩？</h2><p><a href="https://2011185725jk-ctrl.github.io/write-competition-application/defense/">用一段摘要，练三道追问 →</a></p><p><a href="studio/">给下一届留一则团队手记 →</a></p><a href="@skill">配图排版用竞赛助手 Skill ↗</a></div></aside></div>

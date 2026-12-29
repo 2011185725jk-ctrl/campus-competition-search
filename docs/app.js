@@ -58,9 +58,21 @@ function prepare(r){
  r.core=fold(r.title+' '+r.school);
  return r;
 }
+function suggestDates(q){
+ const box=$('datesHit');if(!box)return;
+ const key=fold(q),link=box.querySelector('a');
+ const campus=Object.entries(config.deadlines||{}).find(([id,c])=>
+   [id,c.name,...c.aliases.split(' ')].some(alias=>key.includes(fold(alias))));
+ const looking=/2027|交稿|截止|校赛|院赛|报名时间|腾飞杯|交件|日历/.test(key);
+ box.hidden=!!selection||tab!=='all'||!q||(!looking&&!campus);
+ if(box.hidden)return;
+ link.href='deadlines/'+(campus?'#school='+campus[0]:'');
+ link.textContent=(campus?campus[1].name+' · ':'')+'查 2027 校赛时间、材料和通知 →';
+}
 function search(){
  if(!byId)return;
  const q=$('q').value.trim(),event=$('event').value,award=$('award').value,year=$('year').value;
+ suggestDates(q);
  const words=q.replace(/国奖|国赛/g,' ').replace(/(挑战杯|国创赛|国创|路演|视频|数学建模|数模|一等奖|金奖|银奖|特等奖|答辩|全文|论文|ppt|20\d\d年?)/gi,' $1 ').split(/[\s,，、]+/).map(s=>fold(s.replace(/^(20\d\d)年$/,'$1'))).filter(Boolean).map(w=>Object.hasOwn(aliases,w)?aliases[w]:w);
  const pool=selection||rows;
  found=pool.filter(r=>{

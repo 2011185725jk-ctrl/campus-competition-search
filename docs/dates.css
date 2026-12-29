@@ -1,0 +1,180 @@
+/* A type-led timetable. All notices and references can be read without JS. */
+#agenda{--wine:#9b371b;--green:#123f41;--rust:#a43b1d;--dust:#586965;--rule:#c5cfc4;--row:28% 42% 1fr 30px;--serif:Georgia,"Source Han Serif SC","Songti SC","STZhongsong",SimSun,serif;color:#193535;overflow-wrap:anywhere;line-height:1.55}
+#agenda [hidden]{display:none!important}
+#agenda :is(button,input,summary,select,a,textarea):focus-visible{outline:3px solid #4287b2;outline-offset:3px}
+#agenda button:disabled{opacity:.68;cursor:default}
+#agenda :is(select,input,textarea){font:inherit;color:#132f32;outline-offset:3px;border-radius:4px}
+#agenda a:not(.duo){color:#0a5c60;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8ba5a0}
+#agenda a:hover{color:var(--wine)}
+#agenda p{margin:0}
+#agenda .lead{display:grid;grid-template-columns:1.2fr 1fr;gap:7%;align-items:center;padding:46px 0 42px}
+#agenda .eyebrow{font-weight:bold;font-size:15px;letter-spacing:1.8px;color:var(--wine)}
+#agenda h1{color:var(--green);font:800 clamp(40px,4.7vw,66px)/1.22 var(--serif);margin:14px 0 18px;letter-spacing:.015em}
+#agenda .deck{font-size:clamp(16px,1.35vw,19px);line-height:1.8}
+#agenda .scope{margin-top:19px;color:var(--dust);font-size:14px;line-height:1.75}
+#agenda .duo{position:relative;display:block;max-width:428px;width:97%;justify-self:center;isolation:isolate;border-radius:8px;color:#143e40;box-shadow:0 12px 26px -16px #28382f73;transform:rotate(1.3deg);border:1px solid #143e40;background:#fffef9}
+#agenda .duo:before{content:"";position:absolute;inset:1px -6px -9px 5px;z-index:-1;background:#e4e6d9;border:1px solid var(--green);border-radius:8px;box-shadow:2px 4px 0 #e7d4be;transform:rotate(-3.2deg)}
+#agenda .duo:hover{text-decoration:none;transform:none}
+#agenda .editionNo,#agenda .follow{position:relative;display:block;padding:12px 24px;text-align:center;font-size:14px;font-weight:bold}
+#agenda .editionNo{background:#123f41;color:#fffef9;border-radius:6px 6px 0 0;letter-spacing:1px}
+#agenda .follow{border-radius:0 0 6px 6px;color:var(--wine);border-top:1px dashed #b9c9b9;background:#fffef8}
+#agenda .twoDates{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:20px 0;background:#fffef8;text-align:center}
+#agenda .twoDates span{display:grid;place-items:center;gap:5px}
+#agenda .twoDates span+span{border-left:1px solid #d5dad1}
+#agenda .twoDates b{font:700 clamp(38px,4.5vw,57px)/1.15 Georgia,serif;letter-spacing:-2px;font-feature-settings:"tnum"}
+#agenda .twoDates em{font-style:normal;padding:0 2px}
+#agenda .twoDates span:first-child :is(strong,b){color:var(--wine)}
+#agenda .twoDates small,#agenda .twoDates strong{font-size:14px;color:inherit}
+#agenda .lookup{border-top:2px solid var(--green);padding-top:19px}
+#agenda .findRow{display:grid;grid-template-columns:minmax(0,1fr) 165px 210px;gap:12px}
+#agenda .findRow :is(input,select),#agenda textarea{border:1px solid #93a69b;background:#fffefb;min-width:0;max-width:100%;width:100%;padding:11px 15px;min-height:48px}
+#agenda #campusQuery{border:1.5px solid var(--green);padding-left:45px;background-image:radial-gradient(circle at 22px 22px,transparent 6px,#184549 6.5px,#184549 8px,transparent 8.5px),linear-gradient(45deg,transparent 39%,#184549 42% 60%,transparent 63%);background-size:auto,7px 7px;background-position:0 0,27px 27px;background-repeat:no-repeat}
+#agenda .quick,#agenda .statusLine,#agenda .recordControls,#agenda .moreTools,#agenda .refs{display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px}
+#agenda .quick{padding:9px 0 7px;font-size:14px;color:var(--dust)}
+#agenda .quick button,#agenda #none button,#agenda .parse button{color:var(--green);font-weight:600;min-height:40px}
+#agenda #clearSearch,#agenda .own{margin-left:auto;color:var(--wine)}
+#agenda details>summary{list-style:none;cursor:pointer}
+#agenda details>summary::-webkit-details-marker{display:none}
+#agenda #extract,#agenda .slot,#agenda .teamNote{scroll-margin-top:12px}
+#agenda #extract{padding:0 16px;background:#e8ede3;border-left:3px solid var(--green);color:var(--green)}
+#agenda #extract summary{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600;min-height:46px;padding:4px 0}
+#agenda #extract summary span{font-size:21px}
+#agenda #extract[open] summary span{transform:rotate(45deg)}
+#agenda .parse{padding:5px 0 18px}
+#agenda .parse p,#agenda .parse li{font-size:14px;line-height:1.8}
+#agenda .parse label{display:block;font-weight:600;margin:12px 0 6px}
+#agenda textarea{resize:vertical;display:block;font:16px/1.6 "Microsoft YaHei",sans-serif}
+#agenda .parse button{margin:10px 12px 10px 0;font-size:14px}
+#agenda #scanNote,#agenda .recordControls button,#agenda dialog button{border:1px solid var(--green);background:var(--green);color:#fffefa;padding:9px 16px;border-radius:4px;line-height:1.5;font-weight:bold;min-height:43px}
+#agenda .parse ol{margin:8px 0 0;padding-left:1.5em}
+#agenda .parse li{padding:9px 0;border-top:1px solid var(--rule)}
+#agenda .parse li b{display:block;color:var(--wine);font-size:16px}
+#agenda .parse mark{color:#172b2c;background:#ffe1a7;padding:2px}
+#agenda .statusLine{justify-content:space-between;margin-top:24px;min-height:40px}
+#agenda #matches{font:700 23px/1.5 var(--serif);color:var(--green)}
+#agenda #showLabel{display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
+#agenda input[type=checkbox]{flex:none;accent-color:var(--green);width:18px;height:18px;padding:0;margin:3px 4px 0 0}
+#agenda .rules{color:var(--dust);font-size:14px;margin:6px 0 20px}
+#agenda .cols,#agenda .slot summary{display:grid;grid-template-columns:var(--row);align-items:center;gap:0;padding:16px 21px}
+#agenda .cols{background:var(--green);color:#fffcf4;letter-spacing:1.5px;font-weight:600;font-size:14px;padding-block:10px}
+#agenda .slot{border-bottom:1px solid #bbc6bc}
+#agenda .slot:hover,#agenda .slot[open]{background:#fffefa}
+#agenda .slot[open]{box-shadow:inset 4px 0 var(--green),0 12px 25px -20px #2b3c31a1}
+#agenda .slot[open] summary{border-bottom:1px solid #d9e0d8}
+#agenda .slot summary :is(b,time,small){display:block;font-variant-numeric:tabular-nums;padding-right:10px}
+#agenda .slot summary small{color:var(--dust);font-size:14px;padding-top:4px}
+#agenda .slot summary time{font-weight:700;text-wrap:pretty;font-size:16px;color:var(--green)}
+#agenda .who b{font:bold 20px/1.5 var(--serif)}
+#agenda .direct .what small{color:#12624f;font-weight:600}
+#agenda .unit .what small,#agenda .until.soon{color:var(--wine);font-weight:600}
+#agenda .slot summary i{justify-self:end;width:15px;height:15px;position:relative}
+#agenda .slot summary i:before,#agenda .slot summary i:after{content:"";position:absolute;top:7px;left:0;right:0;height:2px;background:#345e53}
+#agenda .slot summary i:after{transform:rotate(90deg)}
+#agenda .slot[open] summary i:after{display:none}
+#agenda .slot.spent summary{background:#eeeee9}
+#agenda .slot.spent summary :is(b,small,time){color:#626d68}
+#agenda .slot .fact{display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:23px 26px 8px;align-items:start}
+#agenda .fact h3,#agenda .footnote strong{font:bold 20px/1.45 var(--serif);margin:0;display:block;color:var(--green)}
+#agenda .unit .footnote strong{color:var(--wine)}
+#agenda .fact output{font:500 14px/1.4 system-ui;color:var(--dust)}
+#agenda .slot ul{list-style:none;padding:0;margin:9px 0 14px}
+#agenda .slot label{display:flex;gap:6px;align-items:flex-start;min-height:40px;padding:7px 0;cursor:pointer}
+#agenda .slot label:has(input:checked) span{text-decoration:line-through;color:var(--dust)}
+#agenda .footnote p{line-height:1.8;margin:10px 0;font-size:15px}
+#agenda .footnote .refs{font-weight:700;gap:6px 14px;font-size:15px}
+#agenda .slot .peer{display:block;padding:12px 16px;background:#f4efe4;margin:8px 25px;font-size:15px}
+#agenda .recordControls{margin:18px 25px 0;padding:16px 0 8px;border-top:1px solid var(--rule);gap:10px;font-size:15px}
+#agenda .recordControls button:not(.copySchedule){background:transparent;color:var(--green)}
+#agenda .recordControls button:hover,#agenda dialog button:hover,#agenda #scanNote:hover{background:#873517;color:white}
+#agenda .moreTools{margin:0 25px;padding:9px 0 22px;font-size:14px;gap:9px 24px}
+#agenda .moreTools a:last-child{margin-left:auto}
+#agenda #none{padding:28px 8px}
+#agenda .teamNote{margin:44px 0 8px;max-width:800px}
+#agenda .teamNote p{font-size:14px;color:var(--dust);line-height:1.9;margin:9px 0}
+#agenda .teamNote h2{color:var(--green);font-size:23px}
+#agenda .teamNote>a{display:inline-block;margin-top:12px}
+#message{position:fixed;max-width:min(470px,94%);width:max-content;left:50%;bottom:22px;z-index:9;background:#113b38;color:white;padding:13px 20px;border-radius:6px;transform:translateX(-50%);box-shadow:0 4px 20px #0e271a36}
+#agenda dialog{width:min(560px,96%);color:var(--green);background:#fcfbf5;border:1px solid var(--green);padding:24px}
+#agenda dialog::backdrop{background:#08191ebd}
+#agenda dialog textarea{height:240px;margin:12px 0}
+@media(max-width:955px){
+ #agenda{--row:30% 39% 1fr 21px}
+ #agenda .lead{gap:4%}
+ #agenda .wide{display:none}
+ #agenda .twoDates small,#agenda .twoDates strong{font-size:12px}
+ #agenda .duo .editionNo{font-size:13px;padding:11px 5px}
+ #agenda .slot summary,#agenda .cols{padding-inline:13px}
+ #agenda .slot summary .who b{font-size:18px}
+ #agenda .findRow{grid-template-columns:minmax(0,1fr) 120px 184px}
+ #agenda .slot .fact{gap:3%}
+ #agenda .slot .peer{margin-top:16px}
+}
+@media(max-width:730px){
+ #agenda .lead{padding:24px 0;display:block}
+ #agenda .eyebrow{font-size:13px}
+ #agenda h1{font-size:37px;margin:8px 0 12px}
+ #agenda .deck{font-size:16px;line-height:1.72}
+ #agenda .scope{font-size:13px;margin-top:9px}
+ #agenda .duo{transform:none;width:99%;max-width:none;display:grid;grid-template-columns:1.55fr 1fr;margin:18px 0 3px}
+ #agenda .duo:before{transform:none;inset:0 -4px -4px 4px;box-shadow:none}
+ #agenda .duo .editionNo,#agenda .duo .follow{padding:8px 10px;display:flex;align-items:center;line-height:1.5;text-align:left;letter-spacing:0;font-size:13px}
+ #agenda .duo .editionNo{border-radius:6px 0 0 0}
+ #agenda .duo .follow{grid-row:1;grid-column:2;background:#123f41;color:#fffaf0;border:0;border-radius:0 6px 0 0;justify-content:end}
+ #agenda .twoDates{grid-row:2;grid-column:1/-1;border-radius:0 0 6px 6px;padding:9px 0}
+ #agenda .twoDates b{font:700 30px/1 Georgia,serif}
+ #agenda .twoDates span{gap:3px}
+ #agenda .lookup{padding-top:0;border:none}
+ #agenda .findRow{grid-template-columns:1fr 1.35fr;gap:9px}
+ #agenda #campusQuery{grid-column:1/-1}
+ #agenda .findRow select{min-height:43px;padding:6px 5px;font-size:15px}
+ #agenda .quick{gap:0 14px;font-size:13px}
+ #agenda .quick span{display:none}
+ #agenda #extract{padding:0 10px}
+ #agenda #extract summary{font-size:14px}
+ #agenda .statusLine{margin-top:16px}
+ #agenda #matches{font-size:20px}
+ #agenda .rules{font-size:13px;margin:4px 0 12px}
+ #agenda .cols{display:none}
+ #agenda #allSlots{border-top:2px solid var(--green)}
+ #agenda .slot summary{grid-template-columns:1fr 20px;gap:6px;padding:14px 12px}
+ #agenda .slot summary span{display:flex;gap:4px 8px;flex-wrap:wrap;align-items:baseline;line-height:1.55}
+ #agenda .slot summary :is(b,time,small){padding:0;display:inline}
+ #agenda .slot summary i{grid-column:2;grid-row:1/4;align-self:center}
+ #agenda .slot summary small{font-size:13px}
+ #agenda .slot .what b{font-size:15px}
+ #agenda .slot .when{grid-row:2}
+ #agenda .slot .who{grid-row:1}
+ #agenda .slot .who b{font:bold 18px/1.42 var(--serif)}
+ #agenda .slot .fact{display:block;padding:16px 17px 6px}
+ #agenda .slot :is(.recordControls,.peer,.moreTools){margin-left:17px;margin-right:14px}
+ #agenda .slot .recordControls{gap:9px}
+ #agenda .slot .recordControls button{font-size:14px;padding:8px 10px}
+ #agenda .slot .moreTools{font-size:13px;gap:12px;padding-bottom:16px}
+ #agenda .slot .peer{padding:9px;font-size:14px;margin-top:13px}
+ #agenda .slot .own{font-size:13px;margin-left:0}
+ #agenda .slot .fact h3,#agenda .footnote strong{font-size:18px}
+ #agenda .footnote p{margin:7px 0}
+ #agenda .slot label{font-size:15px}
+ #agenda .teamNote{margin-top:27px}
+}
+@media(max-width:399px){
+ #agenda .duo{grid-template-columns:1.5fr 1fr}
+ #agenda .duo .editionNo,#agenda .duo .follow{font-size:12px;padding:8px 5px}
+ #agenda .quick{gap:0 9px}
+ #agenda .quick button{font-size:13px}
+ #agenda .slot summary time{font-size:15px}
+ #agenda .slot .recordControls button{font-size:13px;padding:7px}
+}
+@media print{
+ #agenda :is(.findRow,.quick,.recordControls,.moreTools,#extract,.duo,.statusLine,.teamNote){display:none}
+ #agenda .slot{break-inside:avoid}
+ #agenda .lead{display:block;padding:12px 0}
+}
+
+#agenda .slot .linksNote{display:block;color:var(--dust);font-size:13px;margin:6px 25px 3px}
+#agenda .arrived .twoDates strong{color:var(--dust)}
+#agenda .arrived .editionNo{background:#465b58}
+#agenda .arrived .editionNo:before{content:"例　"}
+@media(max-width:730px){#agenda .slot .linksNote{margin:8px 14px 0 17px}}
+
+#agenda .pocket{display:inline-block;font-weight:600;margin-top:3px}

@@ -27,6 +27,11 @@ def test():
         dst=Path(folder)
         for ext in ('*.py','*.html','*.json'):
             for f in root.glob(ext):shutil.copyfile(f,dst/f.name)
+        # The offline copy uses exactly the project's own assets and QR license.
+        for rel in ('LICENSE','docs/style.css','docs/journal.css','docs/dates.css',
+                    'docs/dates.js','docs/vendor/qrcode-1.4.4.js','docs/vendor/qrcode-LICENSE.txt'):
+            (dst/rel).parent.mkdir(exist_ok=True,parents=True)
+            shutil.copyfile(root/rel,dst/rel)
         (dst/'approved').mkdir()
         source=dst/'approved/123.json'
         source.write_text(json.dumps(sample,ensure_ascii=False),'utf8')
@@ -35,6 +40,7 @@ def test():
         run()
         assert all(sample['credit'] in output(f) for f in ['teams/index.html','catalog.json','team-123/index.html'])
         assert 'team-123/' in output('sitemap.xml')
+        assert sample['credit'] not in output('deadlines/pocket.html')
         assert 'id="poster"' in output('team-123/index.html')
         source.unlink()
         run()

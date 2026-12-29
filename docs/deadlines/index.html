@@ -1,0 +1,354 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'none'; img-src 'self' blob: data:; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../dates.css"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>挑战杯、国创赛 2027 校赛交稿日历 · 按学校和学院查 | 赛寻</title><meta name="description" content="查西安交大腾飞杯、山东大学、上海第二工业大学等高校的报名、答辩和交件日期。区分学生提交与学院报送，读校方通知、核对材料或导出复核日。"><link rel="canonical" href="https://2011185725jk-ctrl.github.io/campus-competition-search/deadlines/">
+<meta property="og:title" content="挑战杯、国创赛 2027 校赛交稿日历 · 按学校和学院查 · 赛寻"><meta property="og:type" content="website"><meta property="og:description" content="查西安交大腾飞杯、山东大学、上海第二工业大学等高校的报名、答辩和交件日期。区分学生提交与学院报送，读校方通知、核对材料或导出复核日。"><meta property="og:url" content="https://2011185725jk-ctrl.github.io/campus-competition-search/deadlines/"><meta property="og:image" content="https://2011185725jk-ctrl.github.io/campus-competition-search/deadlines/preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../journal.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"挑战杯、国创赛 2027 校赛交稿日历 · 按学校和学院查","inLanguage":"zh-CN","description":"查西安交大腾飞杯、山东大学、上海第二工业大学等高校的报名、答辩和交件日期。区分学生提交与学院报送，读校方通知、核对材料或导出复核日。","url":"https://2011185725jk-ctrl.github.io/campus-competition-search/deadlines/"}</script></head>
+<body><header><a class="brand" href="../"><img src="../mark.svg" width="34" height="34" alt="">赛寻</a><nav><a href="../schools/">高校</a><a href="../teams/">作品展</a><a href="../redact/">脱敏</a><a class="ink" href="../studio/">我要投稿</a></nav></header><main><div id="agenda">
+<div class="lead">
+<div><p class="eyebrow">2027　/　挑战杯　·　国创赛</p>
+<h1>校赛交稿日历</h1>
+<p class="deck">先看谁交，再看哪天交。找到本院的那一行，<br class="wide">勾好材料，也可以把清单发给队友。</p>
+<div class="scope">15 所学校 · 22 份通知 · 26 个时间点<br>核对于 2026-12-29，请以最新院校通知为准。<br><a class="pocket" href="pocket.html" download="赛寻-2027校赛交稿日历-2026-12-29.html">保存单文件离线版 ↓</a></div></div>
+<a class="duo" href="#sspu-ic"><span class="editionNo">上海第二工业大学　/　国创赛</span>
+<span class="twoDates"><span><small>集成电路学院收件</small><b>01<em>.</em>03</b><strong>18:00 截止</strong></span>
+<span><small>学校报名安排</small><b>01<em>.</em>11</b><strong>相差 8 天</strong></span></span>
+<span class="follow">对照两份通知　→</span></a></div>
+<div class="lookup" id="lookup" hidden>
+<div class="findRow"><input id="campusQuery" type="search" aria-label="搜索学校、学院、赛事或材料" maxlength="80" placeholder="校名、学院或关键词" autocomplete="off" spellcheck="false">
+<select id="chooseContest" aria-label="按比赛筛选"><option value="">全部比赛</option><option>挑战杯</option><option>国创赛</option></select>
+<select id="chooseRole" aria-label="按交件人筛选"><option value="">全部环节</option><option value="team">学生提交和答辩</option><option value="office">学院和学校节点</option></select></div>
+<div class="quick"><span>试试</span><button data-school="xjtu">西安交大</button><button data-school="sdu">山大</button><button data-school="sspu">上海二工大</button><button data-school="hust">华科</button><button id="clearSearch">清除筛选</button></div>
+</div>
+<details id="extract" hidden>
+<summary>没找到学校？从自己的通知里找日期 <span aria-hidden="true">＋</span></summary>
+<div class="parse"><p>只粘贴公开通知的相关几行，请先去掉姓名、群号和联系方式。工具在本机找明确的月日，不推断年份或替你判断截止时间。</p>
+<label for="sourceNote">通知片段</label><textarea id="sourceNote" autocomplete="off" spellcheck="false" maxlength="12000" rows="4" placeholder="例如，参赛队请在 1 月 6 日前交系里。1 月 12 日学院统一推荐。"></textarea>
+<div><button id="scanNote" type="button">找出日期</button> <button id="tryNote" type="button">填入虚构示例</button> <button id="eraseNote" type="button">清空</button></div>
+<p role="status" id="scanState"></p><ol id="snippets"></ol></div>
+</details>
+<noscript>你可以直接展开下方条目核对校方通知。筛选、日期提取和下载需要启用 JavaScript。</noscript>
+<section id="datesTable" aria-label="校赛时间与要求">
+<div class="statusLine"><span id="matches" role="status">按通知所列日期排列</span><label hidden id="showLabel"><input type="checkbox" id="showPast" autocomplete="off">含已过日期</label></div>
+<p class="rules">北京时间。「日前」按原文保留，没写具体时刻时请提前确认。学院报送一般晚于学生交件。</p>
+<div class="cols" aria-hidden="true"><span>交件或答辩日期</span><span>学校和范围</span><span>比赛和环节</span><i></i></div>
+<div id="allSlots"><details class="slot direct" id="hust-energy">
+<summary><span class="when"><time datetime="2026-12-30">2026 年 12 月 30 日前</time><small class="until"></small></span>
+<span class="who"><b>华中科技大学</b><small>能源与动力工程学院</small></span>
+<span class="what"><b>挑战杯 · 意向摸底</b><small>学生提交</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>申报书（附件 1）</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>信息汇总表（附件 2）</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>项目介绍 PPT 及其他材料</span></label></li></ul></div><div class="footnote"><strong>交之前再看一眼</strong>
+<p>这是“求是杯”前期摸底。此轮通知允许材料后续更新，具体投递方式见院网。</p><p class="refs"><a href="https://energy.hust.edu.cn/info/1116/7571.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「动员摸底」。</small></div></div>
+<a class="peer" href="#hust-eic">另看　电子信息与通信学院 · 挑战杯 · 院赛报名　1 月 4 日前 →</a>
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><button type="button" class="saveDay">存复核日</button><a class="own" href="#hust-energy">本条链接</a></div>
+<small class="linksNote" hidden>复核日比通知日期早一天。请自行导入日历。</small>
+<p class="moreTools"><a href="../schoolcard/#start=g25-180">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot direct" id="shnu-xj">
+<summary><span class="when"><time datetime="2026-12-31">2026 年 12 月 31 日前</time><small class="until"></small></span>
+<span class="who"><b>上海师范大学</b><small>信机 · 团委转发</small></span>
+<span class="what"><b>挑战杯 · 平台申报</b><small>学生提交</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>到通知指定平台注册</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>上传申报书和参赛作品</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>按信机要求另交成功截图和电子材料</span></label></li></ul></div><div class="footnote"><strong>交之前再看一眼</strong>
+<p>先核对所在院系。这里按“信机”一栏整理，具体操作见通知所附指导手册。</p><p class="refs"><a href="https://tuanwei.shnu.edu.cn/2d/e0/c26748a863712/page.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「赛事安排、文末补充要求」。</small></div></div>
+
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><button type="button" class="saveDay">存复核日</button><a class="own" href="#shnu-xj">本条链接</a></div>
+<small class="linksNote" hidden>复核日比通知日期早一天。请自行导入日历。</small>
+<p class="moreTools"><a href="../schoolcard/#start=g25-1346">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot unit" id="hist-qualify">
+<summary><span class="when"><time datetime="2026-12-31">2026 年 12 月 31 日前</time><small class="until"></small></span>
+<span class="who"><b>河南科技学院</b><small>校级初赛推荐</small></span>
+<span class="what"><b>挑战杯 · 分类报送</b><small>学院报送</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>参评作品汇总表和申报书</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>按类别准备报告或证明</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>核对盖章纸质件及电子版</span></label></li></ul></div><div class="footnote"><strong>团队先问学院何时收件。</strong>
+<p>学院分类推荐到校级初赛。参赛同学需要确认各学院自己的截止时间和签字安排。</p><p class="refs"><a href="https://www.hist.edu.cn/info/1641/431031.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「校级初赛阶段」。</small></div></div>
+
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><a class="own" href="#hist-qualify">本条链接</a></div>
+
+<p class="moreTools"><a href="../schoolcard/#start=s14-1210">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot direct" id="sspu-ic">
+<summary><span class="when"><time datetime="2027-01-03">2027 年 1 月 3 日 18:00 前</time><small class="until"></small></span>
+<span class="who"><b>上海第二工业大学</b><small>集成电路学院</small></span>
+<span class="what"><b>国创赛 · 院内报名</b><small>学生提交</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>项目申报书</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>作品介绍 PPT（20–28 页）</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>商业计划书</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>汇总表</span></label></li></ul></div><div class="footnote"><strong>交之前再看一眼</strong>
+<p>四份材料按院通知命名打包。学校通知列到 1 月 11 日，本院提前收件。后续系统报名另看通知。</p><p class="refs"><a href="https://sic.sspu.edu.cn/2026/1218/c5963a174580/page.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「报名时间、报名材料」。如校外访问不畅，请在校园网按赛事名称查原通知。</small></div></div>
+<a class="peer" href="#sspu-gcs">另看　全校选拔 · 各院可提前 · 国创赛 · 校赛报名　至 1 月 11 日 →</a>
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><button type="button" class="saveDay">存复核日</button><a class="own" href="#sspu-ic">本条链接</a></div>
+<small class="linksNote" hidden>复核日比通知日期早一天。请自行导入日历。</small>
+<p class="moreTools"><a href="../schoolcard/#start=s14-278">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot unit" id="xcu-review">
+<summary><span class="when"><time datetime="2027-01-03">2027 年 1 月 3 日前</time><small class="until"></small></span>
+<span class="who"><b>许昌学院</b><small>第 15 届校赛 · 院级初评</small></span>
+<span class="what"><b>挑战杯 · 推荐报送</b><small>学院报送</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>报名表、汇总表及申报书</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>研究报告等对应支撑材料</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>学院或社区统一发电子版</span></label></li></ul></div><div class="footnote"><strong>团队先问学院何时收件。</strong>
+<p>先经学院或社区初评立项，再由单位推荐。个人递交时间请看本单位通知。</p><p class="refs"><a href="https://www.xcu.edu.cn/info/1042/201458.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「院赛选拔阶段」。</small></div></div>
+
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><a class="own" href="#xcu-review">本条链接</a></div>
+
+<p class="moreTools"><a href="../schoolcard/#start=g25-1719">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot direct" id="hust-eic">
+<summary><span class="when"><time datetime="2027-01-04">2027 年 1 月 4 日前</time><small class="until"></small></span>
+<span class="who"><b>华中科技大学</b><small>电子信息与通信学院</small></span>
+<span class="what"><b>挑战杯 · 院赛报名</b><small>学生提交</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>申报书（附件 1）</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>项目介绍 PPT 及其他材料</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>同步填通知中的在线表</span></label></li></ul></div><div class="footnote"><strong>交之前再看一眼</strong>
+<p>按通知发邮件后还要填表。由负责人关注通知群，培训和答辩安排另行发布。</p><p class="refs"><a href="https://eic.hust.edu.cn/info/1200/8880.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「院内选拔赛有关事项」。</small></div></div>
+<a class="peer" href="#hust-energy">另看　能源与动力工程学院 · 挑战杯 · 意向摸底　12 月 30 日前 →</a>
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><button type="button" class="saveDay">存复核日</button><a class="own" href="#hust-eic">本条链接</a></div>
+<small class="linksNote" hidden>复核日比通知日期早一天。请自行导入日历。</small>
+<p class="moreTools"><a href="../schoolcard/#start=g25-180">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot unit" id="sspu-cup">
+<summary><span class="when"><time datetime="2027-01-04">2027 年 1 月 4 日</time><small class="until"></small></span>
+<span class="who"><b>上海第二工业大学</b><small>第 18 届厚技杯</small></span>
+<span class="what"><b>挑战杯 · 校级报名</b><small>校级节点</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>按类别选作品申报书</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>作品介绍 PPT（20 页）</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>电子版汇总表</span></label></li></ul></div><div class="footnote"><strong>团队先问学院何时收件。</strong>
+<p>学生按学院另定的时间交三份电子文件。学校收件由学院统一办理，先查通知末尾的附件。</p><p class="refs"><a href="https://tuanwei.sspu.edu.cn/2026/1124/c4569a174480/page.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a><a href="https://www.sspu.edu.cn/2026/1124/c2965a173955/page.htm" target="_blank" rel="noopener noreferrer">校内另一入口 ↗</a></p>
+<small>在原文找「参赛报名」。如校外访问不畅，请在校园网按赛事名称查原通知。</small></div></div>
+
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><a class="own" href="#sspu-cup">本条链接</a></div>
+
+<p class="moreTools"><a href="../schoolcard/#start=s14-278">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot unit" id="chd-files">
+<summary><span class="when"><time datetime="2027-01-06">2027 年 1 月 6 日 12:00 前</time><small class="until"></small></span>
+<span class="who"><b>长安大学</b><small>第 15 届校赛 · 决赛入围队</small></span>
+<span class="what"><b>挑战杯 · 院系统交</b><small>学院报送</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>申报书、说明书、支撑材料各四份</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>核签章和封面铅笔编号</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>三类 PDF 和答辩 PPT 电子件</span></label></li></ul></div><div class="footnote"><strong>团队先问学院何时收件。</strong>
+<p>团队要更早交给院系。PDF 单件按通知限 20M，PPT 不超过 100 MB。按第 4 部分核对文件名和装订次序。</p><p class="refs"><a href="https://xfjy.chd.edu.cn/info/1018/21481.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「材料报送」。</small></div></div>
+<a class="peer" href="#chd-talk">另看　第 15 届校赛 · 决赛入围队 · 挑战杯 · 现场答辩　1 月 9 日 13:30–18:00 →</a>
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><a class="own" href="#chd-files">本条链接</a></div>
+
+<p class="moreTools"><a href="../schoolcard/#start=g25-2196">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot direct" id="sdu-soc">
+<summary><span class="when"><time datetime="2027-01-07">至 2027 年 1 月 7 日</time><small class="until"></small></span>
+<span class="who"><b>山东大学</b><small>哲学与社会发展学院</small></span>
+<span class="what"><b>挑战杯 · 非种子项目</b><small>学生提交</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>申报书（附件 4）</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>报告、作品附件和项目 PPT</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>按通知核对汇总表（附件 5）</span></label></li></ul></div><div class="footnote"><strong>交之前再看一眼</strong>
+<p>这个延期只给不参加种子遴选的队伍。清单仍列了种子项目表，提交前向学院核对这一项。</p><p class="refs"><a href="https://www.sps.sdu.edu.cn/info/1116/19600.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「时间安排、材料提交要求」。</small></div></div>
+<a class="peer" href="#sdu-social">另看　哲学与社会发展学院 · 国创赛 · 非种子项目　至 1 月 7 日 →</a>
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><button type="button" class="saveDay">存复核日</button><a class="own" href="#sdu-soc">本条链接</a></div>
+<small class="linksNote" hidden>复核日比通知日期早一天。请自行导入日历。</small>
+<p class="moreTools"><a href="../schoolcard/#start=g25-159">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot direct" id="sdu-social">
+<summary><span class="when"><time datetime="2027-01-07">至 2027 年 1 月 7 日</time><small class="until"></small></span>
+<span class="who"><b>山东大学</b><small>哲学与社会发展学院</small></span>
+<span class="what"><b>国创赛 · 非种子项目</b><small>学生提交</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>Word 商业计划书</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>项目 PPT（35–45 页）</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>按通知核对汇总表（附件 3）</span></label></li></ul></div><div class="footnote"><strong>交之前再看一眼</strong>
+<p>不参与种子项目遴选的队伍才能延后提交。通知仍列了种子项目表，请向学院核对是否要交。</p><p class="refs"><a href="https://www.sps.sdu.edu.cn/info/1116/19599.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「时间安排、材料提交要求」。</small></div></div>
+<a class="peer" href="#sdu-soc">另看　哲学与社会发展学院 · 挑战杯 · 非种子项目　至 1 月 7 日 →</a>
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><button type="button" class="saveDay">存复核日</button><a class="own" href="#sdu-social">本条链接</a></div>
+<small class="linksNote" hidden>复核日比通知日期早一天。请自行导入日历。</small>
+<p class="moreTools"><a href="../schoolcard/#start=g25-159">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot direct" id="sdu-biz">
+<summary><span class="when"><time datetime="2027-01-08">2027 年 1 月 8 日 24:00 前</time><small class="until"></small></span>
+<span class="who"><b>山东大学</b><small>管理学院</small></span>
+<span class="what"><b>国创赛 · 院赛材料</b><small>学生提交</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>按赛道准备 Word 商业计划书</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>项目 PPT（35–45 页）</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>项目汇总表（附件 4）</span></label></li></ul></div><div class="footnote"><strong>交之前再看一眼</strong>
+<p>企业命题组等单独通知。种子项目另有表格和更早时间。先提交完整报名表，部分材料可按通知用简介替代。</p><p class="refs"><a href="https://glzx.sdu.edu.cn/info/1005/6389.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「第六、七部分」。</small></div></div>
+<a class="peer" href="#sdu-mgmt">另看　管理学院 · 挑战杯 · 院赛材料　1 月 8 日 24:00 前 →</a>
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><button type="button" class="saveDay">存复核日</button><a class="own" href="#sdu-biz">本条链接</a></div>
+<small class="linksNote" hidden>复核日比通知日期早一天。请自行导入日历。</small>
+<p class="moreTools"><a href="../schoolcard/#start=g25-159">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot direct" id="sdu-mgmt">
+<summary><span class="when"><time datetime="2027-01-08">2027 年 1 月 8 日 24:00 前</time><small class="until"></small></span>
+<span class="who"><b>山东大学</b><small>管理学院</small></span>
+<span class="what"><b>挑战杯 · 院赛材料</b><small>学生提交</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>申报书（附件 4）</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>作品报告、作品附件及封面</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>项目 PPT</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>信息表和成员表（附件 2、3）</span></label></li></ul></div><div class="footnote"><strong>交之前再看一眼</strong>
+<p>报名表必须完整。通知另列了部分材料未完成时的替代办法。种子项目推荐更早截止。</p><p class="refs"><a href="https://glzx.sdu.edu.cn/info/1005/6389.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「第六、七部分」。</small></div></div>
+<a class="peer" href="#sdu-biz">另看　管理学院 · 国创赛 · 院赛材料　1 月 8 日 24:00 前 →</a>
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><button type="button" class="saveDay">存复核日</button><a class="own" href="#sdu-mgmt">本条链接</a></div>
+<small class="linksNote" hidden>复核日比通知日期早一天。请自行导入日历。</small>
+<p class="moreTools"><a href="../schoolcard/#start=g25-159">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot direct" id="xjtu-sign">
+<summary><span class="when"><time datetime="2027-01-08">2027 年 1 月 8 日前</time><small class="until"></small></span>
+<span class="who"><b>西安交通大学</b><small>第 38 届腾飞杯 · 主体赛</small></span>
+<span class="what"><b>挑战杯 · 系统报名</b><small>学生提交</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>在“腾飞杯”系统完成报名</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>核对赛道和申报人所属单位</span></label></li></ul></div><div class="footnote"><strong>交之前再看一眼</strong>
+<p>报名是第一步，作品须在 2 月 22 日前另交。企业专项赛要查专项通知。</p><p class="refs"><a href="https://jwc.xjtu.edu.cn/info/1091/10697.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a><a href="https://tuanwei.xjtu.edu.cn/passage?id=4820" target="_blank" rel="noopener noreferrer">校内另一入口 ↗</a></p>
+<small>在原文找「具体流程 · 参赛报名」。如校外访问不畅，请在校园网按赛事名称查原通知。</small></div></div>
+<a class="peer" href="#xjtu-submit">另看　第 38 届腾飞杯 · 主体赛 · 挑战杯 · 作品申报　2 月 22 日前 →</a>
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><button type="button" class="saveDay">存复核日</button><a class="own" href="#xjtu-sign">本条链接</a></div>
+<small class="linksNote" hidden>复核日比通知日期早一天。请自行导入日历。</small>
+<p class="moreTools"><a href="../schoolcard/#start=g25-226">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot unit" id="swpu-cs">
+<summary><span class="when"><time datetime="2027-01-08">2027 年 1 月 8 日前</time><small class="until"></small></span>
+<span class="who"><b>西南石油大学</b><small>计算机与软件学院</small></span>
+<span class="what"><b>挑战杯 · 院级报送</b><small>学院报送</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>核对附件 1 至 4</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>确认电子件和签章扫描件</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>检查学生署名及材料授权</span></label></li></ul></div><div class="footnote"><strong>团队先问学院何时收件。</strong>
+<p>团队材料已要求在 12 月 25 日 17 时前提交。1 月是学院上报，不能据此补报。院内明令禁止用 AI 代写论文或调查报告。</p><p class="refs"><a href="https://www.swpu.edu.cn/scs/info/1055/14142.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「赛程安排与材料报送、学术诚信」。</small></div></div>
+
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><a class="own" href="#swpu-cs">本条链接</a></div>
+
+<p class="moreTools"><a href="../schoolcard/#start=g25-716">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot direct" id="btbu-survey">
+<summary><span class="when"><time datetime="2027-01-09">2027 年 1 月 9 日前</time><small class="until"></small></span>
+<span class="who"><b>北京工商大学</b><small>哲社类社会调查专项实践</small></span>
+<span class="what"><b>挑战杯 · 揭榜意向</b><small>学生提交</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>选定榜单并填写揭榜意向书</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>初步调研大纲</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>纸质交件和电子件按要求分别提交</span></label></li></ul></div><div class="footnote"><strong>交之前再看一眼</strong>
+<p>这个日期对应专项立项。选题、交表和寒假实地调研分阶段进行。查第 4 部分的地点及文件命名。</p><p class="refs"><a href="https://www.btbu.edu.cn/pub/bjgsdx/xygg/9a576a0c14954492aba20471e91b6913.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「立项阶段、材料提交」。</small></div></div>
+
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><button type="button" class="saveDay">存复核日</button><a class="own" href="#btbu-survey">本条链接</a></div>
+<small class="linksNote" hidden>复核日比通知日期早一天。请自行导入日历。</small>
+<p class="moreTools"><a href="../schoolcard/#start=r25-222">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot direct" id="chd-talk">
+<summary><span class="when"><time datetime="2027-01-09">2027 年 1 月 9 日 13:30–18:00</time><small class="until"></small></span>
+<span class="who"><b>长安大学</b><small>第 15 届校赛 · 决赛入围队</small></span>
+<span class="what"><b>挑战杯 · 现场答辩</b><small>入围答辩</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>上台之前 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>确认候场时间、抽签顺序和教室</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>答辩人最多两位，第一作者原则上参加</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>陈述 5 分钟，问答另计 5 分钟</span></label></li></ul></div><div class="footnote"><strong>交之前再看一眼</strong>
+<p>材料须在决赛前交院系。北校区修远教学楼，教室另行通知。这里列校赛总时段，各队候场安排以通知为准。</p><p class="refs"><a href="https://xfjy.chd.edu.cn/info/1018/21481.htm" target="_blank" rel="noopener noreferrer">校方决赛通知 ↗</a></p>
+<small>在原文找「时间地点、相关说明」。</small></div></div>
+<a class="peer" href="#chd-files">另看　第 15 届校赛 · 决赛入围队 · 挑战杯 · 院系统交　1 月 6 日 12:00 前 →</a>
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><button type="button" class="saveDay">存复核日</button><a class="own" href="#chd-talk">本条链接</a></div>
+<small class="linksNote" hidden>复核日比通知日期早一天。请自行导入日历。</small>
+<p class="moreTools"><a href="../schoolcard/#start=g25-2196">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot unit" id="cug-recommend">
+<summary><span class="when"><time datetime="2027-01-10">2027 年 1 月 10 日 17:00 前</time><small class="until"></small></span>
+<span class="who"><b>中国地质大学（武汉）</b><small>校级重点项目遴选</small></span>
+<span class="what"><b>挑战杯 · 学院推荐</b><small>学院报送</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>项目遴选申报书（附件 4）</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>作品文本初稿和佐证材料</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>学院汇总推荐表（附件 3）</span></label></li></ul></div><div class="footnote"><strong>团队先问学院何时收件。</strong>
+<p>由牵头学院报送电子版。核对学生署名页的标识要求和作品类别对应的字数，团队先向学院问收件日。</p><p class="refs"><a href="https://youth.cug.edu.cn/info/1123/16159.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「第六部分 · 材料报送」。</small></div></div>
+
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><a class="own" href="#cug-recommend">本条链接</a></div>
+
+<p class="moreTools"><a href="../schoolcard/#start=s14-131">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot unit" id="sspu-gcs">
+<summary><span class="when"><time datetime="2027-01-11">至 2027 年 1 月 11 日</time><small class="until"></small></span>
+<span class="who"><b>上海第二工业大学</b><small>全校选拔 · 各院可提前</small></span>
+<span class="what"><b>国创赛 · 校赛报名</b><small>校级节点</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>申报书</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>项目介绍 PPT（20–28 页）</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>商业计划书</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>电子版汇总表</span></label></li></ul></div><div class="footnote"><strong>团队先问学院何时收件。</strong>
+<p>按学院要求交给对应老师，查附件 8。集成电路学院另有更早的院内截止时间，国家平台还需另行报名。</p><p class="refs"><a href="https://tuanwei.sspu.edu.cn/2026/1215/c4569a174532/page.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「参赛报名」。如校外访问不畅，请在校园网按赛事名称查原通知。</small></div></div>
+<a class="peer" href="#sspu-ic">另看　集成电路学院 · 国创赛 · 院内报名　1 月 3 日 18:00 前 →</a>
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><a class="own" href="#sspu-gcs">本条链接</a></div>
+
+<p class="moreTools"><a href="../schoolcard/#start=s14-278">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot unit" id="njit-qualify">
+<summary><span class="when"><time datetime="2027-01-15">2027 年 1 月 15 日 16:00 前</time><small class="until"></small></span>
+<span class="who"><b>南京工程学院</b><small>院级初赛 · 推荐校赛</small></span>
+<span class="what"><b>挑战杯 · 院级报送</b><small>学院报送</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>附件 1 和佐证材料</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>800 字摘要，核对字体行距</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>答辩 PPT 含封面，导出 PDF，最多 20 MB</span></label></li></ul></div><div class="footnote"><strong>团队先问学院何时收件。</strong>
+<p>这是学院完成报送的时间。学生先交院内，学院另需整理签章材料、公示与新闻等，核对第四部分和赛程。</p><p class="refs"><a href="https://www.njit.edu.cn/info/1043/28284.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「推荐材料、院级初赛阶段」。</small></div></div>
+
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><a class="own" href="#njit-qualify">本条链接</a></div>
+
+<p class="moreTools"><a href="../schoolcard/#start=g25-76">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot direct" id="sdu-future">
+<summary><span class="when"><time datetime="2027-02-21">2027 年 2 月 21 日 22:00 前</time><small class="until"></small></span>
+<span class="who"><b>山东大学</b><small>未来技术学院</small></span>
+<span class="what"><b>挑战杯 · 只参加院赛</b><small>学生提交</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>申报书（附件 4）</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>作品报告及附件</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>项目 PPT</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>两张信息汇总表（附件 2、3）</span></label></li></ul></div><div class="footnote"><strong>交之前再看一眼</strong>
+<p>仅看院级比赛这一组材料。种子遴选另有时间，部分材料未完善时请查通知末尾的替代办法。</p><p class="refs"><a href="https://sft.sdu.edu.cn/info/1019/2390.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「院级比赛材料清单、特别说明」。</small></div></div>
+
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><button type="button" class="saveDay">存复核日</button><a class="own" href="#sdu-future">本条链接</a></div>
+<small class="linksNote" hidden>复核日比通知日期早一天。请自行导入日历。</small>
+<p class="moreTools"><a href="../schoolcard/#start=g25-159">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot direct" id="xjtu-submit">
+<summary><span class="when"><time datetime="2027-02-22">2027 年 2 月 22 日前</time><small class="until"></small></span>
+<span class="who"><b>西安交通大学</b><small>第 38 届腾飞杯 · 主体赛</small></span>
+<span class="what"><b>挑战杯 · 作品申报</b><small>学生提交</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>项目介绍 PPT</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>对应组别的作品文本</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>支撑材料</span></label></li></ul></div><div class="footnote"><strong>交之前再看一眼</strong>
+<p>先在 1 月 8 日前报名，再用赛事系统提交。研究生看所在学院，本科生看书院。附件 1、2 的适用组别不同，另核对附件 3。</p><p class="refs"><a href="https://jwc.xjtu.edu.cn/info/1091/10697.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a><a href="https://tuanwei.xjtu.edu.cn/passage?id=4820" target="_blank" rel="noopener noreferrer">校内另一入口 ↗</a></p>
+<small>在原文找「申报要求、具体流程 · 作品申报」。如校外访问不畅，请在校园网按赛事名称查原通知。</small></div></div>
+<a class="peer" href="#xjtu-sign">另看　第 38 届腾飞杯 · 主体赛 · 挑战杯 · 系统报名　1 月 8 日前 →</a>
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><button type="button" class="saveDay">存复核日</button><a class="own" href="#xjtu-submit">本条链接</a></div>
+<small class="linksNote" hidden>复核日比通知日期早一天。请自行导入日历。</small>
+<p class="moreTools"><a href="../schoolcard/#start=g25-226">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot unit" id="zzut-review">
+<summary><span class="when"><time datetime="2027-03-04">至 2027 年 3 月 4 日</time><small class="until"></small></span>
+<span class="who"><b>郑州工程技术学院</b><small>学校复赛 · 推荐材料</small></span>
+<span class="what"><b>挑战杯 · 统一报送</b><small>学院报送</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>申报书（附件 2）和作品正文</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>各项目支撑材料</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>学院另核对排序汇总表及纸质材料</span></label></li></ul></div><div class="footnote"><strong>团队先问学院何时收件。</strong>
+<p>学院统一报送期是 2 月 24 日至 3 月 4 日。学生要先参加院内选拔，学院应在 1 月 14 日前完成院赛。</p><p class="refs"><a href="https://www.zzut.edu.cn/info/1056/50027402.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「学校复赛、材料报送」。</small></div></div>
+
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><a class="own" href="#zzut-review">本条链接</a></div>
+
+<p class="moreTools"><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot direct" id="sdu-cse">
+<summary><span class="when"><time datetime="2027-03-10">2027 年 3 月 10 日前</time><small class="until"></small></span>
+<span class="who"><b>山东大学</b><small>密码科学与工程学院</small></span>
+<span class="what"><b>挑战杯 · 院赛材料</b><small>学生提交</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>申报书（学校通知附件 4）</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>作品报告和附件</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>项目 PPT</span></label></li></ul></div><div class="footnote"><strong>交之前再看一眼</strong>
+<p>作品及附件封面按学院附件 1。学院向学校推荐的日期更晚，请按本条准备院赛。</p><p class="refs"><a href="https://cse.sdu.edu.cn/info/1038/1229.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「“挑战杯”赛程安排」。</small></div></div>
+<a class="peer" href="#sdu-cse-gcs">另看　密码科学与工程学院 · 国创赛 · 院赛材料　3 月 10 日前 →</a>
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><button type="button" class="saveDay">存复核日</button><a class="own" href="#sdu-cse">本条链接</a></div>
+<small class="linksNote" hidden>复核日比通知日期早一天。请自行导入日历。</small>
+<p class="moreTools"><a href="../schoolcard/#start=g25-159">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot direct" id="sdu-cse-gcs">
+<summary><span class="when"><time datetime="2027-03-10">2027 年 3 月 10 日前</time><small class="until"></small></span>
+<span class="who"><b>山东大学</b><small>密码科学与工程学院</small></span>
+<span class="what"><b>国创赛 · 院赛材料</b><small>学生提交</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>Word 商业计划书</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>项目 PPT（35–45 页）</span></label></li></ul></div><div class="footnote"><strong>交之前再看一眼</strong>
+<p>对应主赛道、红旅赛道及产业赛道成果转化组。后续赛制可能调整，查学院更新。</p><p class="refs"><a href="https://cse.sdu.edu.cn/info/1038/1229.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「创新大赛赛程安排」。</small></div></div>
+<a class="peer" href="#sdu-cse">另看　密码科学与工程学院 · 挑战杯 · 院赛材料　3 月 10 日前 →</a>
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><button type="button" class="saveDay">存复核日</button><a class="own" href="#sdu-cse-gcs">本条链接</a></div>
+<small class="linksNote" hidden>复核日比通知日期早一天。请自行导入日历。</small>
+<p class="moreTools"><a href="../schoolcard/#start=g25-159">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot unit" id="lzit-review">
+<summary><span class="when"><time datetime="2027-03-10">2027 年 3 月 10 日前</time><small class="until"></small></span>
+<span class="who"><b>兰州工业学院</b><small>重点项目培育</small></span>
+<span class="what"><b>国创赛 · 统一报送</b><small>学院报送</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>重点培育项目申报汇总表</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>项目商业计划书</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>按通知核实成果证明并逐项打包</span></label></li></ul></div><div class="footnote"><strong>团队先问学院何时收件。</strong>
+<p>这是校内重点培育项目的遴选。通知对支撑材料有要求，先看项目是否符合条件，再向学院交件。</p><p class="refs"><a href="https://cxcy.lzit.edu.cn/info/1008/3051.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「材料提交」。</small></div></div>
+
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><a class="own" href="#lzit-review">本条链接</a></div>
+
+<p class="moreTools"><a href="../schoolcard/#start=g25-2284">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details><details class="slot unit" id="dhu-recommend">
+<summary><span class="when"><time datetime="2027-03-17">2027 年 3 月 17 日前</time><small class="until"></small></span>
+<span class="who"><b>东华大学</b><small>校内选拔预通知</small></span>
+<span class="what"><b>挑战杯 · 学院推荐</b><small>学院报送</small></span><i aria-hidden="true"></i></summary>
+<div class="fact"><div><h3>对照材料 <output></output></h3>
+<ul><li><label><input type="checkbox" autocomplete="off"><span>申报书（附件 1）</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>按作品类别准备正文及支撑材料</span></label></li><li><label><input type="checkbox" autocomplete="off"><span>汇总表（附件 2）</span></label></li></ul></div><div class="footnote"><strong>团队先问学院何时收件。</strong>
+<p>学生按学院要求压缩并命名，先交所在学院团委。学院完成院内审核和选拔后统一报送，日期可能调整。</p><p class="refs"><a href="https://www.dhu.edu.cn/2026/1215/c5974a427951/page.htm" target="_blank" rel="noopener noreferrer">打开校方通知 ↗</a></p>
+<small>在原文找「作品申报方式、赛程」。</small></div></div>
+
+<div class="recordControls" hidden><button type="button" class="copySchedule">复制给队友</button><button type="button" class="savePoster">存清单图片</button><a class="own" href="#dhu-recommend">本条链接</a></div>
+
+<p class="moreTools"><a href="../schoolcard/#start=g25-45">查本校往届项目 →</a><a href="../group/">和队友练一分钟答辩 →</a><a href="#help">补充或纠错</a></p>
+</details></div>
+<p id="none" hidden>没有符合条件的条目。<button id="noReset">查看全部日期</button>，或<a href="#extract">粘贴本校通知</a>。没有收录不代表没有校赛。</p></section>
+<div class="teamNote" id="help"><h2>把交稿日带去组会</h2>
+<p>勾选只在当前页有效。转发的图片和文字只含本站整理的公开信息，不带勾选、搜索词或粘贴的内容。过期条目仅供回查。</p>
+<p>“存复核日”下载一份日历文件。导入后会在通知所列日期的前一天安排全天核对，提醒由你的日历设置决定。日期变动后请手动更新。</p>
+<p>仅整理部分校赛和院赛。请先核实所在院系、参赛资格、材料模板及当届 AI 使用规则。若有变更，<a href="https://github.com/2011185725jk-ctrl/campus-competition-search/issues/new?template=feedback.md" rel="noreferrer">在 GitHub 留一条公开纠错 ↗</a>，只附校方公开网址和变更位置。请勿上传报名表或个人信息。</p>
+<a href="../">查往届获奖名单与项目原件 →</a></div>
+<div id="message" hidden role="status"></div>
+<dialog id="copyBox"><h2>给队友的消息</h2><textarea readonly aria-label="可手动复制的公开文字"></textarea><button type="button">关闭</button></dialog>
+</div><script type="application/json" id="datesData">{"checked":"2026-12-29","schools":{"xjtu":{"name":"西安交通大学","aliases":"西安交大 西交大 腾飞杯"},"sspu":{"name":"上海第二工业大学","aliases":"上二工 二工大 上海二工大 厚技杯"},"sdu":{"name":"山东大学","aliases":"山大 SDU"},"dhu":{"name":"东华大学","aliases":"东华"},"hust":{"name":"华中科技大学","aliases":"华科 华科大 华中大 求是杯"},"btbu":{"name":"北京工商大学","aliases":"北工商"},"shnu":{"name":"上海师范大学","aliases":"上师大 上海师大"},"cug":{"name":"中国地质大学（武汉）","aliases":"地大 武汉地大 中国地质大学武汉"},"xcu":{"name":"许昌学院","aliases":"许院"},"zzut":{"name":"郑州工程技术学院","aliases":"郑工"},"lzit":{"name":"兰州工业学院","aliases":"兰工院"},"swpu":{"name":"西南石油大学","aliases":"西南石大 西石大"},"njit":{"name":"南京工程学院","aliases":"南工程"},"chd":{"name":"长安大学","aliases":"长大"},"hist":{"name":"河南科技学院","aliases":"河科院"}},"items":[{"id":"hust-energy","school":"hust","contest":"挑战杯","unit":"能源与动力工程学院","task":"意向摸底","who":"学生","date":"2026-12-30","when":"前","requirements":["申报书（附件 1）","信息汇总表（附件 2）","项目介绍 PPT 及其他材料"],"note":"这是“求是杯”前期摸底。此轮通知允许材料后续更新，具体投递方式见院网。","section":"动员摸底","source":"https://energy.hust.edu.cn/info/1116/7571.htm","other":"hust-eic"},{"id":"hist-qualify","school":"hist","contest":"挑战杯","unit":"校级初赛推荐","task":"分类报送","who":"学院","date":"2026-12-31","when":"前","requirements":["参评作品汇总表和申报书","按类别准备报告或证明","核对盖章纸质件及电子版"],"note":"学院分类推荐到校级初赛。参赛同学需要确认各学院自己的截止时间和签字安排。","section":"校级初赛阶段","source":"https://www.hist.edu.cn/info/1641/431031.htm"},{"id":"shnu-xj","school":"shnu","contest":"挑战杯","unit":"信机 · 团委转发","task":"平台申报","who":"学生","date":"2026-12-31","when":"前","requirements":["到通知指定平台注册","上传申报书和参赛作品","按信机要求另交成功截图和电子材料"],"note":"先核对所在院系。这里按“信机”一栏整理，具体操作见通知所附指导手册。","section":"赛事安排、文末补充要求","source":"https://tuanwei.shnu.edu.cn/2d/e0/c26748a863712/page.htm"},{"id":"sspu-ic","school":"sspu","contest":"国创赛","unit":"集成电路学院","task":"院内报名","who":"学生","date":"2027-01-03","when":"18:00","requirements":["项目申报书","作品介绍 PPT（20–28 页）","商业计划书","汇总表"],"note":"四份材料按院通知命名打包。学校通知列到 1 月 11 日，本院提前收件。后续系统报名另看通知。","section":"报名时间、报名材料","source":"https://sic.sspu.edu.cn/2026/1218/c5963a174580/page.htm","other":"sspu-gcs","networkNote":"如校外访问不畅，请在校园网按赛事名称查原通知。"},{"id":"xcu-review","school":"xcu","contest":"挑战杯","unit":"第 15 届校赛 · 院级初评","task":"推荐报送","who":"学院","date":"2027-01-03","when":"前","requirements":["报名表、汇总表及申报书","研究报告等对应支撑材料","学院或社区统一发电子版"],"note":"先经学院或社区初评立项，再由单位推荐。个人递交时间请看本单位通知。","section":"院赛选拔阶段","source":"https://www.xcu.edu.cn/info/1042/201458.htm"},{"id":"hust-eic","school":"hust","contest":"挑战杯","unit":"电子信息与通信学院","task":"院赛报名","who":"学生","date":"2027-01-04","when":"前","requirements":["申报书（附件 1）","项目介绍 PPT 及其他材料","同步填通知中的在线表"],"note":"按通知发邮件后还要填表。由负责人关注通知群，培训和答辩安排另行发布。","section":"院内选拔赛有关事项","source":"https://eic.hust.edu.cn/info/1200/8880.htm","other":"hust-energy"},{"id":"sspu-cup","school":"sspu","contest":"挑战杯","unit":"第 18 届厚技杯","task":"校级报名","who":"校级","date":"2027-01-04","when":"日","requirements":["按类别选作品申报书","作品介绍 PPT（20 页）","电子版汇总表"],"note":"学生按学院另定的时间交三份电子文件。学校收件由学院统一办理，先查通知末尾的附件。","section":"参赛报名","source":"https://tuanwei.sspu.edu.cn/2026/1124/c4569a174480/page.htm","mirror":"https://www.sspu.edu.cn/2026/1124/c2965a173955/page.htm","networkNote":"如校外访问不畅，请在校园网按赛事名称查原通知。"},{"id":"chd-files","school":"chd","contest":"挑战杯","unit":"第 15 届校赛 · 决赛入围队","task":"院系统交","who":"学院","date":"2027-01-06","when":"12:00","requirements":["申报书、说明书、支撑材料各四份","核签章和封面铅笔编号","三类 PDF 和答辩 PPT 电子件"],"note":"团队要更早交给院系。PDF 单件按通知限 20M，PPT 不超过 100 MB。按第 4 部分核对文件名和装订次序。","section":"材料报送","source":"https://xfjy.chd.edu.cn/info/1018/21481.htm","other":"chd-talk"},{"id":"sdu-soc","school":"sdu","contest":"挑战杯","unit":"哲学与社会发展学院","task":"非种子项目","who":"学生","date":"2027-01-07","when":"至","requirements":["申报书（附件 4）","报告、作品附件和项目 PPT","按通知核对汇总表（附件 5）"],"note":"这个延期只给不参加种子遴选的队伍。清单仍列了种子项目表，提交前向学院核对这一项。","section":"时间安排、材料提交要求","source":"https://www.sps.sdu.edu.cn/info/1116/19600.htm","other":"sdu-social"},{"id":"sdu-social","school":"sdu","contest":"国创赛","unit":"哲学与社会发展学院","task":"非种子项目","who":"学生","date":"2027-01-07","when":"至","requirements":["Word 商业计划书","项目 PPT（35–45 页）","按通知核对汇总表（附件 3）"],"note":"不参与种子项目遴选的队伍才能延后提交。通知仍列了种子项目表，请向学院核对是否要交。","section":"时间安排、材料提交要求","source":"https://www.sps.sdu.edu.cn/info/1116/19599.htm","other":"sdu-soc"},{"id":"sdu-biz","school":"sdu","contest":"国创赛","unit":"管理学院","task":"院赛材料","who":"学生","date":"2027-01-08","when":"24:00","requirements":["按赛道准备 Word 商业计划书","项目 PPT（35–45 页）","项目汇总表（附件 4）"],"note":"企业命题组等单独通知。种子项目另有表格和更早时间。先提交完整报名表，部分材料可按通知用简介替代。","section":"第六、七部分","source":"https://glzx.sdu.edu.cn/info/1005/6389.htm","other":"sdu-mgmt"},{"id":"sdu-mgmt","school":"sdu","contest":"挑战杯","unit":"管理学院","task":"院赛材料","who":"学生","date":"2027-01-08","when":"24:00","requirements":["申报书（附件 4）","作品报告、作品附件及封面","项目 PPT","信息表和成员表（附件 2、3）"],"note":"报名表必须完整。通知另列了部分材料未完成时的替代办法。种子项目推荐更早截止。","section":"第六、七部分","source":"https://glzx.sdu.edu.cn/info/1005/6389.htm","other":"sdu-biz"},{"id":"swpu-cs","school":"swpu","contest":"挑战杯","unit":"计算机与软件学院","task":"院级报送","who":"学院","date":"2027-01-08","when":"前","requirements":["核对附件 1 至 4","确认电子件和签章扫描件","检查学生署名及材料授权"],"note":"团队材料已要求在 12 月 25 日 17 时前提交。1 月是学院上报，不能据此补报。院内明令禁止用 AI 代写论文或调查报告。","section":"赛程安排与材料报送、学术诚信","source":"https://www.swpu.edu.cn/scs/info/1055/14142.htm"},{"id":"xjtu-sign","school":"xjtu","contest":"挑战杯","unit":"第 38 届腾飞杯 · 主体赛","task":"系统报名","who":"学生","date":"2027-01-08","when":"前","requirements":["在“腾飞杯”系统完成报名","核对赛道和申报人所属单位"],"note":"报名是第一步，作品须在 2 月 22 日前另交。企业专项赛要查专项通知。","section":"具体流程 · 参赛报名","source":"https://jwc.xjtu.edu.cn/info/1091/10697.htm","other":"xjtu-submit","mirror":"https://tuanwei.xjtu.edu.cn/passage?id=4820","networkNote":"如校外访问不畅，请在校园网按赛事名称查原通知。"},{"id":"btbu-survey","school":"btbu","contest":"挑战杯","unit":"哲社类社会调查专项实践","task":"揭榜意向","who":"学生","date":"2027-01-09","when":"前","requirements":["选定榜单并填写揭榜意向书","初步调研大纲","纸质交件和电子件按要求分别提交"],"note":"这个日期对应专项立项。选题、交表和寒假实地调研分阶段进行。查第 4 部分的地点及文件命名。","section":"立项阶段、材料提交","source":"https://www.btbu.edu.cn/pub/bjgsdx/xygg/9a576a0c14954492aba20471e91b6913.htm"},{"id":"chd-talk","school":"chd","contest":"挑战杯","unit":"第 15 届校赛 · 决赛入围队","task":"现场答辩","who":"答辩","date":"2027-01-09","when":"13:30–18:00","requirements":["确认候场时间、抽签顺序和教室","答辩人最多两位，第一作者原则上参加","陈述 5 分钟，问答另计 5 分钟"],"note":"材料须在决赛前交院系。北校区修远教学楼，教室另行通知。这里列校赛总时段，各队候场安排以通知为准。","section":"时间地点、相关说明","source":"https://xfjy.chd.edu.cn/info/1018/21481.htm","other":"chd-files"},{"id":"cug-recommend","school":"cug","contest":"挑战杯","unit":"校级重点项目遴选","task":"学院推荐","who":"学院","date":"2027-01-10","when":"17:00","requirements":["项目遴选申报书（附件 4）","作品文本初稿和佐证材料","学院汇总推荐表（附件 3）"],"note":"由牵头学院报送电子版。核对学生署名页的标识要求和作品类别对应的字数，团队先向学院问收件日。","section":"第六部分 · 材料报送","source":"https://youth.cug.edu.cn/info/1123/16159.htm"},{"id":"sspu-gcs","school":"sspu","contest":"国创赛","unit":"全校选拔 · 各院可提前","task":"校赛报名","who":"校级","date":"2027-01-11","when":"至","requirements":["申报书","项目介绍 PPT（20–28 页）","商业计划书","电子版汇总表"],"note":"按学院要求交给对应老师，查附件 8。集成电路学院另有更早的院内截止时间，国家平台还需另行报名。","section":"参赛报名","source":"https://tuanwei.sspu.edu.cn/2026/1215/c4569a174532/page.htm","other":"sspu-ic","networkNote":"如校外访问不畅，请在校园网按赛事名称查原通知。"},{"id":"njit-qualify","school":"njit","contest":"挑战杯","unit":"院级初赛 · 推荐校赛","task":"院级报送","who":"学院","date":"2027-01-15","when":"16:00","requirements":["附件 1 和佐证材料","800 字摘要，核对字体行距","答辩 PPT 含封面，导出 PDF，最多 20 MB"],"note":"这是学院完成报送的时间。学生先交院内，学院另需整理签章材料、公示与新闻等，核对第四部分和赛程。","section":"推荐材料、院级初赛阶段","source":"https://www.njit.edu.cn/info/1043/28284.htm"},{"id":"sdu-future","school":"sdu","contest":"挑战杯","unit":"未来技术学院","task":"只参加院赛","who":"学生","date":"2027-02-21","when":"22:00","requirements":["申报书（附件 4）","作品报告及附件","项目 PPT","两张信息汇总表（附件 2、3）"],"note":"仅看院级比赛这一组材料。种子遴选另有时间，部分材料未完善时请查通知末尾的替代办法。","section":"院级比赛材料清单、特别说明","source":"https://sft.sdu.edu.cn/info/1019/2390.htm"},{"id":"xjtu-submit","school":"xjtu","contest":"挑战杯","unit":"第 38 届腾飞杯 · 主体赛","task":"作品申报","who":"学生","date":"2027-02-22","when":"前","requirements":["项目介绍 PPT","对应组别的作品文本","支撑材料"],"note":"先在 1 月 8 日前报名，再用赛事系统提交。研究生看所在学院，本科生看书院。附件 1、2 的适用组别不同，另核对附件 3。","section":"申报要求、具体流程 · 作品申报","source":"https://jwc.xjtu.edu.cn/info/1091/10697.htm","other":"xjtu-sign","mirror":"https://tuanwei.xjtu.edu.cn/passage?id=4820","networkNote":"如校外访问不畅，请在校园网按赛事名称查原通知。"},{"id":"zzut-review","school":"zzut","contest":"挑战杯","unit":"学校复赛 · 推荐材料","task":"统一报送","who":"学院","date":"2027-03-04","when":"至","requirements":["申报书（附件 2）和作品正文","各项目支撑材料","学院另核对排序汇总表及纸质材料"],"note":"学院统一报送期是 2 月 24 日至 3 月 4 日。学生要先参加院内选拔，学院应在 1 月 14 日前完成院赛。","section":"学校复赛、材料报送","source":"https://www.zzut.edu.cn/info/1056/50027402.htm"},{"id":"lzit-review","school":"lzit","contest":"国创赛","unit":"重点项目培育","task":"统一报送","who":"学院","date":"2027-03-10","when":"前","requirements":["重点培育项目申报汇总表","项目商业计划书","按通知核实成果证明并逐项打包"],"note":"这是校内重点培育项目的遴选。通知对支撑材料有要求，先看项目是否符合条件，再向学院交件。","section":"材料提交","source":"https://cxcy.lzit.edu.cn/info/1008/3051.htm"},{"id":"sdu-cse","school":"sdu","contest":"挑战杯","unit":"密码科学与工程学院","task":"院赛材料","who":"学生","date":"2027-03-10","when":"前","requirements":["申报书（学校通知附件 4）","作品报告和附件","项目 PPT"],"note":"作品及附件封面按学院附件 1。学院向学校推荐的日期更晚，请按本条准备院赛。","section":"“挑战杯”赛程安排","source":"https://cse.sdu.edu.cn/info/1038/1229.htm","other":"sdu-cse-gcs"},{"id":"sdu-cse-gcs","school":"sdu","contest":"国创赛","unit":"密码科学与工程学院","task":"院赛材料","who":"学生","date":"2027-03-10","when":"前","requirements":["Word 商业计划书","项目 PPT（35–45 页）"],"note":"对应主赛道、红旅赛道及产业赛道成果转化组。后续赛制可能调整，查学院更新。","section":"创新大赛赛程安排","source":"https://cse.sdu.edu.cn/info/1038/1229.htm","other":"sdu-cse"},{"id":"dhu-recommend","school":"dhu","contest":"挑战杯","unit":"校内选拔预通知","task":"学院推荐","who":"学院","date":"2027-03-17","when":"前","requirements":["申报书（附件 1）","按作品类别准备正文及支撑材料","汇总表（附件 2）"],"note":"学生按学院要求压缩并命名，先交所在学院团委。学院完成院内审核和选拔后统一报送，日期可能调整。","section":"作品申报方式、赛程","source":"https://www.dhu.edu.cn/2026/1215/c5974a427951/page.htm"}]}</script><script src="../vendor/qrcode-1.4.4.js" defer></script><script src="../dates.js" defer></script></main><footer><b>赛寻</b>　独立开源项目，非赛事官网。请遵守原作者许可和当届比赛规则。<div><a href="../rights/">权利与撤回</a>　<a href="https://github.com/2011185725jk-ctrl/campus-competition-search/issues/new?template=feedback.md">纠错</a>　<a href="https://github.com/2011185725jk-ctrl/campus-competition-search">GitHub</a>　<a href="https://github.com/2011185725jk-ctrl/write-competition-application">进阶排版 Skill ↗</a>　<a href="../sitemap.xml">站点地图</a></div></footer></body></html>

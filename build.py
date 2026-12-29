@@ -1,6 +1,6 @@
 """Rebuild the public directory with Python 3.10+, offline."""
 from pathlib import Path
-import json,re,teams,workshop
+import json,re,teams,workshop,schedule
 from html import escape as e
 from collections import Counter
 import gzip, hashlib
@@ -16,6 +16,8 @@ feedback=repo+'/issues/new?template=feedback.md'
 def read(name):return json.loads((root/(name+'.json')).read_text('utf8'))
 entries,info,roster=map(read,['entries','info','roster'])
 sources=info['sources']
+calendar=read('schedule')
+dated={c['name']:k for k,c in calendar['schools'].items()}
 assert Counter(r[0] for r in roster)==Counter({k:v['count'] for k,v in sources.items()})
 def safe(u):
  assert urlsplit(u).scheme=='https' and urlsplit(u).hostname and not any(c.isspace() for c in u)
@@ -117,6 +119,9 @@ def render(slug,title,desc,content,lang='zh-CN'):
  nav=f'<header><a class="brand" href="{prefix}"><img src="{prefix}mark.svg" width="34" height="34" alt="">赛寻</a><nav><a href="{prefix}schools/">高校</a><a href="{prefix}teams/">作品展</a><a href="{prefix}redact/">脱敏</a><a class="ink" href="{prefix}studio/">我要投稿</a></nav></header>'
  policy=''
  image='share.png'
+ if slug=='deadlines/':
+  image='deadlines/preview.png'
+  policy="""<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'none'; img-src 'self' blob: data:; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../dates.css">"""
  if slug=='group/':
   image='group/preview.png'
   policy="""<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../group.css">"""
@@ -152,6 +157,8 @@ for slug,(name,title,desc,ids,codes) in guides.items():
  block=''
  if codes:
   block='<h2>公开名单</h2>'+''.join('<p>'+anchor(sources[c]['file'],sources[c]['series']+' '+sources[c]['edition']+' · '+str(counts[c])+' 条')+'</p>' for c in codes)
+ if slug in ('innovation','challenge-cup'):
+  block='<p><a href="../deadlines/">查 2027 校赛日期和材料 · 先核对所在学院 →</a></p>'+block
  if slug=='startup':block+=''.join(line(x) for x in awards if '启华科技' in x['title'])
  if slug=='innovation':
   block+='<p><a href="https://www.moe.gov.cn/srcsite/A08/s7056/202602/t20260227_1429516.html" target="_blank" rel="noopener noreferrer">教育部公布的获奖通知及附件 ↗</a>　<a href="../schoolcard/#start=g25-96">选几项做苏州大学选题卡 →</a></p>'
@@ -168,6 +175,8 @@ for slug,school in schools.items():
  n=sum('国创赛' in x['event'] for x in group)
  desc=f'本库收录{school}国创赛 {n} 条、挑战杯 {len(group)-n} 条获奖记录。仅覆盖已整理的届次与赛道，按名单顺序列出。页码从 PDF 首页算起。'
  entry=f'<p><a href="../schoolcard/#start={group[0]["id"]}">做{e(school)}选题卡 →</a>　<a href="../schools/">查看其他学校 →</a></p>'
+ if school in dated:
+  entry+=f'<p><a href="../deadlines/#school={dated[school]}">2027 校赛日历 · 查已整理的{e(school)}通知和交件要求 →</a></p>'
  guide(slug,school+'挑战杯与国创赛获奖项目查询',desc,entry+''.join(line(x) for x in allrows if x['school']==school),'school='+slug)
 english=(root/'modeling-en.html').read_text('utf-8-sig')
 for idx in ['us-m31','us-m32','us-m33']:
@@ -181,6 +190,10 @@ for k in ['cc19-bupt-deck','cc19-hust-speech','suda-metro','suda-media','inno202
 render('originals/','挑战杯决赛答辩 PPT 与国创赛资料核验','按原件、路演录像、演讲节选和校内访问分类，查看能公开核对的原文、页数与奖项。',library)
 def template(name):return (root/(name+'.html')).read_text('utf-8-sig')
 workshop.make(render,projects,allrows)
+calendar_page=schedule.render(calendar,awards,feedback)
+calendar_page+=f'<script type="application/json" id="datesData">{compact(calendar)}</script><script src="../vendor/qrcode-1.4.4.js" defer></script><script src="../dates.js" defer></script>'
+render('deadlines/','挑战杯、国创赛 2027 校赛交稿日历 · 按学校和学院查','查西安交大腾飞杯、山东大学、上海第二工业大学等高校的报名、答辩和交件日期。区分学生提交与学院报送，读校方通知、核对材料或导出复核日。',calendar_page)
+save('deadlines/pocket.html',schedule.standalone(root,calendar_page,site))
 render('group/','组会第一问 · 60 秒模拟答辩','五道项目答辩练习。两人选同一题，计时回答，看改写示例，再导出 Word 排练单。含可打印组会练习和离线包。',template('group'))
 studio=template('studio').replace('@kinds',''.join('<option>'+t+'</option>' for t in teams.KINDS)).replace('@consent',e(teams.CONSENT)).replace('@submit',repo+'/issues/new?template=team.md')
 render('studio/','给下一届留一句话 · 获奖团队投稿','用一句备赛经验做一张署名手记卡，本机保存，无需注册。获奖团队可另行申请展示。',studio)
@@ -201,7 +214,7 @@ for page in out.glob('team-*/index.html'):
   save(page.parent.name+'/index.html','<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="robots" content="noindex"><title>已撤展</title><p>此作品已撤展。</p><a href="../teams/">返回作品展</a></html>')
 reviewed='<h2>团队署名作品</h2>'+''.join(line(x) for x in submitted) if submitted else ''
 render('teams/','获奖团队作品展','在团队自己的页面读原稿、查署名和获奖出处。',template('gallery').replace('@reviewed',reviewed))
-config={'schools':schools,'guides':{k:v[3] for k,v in guides.items()}}
+config={'schools':schools,'deadlines':calendar['schools'],'guides':{k:v[3] for k,v in guides.items()}}
 home=(root/'home.html').read_text('utf-8-sig').replace('@config',compact(config)).replace('@feedback',feedback).replace('@skill',skill)
 home=home.replace('89 个项目、100 条',f'{len(rows)+len(approved)} 个项目、{100+len(approved)} 条').replace('@count',str(len(schools))).replace('@topics',''.join(f'<a href="{k}/">{v[0]}<span>↗</span></a>' for k,v in guides.items())).replace('@schools',''.join(f'<a href="{k}/">{v}</a>' for k,v in list(schools.items())[:12]))
 render('','大学生竞赛资料搜索 · 挑战杯、国创赛获奖名单和数学建模论文','按学校、关键词或奖项查 9,183 条获奖记录，找答辩 PPT、技术文档与论文全文，定位原始名单页码，分享给队友。免费免登录。',home)
