@@ -17,18 +17,11 @@
   if (id !== 'round' && practice) {
     form.before(practice);
     const isCalendar = id === 'extract';
-    const quiz = {
-      vision: '召回率从 80% 到 95%，能写“提升了 15%”吗？',
-      survey: '图书馆门口的 92 份有效问卷里有 69 人支持，能说全校 75% 的同学支持吗？',
-      venture: '32 家商户有意向，另有 8 家付费试用。两份名单的重合情况未知，能写付费转化率 25% 吗？',
-      model: '用前三年的用电量预测明年，随机打乱日期再测试合适吗？',
-      design: '预告片显示 2 万次播放，可以写成有 2 万名观众到场吗？'
-    };
     let questionVersion = 0;
     function prepare() {
-      const selected = document.querySelector('.practice .pickers [aria-pressed=true]')?.dataset.choice;
-      const text = isCalendar ? '队员要在周三前交给学院，学院周五前完成校级推荐。队员应当按哪一个期限准备？请让我说清谁向谁交件。' :
-        (Object.hasOwn(quiz, selected) ? quiz[selected] : '');
+      const text = isCalendar ?
+        '队员周三前交给学院，学院周五前推荐。队员该按哪个期限准备？谁交给谁？通知里有没有写清具体时刻？' :
+        by('line').textContent+' '+by('question').textContent;
       questionVersion++;
       practice.hidden = !text;
       practice.open = false;
@@ -38,8 +31,7 @@
         ' 先只问我一个问题，等我回答后再指出遗漏的条件。不要编造事实，不用联网。';
     }
     if (!isCalendar) {
-      document.querySelectorAll('.practice .pickers button').forEach(b=>b.addEventListener('click', prepare));
-      window.addEventListener('hashchange', prepare);
+      by('line').addEventListener('drillchange', prepare);
     }
     prepare();
     by('copyDrill').onclick = async () => {

@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../group.css"><link rel="stylesheet" href="../experience.css"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'none'; img-src 'self' blob:; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../group.css"><link rel="stylesheet" href="../experience.css"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>组会第一问 · 60 秒模拟答辩 | 赛寻</title><meta name="description" content="五道项目答辩练习。两人选同一题，计时回答，看改写示例，再导出 Word 排练单。含可打印组会练习和离线包。"><link rel="canonical" href="https://2011185725jk-ctrl.github.io/campus-competition-search/group/">
 <meta property="og:title" content="组会第一问 · 60 秒模拟答辩 · 赛寻"><meta property="og:type" content="website"><meta property="og:description" content="五道项目答辩练习。两人选同一题，计时回答，看改写示例，再导出 Word 排练单。含可打印组会练习和离线包。"><meta property="og:url" content="https://2011185725jk-ctrl.github.io/campus-competition-search/group/"><meta property="og:image" content="https://2011185725jk-ctrl.github.io/campus-competition-search/group/preview.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../journal.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"组会第一问 · 60 秒模拟答辩","inLanguage":"zh-CN","description":"五道项目答辩练习。两人选同一题，计时回答，看改写示例，再导出 Word 排练单。含可打印组会练习和离线包。","url":"https://2011185725jk-ctrl.github.io/campus-competition-search/group/"}</script></head>
@@ -63,6 +63,24 @@
 </div>
 <script src="../vendor/qrcode-1.4.4.js" defer></script>
 <script src="../group.js" defer></script>
+<details id="drillCards" hidden>
+ <summary id="cardMenu">存答辩练习图，队友离线也能练</summary>
+ <p id="cardTip">先发题目图，一分钟后再发核对图。图片只有虚构练习，不含链接或你的输入。</p>
+ <div class="cardSwitch" role="group" aria-label="选择题卡正反面">
+  <button type="button" id="cardFirst" aria-pressed="true">01　题目</button>
+  <button type="button" id="cardSecond" aria-pressed="false">02　核对</button>
+ </div>
+ <div class="cardLayout">
+  <img id="cardImage" width="1080" height="1440" alt="" hidden>
+  <div class="cardOptions">
+   <a id="cardSave" hidden>保存题目图 ↓</a>
+   <button type="button" id="cardCopy" disabled>复制题目文字</button>
+   <p id="cardState" role="status"></p>
+   <p class="cardHelp">手机上也可以长按图片保存。</p>
+  </div>
+ </div>
+ <p id="cardText" hidden></p>
+</details>
 <details id="skillPractice" hidden>
  <summary id="skillTitle">用 Codex 练一问</summary>
  <p class="skillNote">只有虚构练习题。若赛规允许，请复制到装有<a href="https://github.com/2011185725jk-ctrl/write-competition-application#安装" rel="noopener noreferrer" target="_blank">竞赛助手 Skill ↗</a> 的 Codex。</p>
@@ -98,4 +116,4 @@
   <p class="expHelp">本页不会提交或保存你的回答。想公开讨论，请另写一条 <a id="expLink" target="_blank" rel="noopener noreferrer" href="https://github.com/2011185725jk-ctrl/campus-competition-search/issues/new?template=feedback.md">GitHub 反馈 ↗</a>，需登录。</p>
  </div>
 </details>
-<script src="../experience.js" defer></script></main><footer><b>赛寻</b>　独立开源项目，非赛事官网。请遵守原作者许可和当届比赛规则。<div><a href="../rights/">权利与撤回</a>　<a href="https://github.com/2011185725jk-ctrl/campus-competition-search/issues/new?template=feedback.md">纠错</a>　<a href="https://github.com/2011185725jk-ctrl/campus-competition-search">GitHub</a>　<a href="https://github.com/2011185725jk-ctrl/write-competition-application">进阶排版 Skill ↗</a>　<a href="../sitemap.xml">站点地图</a></div></footer></body></html>
+<script src="../experience.js" defer></script><script src="../drill-card.js" defer></script></main><footer><b>赛寻</b>　独立开源项目，非赛事官网。请遵守原作者许可和当届比赛规则。<div><a href="../rights/">权利与撤回</a>　<a href="https://github.com/2011185725jk-ctrl/campus-competition-search/issues/new?template=feedback.md">纠错</a>　<a href="https://github.com/2011185725jk-ctrl/campus-competition-search">GitHub</a>　<a href="https://github.com/2011185725jk-ctrl/write-competition-application">进阶排版 Skill ↗</a>　<a href="../sitemap.xml">站点地图</a></div></footer></body></html>

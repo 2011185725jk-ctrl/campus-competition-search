@@ -2,7 +2,7 @@
 const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path');
 const assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
 const base='https://2011185725jk-ctrl.github.io/campus-competition-search/',docs=path.join(__dirname,'docs');
-const allowed=new Set(['deadlines/index.html','style.css','journal.css','dates.css','dates.js','experience.css','experience.js','mark.svg','archive.svg','print.svg','vendor/qrcode-1.4.4.js']);
+const allowed=new Set(['deadlines/index.html','style.css','journal.css','dates.css','dates.js','experience.css','experience.js','drill-card.js','mark.svg','archive.svg','print.svg','vendor/qrcode-1.4.4.js']);
 const errors=[];
 const userOnly='LOCAL_NOTE_1048';
 const sample=userOnly+' 请各队在 1 月 6 日 18:00 前交系里。2027 年 1 月 12 日学院统一推荐。2027 年 1 月 1 日前另行报名。1 月 6 日18时，交系里。';

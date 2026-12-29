@@ -13,7 +13,7 @@ const test=process.env.GROUP_SHOTS;
    const url=r.request().url().split(/[?#]/)[0];
    if(!url.startsWith(site)){outside.push(url);return r.abort()}
    const file=url.slice(site.length)+(url.endsWith('/')?'index.html':'');
-   if(!['group/index.html','style.css','journal.css','group.css','group.js','experience.css','experience.js','vendor/qrcode-1.4.4.js','mark.svg'].includes(file)){
+   if(!['group/index.html','style.css','journal.css','group.css','group.js','experience.css','experience.js','drill-card.js','vendor/qrcode-1.4.4.js','mark.svg'].includes(file)){
      outside.push(file);return r.abort()
    }
    return r.fulfill({path:path.join(__dirname,'docs',file)});
@@ -40,7 +40,8 @@ const test=process.env.GROUP_SHOTS;
   for(const t of topics){
     await page.locator('[data-choice='+t+']').click();
     assert.equal(await page.locator('#reason[open]').count(),0);
-    assert.equal(await page.locator('[aria-pressed=true]').count(),1);
+    assert.equal(await page.locator('.pickers [aria-pressed=true]').count(),1);
+    assert.equal(await page.locator('#drillCards [aria-pressed=true]').count(),1);
     assert((await el('deep').getAttribute('href')).endsWith('defense/#q='+t));
     await width();
     if(test&&w===1200){

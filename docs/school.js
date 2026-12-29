@@ -130,7 +130,9 @@
   $('roundText').hidden=true;
   $('roundPrompt').setAttribute('aria-expanded','false');
   $('roundMsg').textContent='';
+  $('round').dataset.card=item.card;
   $('round').hidden=false;
+  $('round').dispatchEvent(new Event('drillchange'));
  }
  function pickRound(){
   if(!$('round'))return;

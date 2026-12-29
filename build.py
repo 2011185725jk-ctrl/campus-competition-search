@@ -124,7 +124,7 @@ def render(slug,title,desc,content,lang='zh-CN'):
   policy="""<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'none'; img-src 'self' blob: data:; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../dates.css">"""
  if slug=='group/':
   image='group/preview.png'
-  policy="""<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'none'; img-src 'self'; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../group.css">"""
+  policy="""<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'none'; img-src 'self' blob:; style-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'"><link rel="stylesheet" href="../group.css">"""
  if slug=='schoolcard/':
   image='schoolcard/preview.png'
   policy=('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; connect-src \'self\'; '
@@ -133,7 +133,7 @@ def render(slug,title,desc,content,lang='zh-CN'):
  if slug in ('group/','deadlines/','schoolcard/'):
   policy+='<link rel="stylesheet" href="../experience.css">'
   content+=(root/'experience.html').read_text('utf-8-sig').replace('@feedback',feedback)
-  content+='<script src="../experience.js" defer></script>'
+  content+='<script src="../experience.js" defer></script><script src="../drill-card.js" defer></script>'
  if slug in ('studio/','studio-en/','redact/') or slug.rstrip('/') in workshop.SHEET:
   policy='''<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">'''
  if slug.rstrip('/') in workshop.SHEET:

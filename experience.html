@@ -1,3 +1,21 @@
+<details id="drillCards" hidden>
+ <summary id="cardMenu">存答辩练习图，队友离线也能练</summary>
+ <p id="cardTip">先发题目图，一分钟后再发核对图。图片只有虚构练习，不含链接或你的输入。</p>
+ <div class="cardSwitch" role="group" aria-label="选择题卡正反面">
+  <button type="button" id="cardFirst" aria-pressed="true">01　题目</button>
+  <button type="button" id="cardSecond" aria-pressed="false">02　核对</button>
+ </div>
+ <div class="cardLayout">
+  <img id="cardImage" width="1080" height="1440" alt="" hidden>
+  <div class="cardOptions">
+   <a id="cardSave" hidden>保存题目图 ↓</a>
+   <button type="button" id="cardCopy" disabled>复制题目文字</button>
+   <p id="cardState" role="status"></p>
+   <p class="cardHelp">手机上也可以长按图片保存。</p>
+  </div>
+ </div>
+ <p id="cardText" hidden></p>
+</details>
 <details id="skillPractice" hidden>
  <summary id="skillTitle">用 Codex 练一问</summary>
  <p class="skillNote">只有虚构练习题。若赛规允许，请复制到装有<a href="https://github.com/2011185725jk-ctrl/write-competition-application#安装" rel="noopener noreferrer" target="_blank">竞赛助手 Skill ↗</a> 的 Codex。</p>

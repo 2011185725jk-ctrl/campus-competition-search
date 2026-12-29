@@ -11,6 +11,34 @@
 #skillPractice+#experience{margin-top:0}
 #skillPractice :focus-visible{outline:3px solid #bd591c;outline-offset:3px}
 @media print{#skillPractice{display:none!important}}
+/* Two independently savable, link-free rehearsal cards. */
+#drillCards{clear:both;display:block;max-width:760px;margin:16px 0 0;border-top:1px solid #b2c3b8;color:#153f40;line-height:1.6;overflow-wrap:anywhere;font-size:15px}
+#drillCards[hidden],#drillCards [hidden]{display:none!important}
+#drillCards>summary,#agenda #extract #drillCards>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;color:#125552;min-height:49px;font-size:15px;font-weight:700;line-height:1.5;padding:11px 0}
+#drillCards summary::-webkit-details-marker{display:none}
+#drillCards summary:after{content:'＋';font-weight:500;flex:none;font-size:19px}
+#drillCards[open]>summary:after{content:'−'}
+#drillCards p,#agenda #drillCards p{color:#415954;font-size:14px;margin:0 0 12px}
+#drillCards #cardText{border-left:3px solid #ac4c2d;background:#fffdf6;padding:12px 14px;white-space:pre-line;font-size:16px;user-select:all}
+#drillCards .cardSwitch{display:flex;margin:4px 0 15px}
+#drillCards .cardSwitch button{display:block;background:transparent;color:#184743;border:1px solid #758b83;border-radius:5px 0 0 5px;min-height:44px;font:600 15px/1.4 "Microsoft YaHei",sans-serif;padding:8px 17px;cursor:pointer;letter-spacing:0}
+#drillCards .cardSwitch button+button{border-radius:0 5px 5px 0;margin-left:-1px}
+#drillCards .cardSwitch [aria-pressed=true]{color:#fffef8;border-color:#104744;background:#104744}
+#drillCards .cardLayout{display:flex;align-items:center;gap:14px 23px;flex-wrap:wrap;padding:0 0 15px}
+#drillCards #cardImage{width:min(335px,100%);height:auto;display:block;border-radius:3px;box-shadow:0 1px 5px #27463924;user-select:auto;-webkit-touch-callout:default}
+#drillCards .cardOptions{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;flex:1 1 150px}
+#drillCards #cardState{color:#87381e;flex-basis:100%;margin:0;font-weight:600}
+#drillCards #cardState:empty{display:none}
+#drillCards #cardSave,#drillCards #cardCopy{display:inline-flex;min-height:44px;align-items:center;font-size:15px;font-weight:bold;cursor:pointer}
+#drillCards #cardSave{background:#104744;color:#fffef8;padding:9px 15px;border-radius:4px;text-decoration:none}
+#drillCards #cardCopy{color:#105954;padding:0;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px}
+#drillCards .cardHelp{flex-basis:100%;margin:0}
+#drillCards :focus-visible{outline:3px solid #bd591c;outline-offset:3px;z-index:1}
+#drillCards+#experience,#drillCards+#skillPractice{margin-top:0}
+.practice #reason:has(+#drillCards:not([hidden])){margin-bottom:0}
+.practice #drillCards{margin:0 0 18px;border:0;border-bottom:1px solid #b8c5bf;max-width:none}
+@media (hover:hover) and (pointer:fine){#drillCards .cardHelp{display:none}}
+@media print{#drillCards{display:none!important}}
 /* Shared across the school card, practice and campus calendar. */
 #experience{clear:both;display:block;max-width:760px;margin:18px 0 14px;border-block:1px solid #bac8bd;color:#133e3f;line-height:1.7;font-size:15px;text-align:left;overflow-wrap:anywhere}
 #experience[hidden],#experience [hidden]{display:none!important}

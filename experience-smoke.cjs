@@ -7,7 +7,7 @@ const docs=path.join(__dirname,'docs');
 const schools=[['s14-52.r25-12','general'],['s14-188.s14-558.g25-951','vision'],['g25-153','design'],['g25-3','benchmark'],['g25-1','evaluation'],['g25-226','repeat']];
 const tasks=['vision','venture','model','design','survey','general','impact','evaluation','benchmark','novelty','repeat'];
 const link=t=>skill+(['vision','venture','model','design','survey'].includes(t)?'#q='+t:'#mine');
-const allowed=new Set(['schoolcard/index.html','group/index.html','deadlines/index.html','style.css','journal.css','experience.js','experience.css','questions.js','school.js','school.css','group.js','group.css','dates.js','dates.css','mark.svg','catalog.gz','catalog.json','vendor/qrcode-1.4.4.js','archive.svg','print.svg']);
+const allowed=new Set(['schoolcard/index.html','group/index.html','deadlines/index.html','style.css','journal.css','experience.js','drill-card.js','experience.css','questions.js','school.js','school.css','group.js','group.css','dates.js','dates.css','mark.svg','catalog.gz','catalog.json','vendor/qrcode-1.4.4.js','archive.svg','print.svg']);
 const shots=process.env.EXPERIENCE_PREVIEW;
 (async()=>{
  const b=await chromium.launch({executablePath:process.env.BROWSER_PATH||undefined,headless:true});
