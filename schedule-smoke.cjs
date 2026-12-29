@@ -16,7 +16,7 @@ async function setup(browser,w,when='2026-12-29T01:00:00Z',js=true){
   const u=r.request().url().split('#')[0];
   if(!u.startsWith(site)||r.request().method()!=='GET'){net.push(u);return r.abort()}
   const f=u.slice(site.length)+(u.endsWith('/')?'index.html':'');
-  if(!['index.html','app.js','style.css','journal.css','print.svg','mark.svg','archive.svg','catalog.gz','catalog.json','deadlines/index.html','dates.js','dates.css','vendor/qrcode-1.4.4.js'].includes(f)){net.push(f);return r.abort()}
+  if(!['index.html','app.js','style.css','journal.css','print.svg','mark.svg','archive.svg','catalog.gz','catalog.json','deadlines/index.html','dates.js','dates.css','experience.css','experience.js','vendor/qrcode-1.4.4.js'].includes(f)){net.push(f);return r.abort()}
   return r.fulfill({path:path.join(src,f)});
  });
  p.on('pageerror',e=>errors.push(String(e)));

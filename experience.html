@@ -1,0 +1,35 @@
+<details id="skillPractice" hidden>
+ <summary id="skillTitle">用 Codex 练一问</summary>
+ <p class="skillNote">只有虚构练习题。若赛规允许，请复制到装有<a href="https://github.com/2011185725jk-ctrl/write-competition-application#安装" rel="noopener noreferrer" target="_blank">竞赛助手 Skill ↗</a> 的 Codex。</p>
+ <p id="skillDraft"></p>
+ <button id="copyDrill" type="button">复制指令</button> <span id="drillStatus" role="status"></span>
+</details>
+<details id="experience" hidden>
+ <summary>试用后，写一句反馈</summary>
+ <div class="expBody">
+  <p id="expHint">写完可复制给邀请你的同学或老师。不要填姓名、学校、联系方式、数据或项目原文。</p>
+  <div class="expFields">
+   <label>准备的比赛<select id="expContest" autocomplete="off">
+    <option value="">不指定</option><option>挑战杯</option><option>国创赛</option><option>其他比赛</option>
+   </select></label>
+   <label>试了哪一步<select id="expStep" autocomplete="off">
+    <option value="lookup">赛寻 · 核对名单</option>
+    <option value="card">赛寻 · 做选题卡</option>
+    <option value="dates">赛寻 · 核对交稿日</option>
+    <option value="pair">赛寻 · 双人练习</option>
+    <option value="web">竞赛助手 · 网页答辩</option>
+    <option value="skill">竞赛助手 · Codex Skill</option>
+   </select></label>
+  </div>
+  <label for="expWords">发生了什么？</label>
+  <textarea id="expWords" rows="2" autocomplete="off" maxlength="120" spellcheck="false" aria-describedby="expHint" placeholder="哪一步有用、没用，或者卡住了？"></textarea>
+  <label class="expConsent"><input id="expRelay" type="checkbox" autocomplete="off">允许对方去掉身份信息后，把这句话转给赛寻维护者改进工具。仅限私下转述。</label>
+  <div class="expBtns">
+   <button id="expCopy" type="button" disabled>复制这句话</button>
+   <button id="expClear" type="button">清空</button>
+  </div>
+  <p id="expStatus" role="status"></p>
+  <textarea id="expManual" rows="3" readonly hidden aria-label="可手动复制的反馈"></textarea>
+  <p class="expHelp">本页不会提交或保存你的回答。想公开讨论，请另写一条 <a id="expLink" target="_blank" rel="noopener noreferrer" href="@feedback">GitHub 反馈 ↗</a>，需登录。</p>
+ </div>
+</details>

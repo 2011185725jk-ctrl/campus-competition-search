@@ -130,6 +130,10 @@ def render(slug,title,desc,content,lang='zh-CN'):
   policy=('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'self\'; connect-src \'self\'; '
           'img-src \'self\' blob: data:; style-src \'self\'; base-uri \'none\'; form-action \'none\'; object-src \'none\'">'
           '<link rel="stylesheet" href="../school.css">')
+ if slug in ('group/','deadlines/','schoolcard/'):
+  policy+='<link rel="stylesheet" href="../experience.css">'
+  content+=(root/'experience.html').read_text('utf-8-sig').replace('@feedback',feedback)
+  content+='<script src="../experience.js" defer></script>'
  if slug in ('studio/','studio-en/','redact/') or slug.rstrip('/') in workshop.SHEET:
   policy='''<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src blob: data:; base-uri 'none'; form-action 'none'; object-src 'none'">'''
  if slug.rstrip('/') in workshop.SHEET:

@@ -78,3 +78,28 @@
  .cardops{gap:10px}#previewPicks{font-size:13px}
  .schooltool h1{font-size:25px}#generate{padding:7px 10px}
 }
+/* Keep both the PDF sources and the optional practice one tap away on narrow screens. */
+.cardJumps{display:flex;gap:8px 22px;margin:-12px 0 12px;flex-wrap:wrap}
+.cardJumps button{min-height:42px;font-size:15px;color:#0c595c;border-bottom:1px solid #98aea6;font-weight:600}
+#round,#selectedSchool{scroll-margin-top:16px}
+#round{margin:24px 0 0;border-top:3px solid var(--ink);border-bottom:1px solid #c6d0c1;background:#eef2e9;padding:15px 19px 18px;overflow-wrap:anywhere}
+#round:focus-visible,#selectedSchool:focus-visible{outline:3px solid #bc5c29;outline-offset:3px}
+#round .roundBar,#round .roundGo{display:flex;align-items:center;justify-content:space-between;gap:7px 12px;flex-wrap:wrap}
+#round .roundBar{color:#953915;font-size:14px;font-weight:bold}
+#round .roundBar label{color:#384f4b;font-weight:400;font-size:14px}
+#roundType{background:#fffefb;min-height:42px;margin-left:8px;color:#104340;max-width:100%;font:500 16px/1.5 'Microsoft YaHei',sans-serif;padding:5px 7px;border-color:#829b90;border-radius:4px}
+.roundMatch{display:flex;align-items:center;justify-content:space-between;gap:0 10px;flex-wrap:wrap}
+#roundRestore{color:#105954;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:40px}
+#round h3{font-size:clamp(19px,2vw,24px);line-height:1.52;letter-spacing:0;color:#123e40;margin:6px 0 8px;text-wrap:pretty}
+#round p{margin:6px 0}
+#round #roundBasis,#roundText p{color:#475853;font-size:14px}
+#round summary{cursor:pointer;color:#125454;font-size:15px;font-weight:bold;line-height:1.55;padding:9px 0;min-height:42px}
+#roundHint{font-size:15px}
+#round .roundGo{margin-top:11px;justify-content:flex-start;gap:7px 19px}
+#roundOpen{display:inline-block;background:var(--ink);color:#fffef6;font-size:15px;padding:9px 13px;border-radius:4px;font-weight:600}
+#roundPrompt,#roundCopy{font-size:15px;min-height:43px;font-weight:bold;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+#roundText{border-top:1px solid #b8c7ba;margin-top:14px;padding-top:9px}
+#roundText #roundCommand{font-size:15px;color:#213c3b;background:#fffef7;border-left:3px solid #ac4c2d;padding:10px 13px;user-select:all}
+#roundMsg{font-size:14px;padding-left:12px}
+@media(max-width:860px){.cardJumps{margin-top:-6px}}
+@media(max-width:395px){#round{padding:12px}#round .roundBar{align-items:flex-start}#round .roundGo{display:block}#roundPrompt{display:block;padding-top:6px}.cardJumps{gap:4px 14px}}

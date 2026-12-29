@@ -1,0 +1,41 @@
+#skillPractice{max-width:760px;border-top:1px solid #b2c3b8;margin:17px 0 0;line-height:1.65;font-size:15px;overflow-wrap:anywhere}
+#skillPractice[hidden]{display:none!important}
+#skillPractice>summary,#agenda #extract #skillPractice>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;color:#155553;font-size:15px;line-height:1.55;font-weight:700;padding:10px 0;list-style:none;min-height:48px}
+#skillPractice summary::-webkit-details-marker{display:none}
+#skillPractice summary:after{content:'＋';font-weight:500;flex:none;font-size:19px}
+#skillPractice[open]>summary:after{content:'−'}
+#skillPractice p,#agenda #skillPractice p{margin:4px 0 10px;color:#435955;font-size:14px}
+#skillPractice #skillDraft,#agenda #skillPractice #skillDraft{background:#fffdf6;border-left:3px solid #ab4d2f;color:#163c39;padding:12px 14px;font-size:15px;user-select:all}
+#skillPractice #copyDrill{min-height:42px;color:#105954;text-underline-offset:3px;text-decoration:underline;font-weight:bold;font-size:15px;margin-right:13px}
+#skillPractice #drillStatus{font-size:14px}
+#skillPractice+#experience{margin-top:0}
+#skillPractice :focus-visible{outline:3px solid #bd591c;outline-offset:3px}
+@media print{#skillPractice{display:none!important}}
+/* Shared across the school card, practice and campus calendar. */
+#experience{clear:both;display:block;max-width:760px;margin:18px 0 14px;border-block:1px solid #bac8bd;color:#133e3f;line-height:1.7;font-size:15px;text-align:left;overflow-wrap:anywhere}
+#experience[hidden],#experience [hidden]{display:none!important}
+#experience>summary,#agenda #extract #experience>summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.55;list-style:none;min-height:48px;font-size:15px;font-weight:700;padding:10px 0;color:#155553}
+#experience summary::-webkit-details-marker{display:none}
+#experience summary:after{content:'＋';flex:none;font-weight:500;font-size:19px}
+#experience[open]>summary:after{content:'−'}
+#experience .expBody{padding:0 0 15px}
+#experience p,#agenda #experience p{margin:0 0 10px;font-size:14px;color:#445954}
+#experience label{display:block;min-width:0;font-size:14px;font-weight:bold}
+#experience .expFields{display:grid;grid-template-columns:minmax(120px,1fr) minmax(212px,1.95fr);gap:9px;margin-bottom:13px}
+#experience :is(select,textarea),#agenda #experience :is(select,textarea){display:block;width:100%;max-width:100%;min-width:0;min-height:44px;color:#142e2d;font:400 16px/1.55 "Microsoft YaHei","PingFang SC",sans-serif;padding:8px 9px;border:1px solid #80948c;border-radius:4px;margin:4px 0 0;background:#fffefb}
+#experience textarea{resize:vertical}
+#experience .expConsent{display:flex;align-items:flex-start;gap:8px;font-weight:400;font-size:14px;line-height:1.65;margin-top:12px;color:#435955}
+#experience .expConsent input{flex:none;width:18px;height:18px;margin:3px 0 0;cursor:pointer;accent-color:#105954}
+#experience .expBtns{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;margin:12px 0}
+#experience button{min-height:43px;font-size:15px;font-weight:600}
+#experience #expCopy{border-radius:4px;background:#104743;color:#fffef8;padding:8px 15px}
+#experience #expCopy:disabled{background:#e3e7dd;color:#59615b;cursor:default;opacity:1}
+#experience #expClear{color:#205854}
+#experience #expStatus,#agenda #experience #expStatus{font-weight:600;color:#87381e}
+#experience #expStatus:empty{display:none}
+#experience p.expHelp,#agenda #experience p.expHelp{margin:7px 0 0}
+#experience a{font-weight:bold;text-decoration:underline;text-underline-offset:3px}
+#experience :is(input,summary,a,button,select,textarea):focus-visible{outline:3px solid #bd591c;outline-offset:3px}
+@media(max-width:520px){#experience .expFields{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px) and (max-width:920px){#experience .expFields{grid-template-columns:minmax(0,1fr)}}
+@media print{#experience,#round,.cardJumps{display:none!important}}

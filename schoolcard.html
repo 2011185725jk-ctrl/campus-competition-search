@@ -3,6 +3,9 @@
  <div class="headnote">赛寻　／　选题会</div>
  <h1>本校国奖选题卡</h1>
  <p class="sintro">挑一到三个项目。队友扫码，就能回到同一份名单核对奖项和页码。</p>
+ <div class="cardJumps" id="cardJumps" hidden>
+  <button type="button" id="goRefs">看原始名单 ↓</button><button type="button" id="goRound">用这组题练答辩 ↓</button>
+ </div>
  <div id="showcase" hidden>
   <div class="paperblock">
    <canvas id="sheet" width="1080" height="1440" role="img" aria-label="本校选题卡，完整内容见下方原始出处"></canvas>
@@ -19,11 +22,27 @@
     <div id="candidates"></div>
    </div>
    <div id="current">
-    <h2 id="selectedSchool"></h2>
+    <h2 id="selectedSchool" tabindex="-1"></h2>
     <p id="counts"></p>
     <div class="picksTitle"><h3>原始出处</h3><span id="num"></span></div>
     <ol id="picks"></ol>
     <div class="setops"><button id="cycle">换一组 ↻</button><button id="edit">自己选项目 ↓</button><a id="open" href="../">收藏这组 →</a></div>
+    <section id="round" hidden aria-labelledby="roundQuestion" tabindex="-1">
+     <div class="roundBar"><b>答辩互练　／　一分钟</b>
+      <label>换题<select id="roundType" aria-label="换一个答辩练习方向" autocomplete="off"></select></label>
+     </div>
+     <div class="roundMatch"><p id="roundBasis"></p><button id="roundRestore" type="button" hidden>恢复推荐题</button></div>
+     <h3 id="roundQuestion"></h3>
+     <details id="roundCheck"><summary>先各答一次，再看提示</summary><p id="roundHint"></p></details>
+     <div class="roundGo"><a id="roundOpen" target="_blank" rel="noopener noreferrer">练三问，导出 Word ↗</a>
+      <button type="button" id="roundPrompt" aria-expanded="false" aria-controls="roundText">用 Codex 练这题</button>
+     </div>
+     <div id="roundText" hidden>
+      <p>若赛规允许，复制到装好<a href="https://github.com/2011185725jk-ctrl/write-competition-application#安装" target="_blank" rel="noopener noreferrer">竞赛助手 Skill ↗</a> 的 Codex。</p>
+      <p id="roundCommand"></p>
+      <button type="button" id="roundCopy">复制指令</button><span id="roundMsg" role="status"></span>
+     </div>
+    </section>
    </div>
    <div class="schoolsearch">
     <div id="topicsWithin">
@@ -39,9 +58,10 @@
  <div class="sfoot">
   <h2>组会上，先把题目读准</h2>
   <p>从题名里圈出对象、场景和方法。对照名单页确认项目、学校和奖项。要讨论效果，请继续查团队公开材料，题名和获奖记录都不能证明具体性能。</p>
-  <p><a href="../originals/">找原稿和路演 ↗</a>　<a href="https://2011185725jk-ctrl.github.io/write-competition-application/defense/#q=survey" target="_blank" rel="noopener noreferrer">换自己的摘要练答辩 ↗</a></p>
+  <p><a href="../originals/">找原稿和路演 ↗</a>　<a href="https://2011185725jk-ctrl.github.io/write-competition-application/defense/#mine" target="_blank" rel="noopener noreferrer">换自己的摘要练答辩 ↗</a></p>
   <p class="quiet">数据来自本站整理的 9 份公开名单，覆盖部分届次和赛道。按名单中的学校字段原样分组，未合并更名、校区或联队，条数只表示收录范围。团队署名和成员信息不进入选题卡。</p>
  </div>
 </section>
 <script src="../vendor/qrcode-1.4.4.js" defer></script>
+<script src="../questions.js" defer></script>
 <script src="../school.js" defer></script>

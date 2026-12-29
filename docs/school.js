@@ -113,6 +113,61 @@
   }
   $('sheet').setAttribute('aria-label',school+'，已选 '+selected.length+' 条。完整题名和链接见原始出处。');
  }
+ const defense='https://2011185725jk-ctrl.github.io/write-competition-application/defense/';
+ let roundVersion=0;
+ function practice(item){
+  const {id,basis,web,question,hint}=item;
+  roundVersion++;
+  $('roundType').value=id;
+  $('roundRestore').hidden=basis!=='自行选题';
+  $('roundBasis').textContent=basis+'　·　虚构练习';
+  $('roundQuestion').textContent=question;
+  $('roundHint').textContent=hint;
+  $('roundCheck').open=false;
+  $('roundOpen').href=defense+(web?'#q='+web:'#mine');
+  $('roundOpen').textContent=web?'同类题再练三问，导出 Word ↗':'用自己的摘要练三问 ↗';
+  $('roundCommand').textContent='$write-competition-application 用这道虚构题模拟大学生竞赛答辩。'+question+' 先只问我一个能检验证据的问题，等我回答，再指出哪句话需要改。不要替我编数据，不用联网。';
+  $('roundText').hidden=true;
+  $('roundPrompt').setAttribute('aria-expanded','false');
+  $('roundMsg').textContent='';
+  $('round').hidden=false;
+ }
+ function pickRound(){
+  if(!$('round'))return;
+  $('cardJumps').hidden=false;
+  if(typeof SchoolQuestions==='undefined'){
+   $('goRound').hidden=true;
+   return;
+  }
+  practice(SchoolQuestions.suggest(selected));
+ }
+ if($('round')&&typeof SchoolQuestions!=='undefined'){
+  const menu=$('roundType');
+  for(const id of SchoolQuestions.ids)menu.add(new Option(SchoolQuestions.exercise(id).label,id));
+  menu.onchange=()=>practice(SchoolQuestions.exercise(menu.value));
+  $('roundRestore').onclick=()=>{pickRound();menu.focus({preventScroll:true});};
+ }
+ if($('roundPrompt'))$('roundPrompt').onclick=()=>{
+  const box=$('roundText');box.hidden=!box.hidden;
+  $('roundPrompt').setAttribute('aria-expanded',String(!box.hidden));
+  if(!box.hidden)box.scrollIntoView({block:'nearest'});
+ };
+ if($('roundCopy'))$('roundCopy').onclick=async()=>{
+  const version=roundVersion;
+  const command=$('roundCommand');
+  try{
+   await navigator.clipboard.writeText(command.textContent);
+   if(version===roundVersion)$('roundMsg').textContent='指令已复制';
+  }catch{
+   if(version!==roundVersion)return;
+   $('roundMsg').textContent='请手动复制上面这段话';
+   const range=document.createRange(),sel=window.getSelection();
+   if(sel){range.selectNodeContents(command);sel.removeAllRanges();sel.addRange(range);}
+  }
+ };
+ for(const [button,name] of [['goRefs','selectedSchool'],['goRound','round']]){
+  if($(button))$(button).onclick=()=>{$(name).focus({preventScroll:true});$(name).scrollIntoView({block:'start'});};
+ }
  function listSchools(){
   const value=normalize($('college').value),term=normalize(Object.prototype.hasOwnProperty.call(aliases,value)?aliases[value]:value);
   let suggestions=term?matches.filter(t=>t.norm.includes(term)).sort((a,b)=>Number(b.norm===term)-Number(a.norm===term)||Number(b.norm.startsWith(term))-Number(a.norm.startsWith(term))):[];
@@ -159,7 +214,7 @@
    if(/^(g25|r25)-/.test(r.id))create(actions,'a','教育部通知 ↗',{href:official,target:'_blank',rel:'noreferrer noopener'});
    if(selected.length>1)create(actions,'button','移除',{className:'remove',onclick:()=>toggle(r),ariaLabel:'移除 '+r.title});
   });
-  draw();filter();
+  draw();filter();pickRound();
  }
  function toggle(r){
   if(selected.includes(r)){

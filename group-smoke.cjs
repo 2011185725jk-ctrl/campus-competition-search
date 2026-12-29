@@ -13,7 +13,7 @@ const test=process.env.GROUP_SHOTS;
    const url=r.request().url().split(/[?#]/)[0];
    if(!url.startsWith(site)){outside.push(url);return r.abort()}
    const file=url.slice(site.length)+(url.endsWith('/')?'index.html':'');
-   if(!['group/index.html','style.css','journal.css','group.css','group.js','vendor/qrcode-1.4.4.js','mark.svg'].includes(file)){
+   if(!['group/index.html','style.css','journal.css','group.css','group.js','experience.css','experience.js','vendor/qrcode-1.4.4.js','mark.svg'].includes(file)){
      outside.push(file);return r.abort()
    }
    return r.fulfill({path:path.join(__dirname,'docs',file)});
