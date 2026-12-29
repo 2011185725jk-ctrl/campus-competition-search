@@ -214,7 +214,10 @@ for page in out.glob('team-*/index.html'):
   save(page.parent.name+'/index.html','<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="robots" content="noindex"><title>已撤展</title><p>此作品已撤展。</p><a href="../teams/">返回作品展</a></html>')
 reviewed='<h2>团队署名作品</h2>'+''.join(line(x) for x in submitted) if submitted else ''
 render('teams/','获奖团队作品展','在团队自己的页面读原稿、查署名和获奖出处。',template('gallery').replace('@reviewed',reviewed))
-config={'schools':schools,'deadlines':calendar['schools'],'guides':{k:v[3] for k,v in guides.items()}}
+deadlines={key:{**school,'events':sorted({x['contest'] for x in calendar['items'] if x['school']==key}),
+                'units':sorted({x['unit'] for x in calendar['items'] if x['school']==key and '学院' in x['unit']})}
+           for key,school in calendar['schools'].items()}
+config={'schools':schools,'deadlines':deadlines,'guides':{k:v[3] for k,v in guides.items()}}
 home=(root/'home.html').read_text('utf-8-sig').replace('@config',compact(config)).replace('@feedback',feedback).replace('@skill',skill)
 home=home.replace('89 个项目、100 条',f'{len(rows)+len(approved)} 个项目、{100+len(approved)} 条').replace('@count',str(len(schools))).replace('@topics',''.join(f'<a href="{k}/">{v[0]}<span>↗</span></a>' for k,v in guides.items())).replace('@schools',''.join(f'<a href="{k}/">{v}</a>' for k,v in list(schools.items())[:12]))
 render('','大学生竞赛资料搜索 · 挑战杯、国创赛获奖名单和数学建模论文','按学校、关键词或奖项查 9,183 条获奖记录，找答辩 PPT、技术文档与论文全文，定位原始名单页码，分享给队友。免费免登录。',home)

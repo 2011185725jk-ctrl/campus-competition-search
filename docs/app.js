@@ -58,21 +58,62 @@ function prepare(r){
  r.core=fold(r.title+' '+r.school);
  return r;
 }
+// Route only checked school IDs and contest names. Never forward the search box.
+const campusInfo=Object.entries(config.deadlines||{});
+for(const [,campus]of campusInfo){
+ for(const a of campus.aliases.split(' ')){
+   if(a&&!/杯$/.test(a)&&!Object.hasOwn(aliases,fold(a)))aliases[fold(a)]=fold(campus.name);
+ }
+}
+function deadlineSchool(key){
+ const words=key.replace(/^(?:(?:20\d\d年?|请问|想查|查一下|查询|查|今年|的|国创赛|挑战杯|校赛|报名时间))+/u,'');
+ const full=campusInfo.filter(([,c])=>key.includes(fold(c.name)));
+ if(full.length===1)return full[0];
+ if(full.length||words.replace(/中国国际大学生创新大赛|大学生/g,'').includes('大学'))return null;
+ const matches=campusInfo.filter(([id,c])=>{
+   if(id==='cug'&&/北京|北地/.test(words))return false;
+   return [id,...c.aliases.split(' ')].some(v=>{
+     const part=fold(v);
+     if(!part||!words.startsWith(part))return false;
+     const after=words.slice(part.length);
+     if(/^[a-z]+$/.test(part))return !/^[a-z]/.test(after);
+     return !after||/^(?:的|第|20\d\d|[1-9]月|报名|大挑|国创|挑战杯|校赛|院赛|交|截止|创新大赛|中国国际|比赛|校内|答辩|时间|腾飞杯|厚技杯|求是杯|通知|什么时候|材料|申报)/.test(after)
+       ||(c.units||[]).some(unit=>fold(unit).startsWith(after)||after.startsWith(fold(unit)));
+   });
+ });
+ return matches.length===1?matches[0]:null;
+}
 function suggestDates(q){
- const box=$('datesHit');if(!box)return;
+ const box=$('datesHit');if(!box)return false;
  const key=fold(q),link=box.querySelector('a');
- const campus=Object.entries(config.deadlines||{}).find(([id,c])=>
-   [id,c.name,...c.aliases.split(' ')].some(alias=>key.includes(fold(alias))));
- const looking=/2027|交稿|截止|校赛|院赛|报名时间|腾飞杯|交件|日历/.test(key);
- box.hidden=!!selection||tab!=='all'||!q||(!looking&&!campus);
- if(box.hidden)return;
- link.href='deadlines/'+(campus?'#school='+campus[0]:'');
- link.textContent=(campus?campus[1].name+' · ':'')+'查 2027 校赛时间、材料和通知 →';
+ const campus=deadlineSchool(key);
+ const looking=/2027|交稿|截止|何时|什么时候|哪天|校赛|院赛|报名|交件|收件|日历|腾飞杯|厚技杯|求是杯/.test(key);
+ const wantsInnovation=/国创|中国国际大学生创新大赛/.test(key);
+ const wantsCup=/挑战杯|大挑|腾飞杯|厚技杯|求是杯/.test(key);
+ const contest=wantsInnovation===wantsCup?'':wantsInnovation?'国创赛':'挑战杯';
+ const otherYear=(key.match(/20\d{2}/g)||[]).some(y=>y!=='2027'&&y!=='2026');
+ const outside=otherYear||/数学建模|数模|cfa|互联网\+/.test(key)||$('award').value||$('year').value||
+   ($('event').value&&(!['国创赛','挑战杯'].includes($('event').value)||contest&&contest!==$('event').value));
+ box.hidden=!!selection||tab!=='all'||!q||!!outside||(!looking&&!campus);
+ if(box.hidden)return false;
+ const race=contest||$('event').value;
+ const absent=(!campus&&/大学|学院|北大|清华|南大|南邮|安理大|武大|浙大|苏大/.test(key.replace(/中国国际大学生创新大赛|大学生/g,'')))||
+   (campus&&race&&campus[1].events&&!campus[1].events.includes(race));
+ if(absent&&!looking){box.hidden=true;return false;}
+ const parts=[];
+ if(campus)parts.push('school='+campus[0]);
+ if(race&&(!campus||campus[1].events?.length>1))parts.push('contest='+(race==='国创赛'?'innovation':'cup'));
+ link.href='deadlines/'+(absent?'#extract':parts.length?'#'+parts.join('&'):'');
+ link.textContent=absent?'粘贴本校公开通知，在本机找日期 →':
+   (campus?campus[1].name+' · ':'')+'查 2027 '+(race||'校赛')+'时间、材料和通知 →';
+ if(!looking)return false;
+ return absent?'没有查到这所学校对应的校赛安排。可以用本校通知查日期。':
+   '校赛时间在交稿日历里。请先核对学院、组别和交件人。';
 }
 function search(){
  if(!byId)return;
  const q=$('q').value.trim(),event=$('event').value,award=$('award').value,year=$('year').value;
- suggestDates(q);
+ const dateHint=suggestDates(q);
  const words=q.replace(/国奖|国赛/g,' ').replace(/(挑战杯|国创赛|国创|路演|视频|数学建模|数模|一等奖|金奖|银奖|特等奖|答辩|全文|论文|ppt|20\d\d年?)/gi,' $1 ').split(/[\s,，、]+/).map(s=>fold(s.replace(/^(20\d\d)年$/,'$1'))).filter(Boolean).map(w=>Object.hasOwn(aliases,w)?aliases[w]:w);
  const pool=selection||rows;
  found=pool.filter(r=>{
@@ -96,7 +137,8 @@ function search(){
  if(firstAward&&found.filter(r=>r.kinds.includes('award')).every(r=>r.school===firstAward.school)){
   add($('status'),'a','　做本校选题卡 →',{href:'schoolcard/#start='+firstAward.id});
  }
- $('missing').hidden=found.length>0;
+ if(!found.length&&dateHint)$('status').textContent=dateHint;
+ $('missing').hidden=found.length>0||!!dateHint;
  if(/申报书|商业计划书/.test(q)||(!found.length&&/ppt|路演|答辩/i.test(q)))add($('status'),'a',' 查看原件与访问说明 →',{href:'originals/'});
  $('batch').hidden=!found.length||tab!=='saved'&&!selection;
  $('share').hidden=found.length>24;

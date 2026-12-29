@@ -132,6 +132,7 @@ def render(data, awards, feedback):
 <noscript>你可以直接展开下方条目核对校方通知。筛选、日期提取和下载需要启用 JavaScript。</noscript>
 <section id="datesTable" aria-label="校赛时间与要求">
 <div class="statusLine"><span id="matches" role="status">按通知所列日期排列</span><label hidden id="showLabel"><input type="checkbox" id="showPast" autocomplete="off">含已过日期</label></div>
+<p class="rules" hidden role="status" id="relatedNotice">没有查到单列的报名日。以下是相关安排，请打开通知核对本轮要做什么。</p>
 <p class="rules">北京时间。「日前」按原文保留，没写具体时刻时请提前确认。学院报送一般晚于学生交件。</p>
 <div class="cols" aria-hidden="true"><span>交件或答辩日期</span><span>学校和范围</span><span>比赛和环节</span><i></i></div>
 <div id="allSlots">{rows}</div>

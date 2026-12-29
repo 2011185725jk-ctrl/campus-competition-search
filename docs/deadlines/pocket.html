@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Jp+K2IdL9IyiN/x/wf36s822xMSVYQp8CqBLymQo78o=' 'sha256-607urDr4rQS+VUxwqObjaRW7EmhPHKc85k2+amaVKA4='; style-src 'sha256-bZVrMr0mWgOcBNWiE95KYhv8HENLVgmu3fodnzZwsfM='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Jp+K2IdL9IyiN/x/wf36s822xMSVYQp8CqBLymQo78o=' 'sha256-I29V5cweZm0OJXaBOkT+CMGkkc+mXUuZhD2OTo/XZ1E='; style-src 'sha256-bZVrMr0mWgOcBNWiE95KYhv8HENLVgmu3fodnzZwsfM='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>赛寻 · 2027 校赛交稿日历（离线版）</title><style>/* A type-led timetable. All notices and references can be read without JS. */
 #agenda{--wine:#9b371b;--green:#123f41;--rust:#a43b1d;--dust:#586965;--rule:#c5cfc4;--row:28% 42% 1fr 30px;--serif:Georgia,"Source Han Serif SC","Songti SC","STZhongsong",SimSun,serif;color:#193535;overflow-wrap:anywhere;line-height:1.55}
 #agenda [hidden]{display:none!important}
@@ -304,6 +304,7 @@ button:disabled{opacity:.42;cursor:not-allowed}.workbench{margin-bottom:90px}#en
 <noscript>你可以直接展开下方条目核对校方通知。筛选、日期提取和下载需要启用 JavaScript。</noscript>
 <section id="datesTable" aria-label="校赛时间与要求">
 <div class="statusLine"><span id="matches" role="status">按通知所列日期排列</span><label hidden id="showLabel"><input type="checkbox" id="showPast" autocomplete="off">含已过日期</label></div>
+<p class="rules" hidden role="status" id="relatedNotice">没有查到单列的报名日。以下是相关安排，请打开通知核对本轮要做什么。</p>
 <p class="rules">北京时间。「日前」按原文保留，没写具体时刻时请提前确认。学院报送一般晚于学生交件。</p>
 <div class="cols" aria-hidden="true"><span>交件或答辩日期</span><span>学校和范围</span><span>比赛和环节</span><i></i></div>
 <div id="allSlots"><details class="slot direct" id="hust-energy">
@@ -3029,14 +3030,34 @@ var qrcode = function() {
     if(!remain)past.checked=true;
     scope.classList.toggle('archived',!remain);
   }
+  // Match a school and an event separately, even when the query has no spaces.
+  // Never label a recommendation or a materials check as a registration deadline.
+  const index=new Map(rows.map(r=>[r.id,[r.school,...schools[r.school].aliases.split(' '),name(r),r.contest,
+    r.task,r.unit,mode[r.who],r.date,stamp(r),...r.requirements].map(fold).join(' ')]));
+  const names=[...new Set(Object.values(schools).flatMap(c=>[c.name,...c.aliases.split(' ')]))]
+    .filter(x=>x.length>1).sort((a,b)=>b.length-a.length);
+  const knownSchool=new RegExp(names.map(s=>s.normalize('NFKC').replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'giu');
+  function readQuery(input){
+    const text=input.normalize('NFKC').replace(/^(?:请问|想查|查一下|查询|查)/u,'').replace(/中国国际大学生创新大赛|创新大赛|国创(?!赛)/gu,'国创赛')
+      .replace(/大挑(?!战杯)/gu,'挑战杯')
+      .replace(/(?:20\d\d年)?\d{1,2}月\d{1,2}号/g,v=>v.slice(0,-1)+'日')
+      .replace(knownSchool,(word,at,s)=>at&&/[\p{L}]/u.test(s[at-1])?word:' '+word+' ')
+      .replace(/([0-9]{4})年?(?![0-9])/g,' $1 ')
+      .replace(/(国创赛|挑战杯|附件\s*[0-9]+|申报书|商业计划书|PPT|报名|答辩|摸底|推荐|选拔|报送|作品申报)/gi,' $1 ')
+      .replace(/什么时候交|什么时候|何时|哪一天|哪天|几号|截止日期|截止时间|校赛时间|时间|日历|日期|院赛|校赛|交稿|交件|收件|截止|通知|怎么报/g,' ');
+    const terms=text.split(/[\s,，、]+/).map(fold).filter(s=>s&&!['的','前','在','是','交','查','吗','啊'].includes(s));
+    return {terms:terms.filter(s=>s!=='报名'),signup:terms.includes('报名')};
+  }
   function render(){
-    const terms=query.value.normalize('NFKC').trim().split(/[\s,，、]+/).map(fold).filter(Boolean);
+    const {terms,signup}=readQuery(query.value);
+    const candidates=rows.filter(r=>(!race.value||r.contest===race.value)&&(!role.value||direct(r)===(role.value==='team'))
+      &&(!showSchool||r.school===showSchool)&&terms.every(s=>index.get(r.id).includes(s)));
+    const registrations=signup?candidates.filter(r=>r.task.includes('报名')):[];
+    const related=signup&&!registrations.length&&candidates.length>0;
+    const visible=new Set(registrations.length?registrations:candidates);
     let n=0,expired=0;
     for(const r of rows){
-      const words=[r.school,...schools[r.school].aliases.split(' '),name(r),r.contest,r.task,r.unit,mode[r.who],
-        r.date,stamp(r),r.contest==='国创赛'?'中国国际大学生创新大赛':'大挑',...r.requirements].concat([name(r)+r.unit,name(r)+r.contest,...[r.school,...schools[r.school].aliases.split(' ')].flatMap(a=>[a+r.contest,a+r.unit])]).map(fold).join(' ');
-      const skip=!!(race.value&&r.contest!==race.value||role.value&&direct(r)!==(role.value==='team')
-        ||showSchool&&r.school!==showSchool||!terms.every(s=>words.includes(s)));
+      const skip=!visible.has(r);
       const old=timeState(r).expired;
       if(old&&!skip)expired++;
       const d=el(r.id);
@@ -3044,6 +3065,8 @@ var qrcode = function() {
       if(!d.hidden)n++;
     }
     el('matches').textContent=n+' 个时间点'+(past.checked&&expired?' · 已过 '+expired+' 个':'');
+    const clarification=el('relatedNotice');
+    if(clarification)clarification.hidden=!n||!related;
     el('none').hidden=!!n;
     if(!n&&expired&&!past.checked)el('matches').textContent='有 '+expired+' 个已过日期';
   }
@@ -3063,11 +3086,14 @@ var qrcode = function() {
       el('extract').open=true;move(el('extract'),el('extract').querySelector('summary'));return;
     }
     if(key==='help'){move(el('help'));return;}
-    const school=key.startsWith('school=')?key.slice(7):'';
+    const params=new URLSearchParams(key);
+    const school=params.get('school'),contest=params.get('contest');
     clear();
-    if(school&&Object.hasOwn(schools,school)){
-      showSchool=school;query.value=schools[school].name;
-      if(!rows.some(r=>r.school===school&&!timeState(r).expired))past.checked=true;
+    if((!school||Object.hasOwn(schools,school))&&(!contest||['cup','innovation'].includes(contest))&&(school||contest)){
+      if(school){showSchool=school;query.value=schools[school].name;}
+      if(contest)race.value=contest==='cup'?'挑战杯':'国创赛';
+      const candidates=rows.filter(r=>(!school||r.school===school)&&(!contest||r.contest===race.value));
+      if(candidates.length&&candidates.every(r=>timeState(r).expired))past.checked=true;
       render();move(el('lookup'));return;
     }
     const row=byId.get(key);
@@ -3240,7 +3266,7 @@ var qrcode = function() {
     resetNote();
     const text=raw.value.normalize('NFKC').slice(0,12000);
     if(!text.trim()){status.textContent='请先粘贴通知中写明时间的几行。';raw.focus();return;}
-    const rx=/(?:^|[^\d])((?:(20\d\d)\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*[日号]|(20\d\d)[-/.](\d{1,2})[-/.](\d{1,2})(?![\d/.]))(?:\s*(?:[（(]周[一二三四五六日天][）)])?\s*((?:[01]?\d|2[0-3]):[0-5]\d|24:00)(?!\d))?/gu;
+    const rx=/(?:^|[^\d])((?:(20\d\d)\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*[日号]|(20\d\d)[-/.](\d{1,2})[-/.](\d{1,2})(?![\d/.]))(?:\s*(?:[（(]周[一二三四五六日天][）)])?\s*((?:(?:凌晨|上午|中午|下午|晚上)\s*)?(?:(?:[01]?\d|2[0-3]):[0-5]\d|24:00|(?:[01]?\d|2[0-3]|[一二三四五六七八九十两]{1,3})[时点](?:[0-5]?\d分?|半)?|24时))(?!\d))?/gu;
     let count=0;
     for(const m of text.matchAll(rx)){
       const year=m[2]||m[5],month=Number(m[3]||m[6]),date=Number(m[4]||m[7]);

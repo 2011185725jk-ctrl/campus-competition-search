@@ -56,9 +56,26 @@ async function download(p,sel,name){
  await p.fill('#campusQuery','西交大');assert.equal(await count(),2);
  await p.fill('#campusQuery','二工大国创赛');assert.equal(await count(),2);
  await p.fill('#campusQuery','华科 电信'.replace('电信','通信'));assert.equal(await count(),1);
+ for(const [text,n] of [
+  ['西安交大腾飞杯报名',1],['上海二工大国创赛报名时间',2],['中山大学',0],
+  ['山大国创赛报名时间',3],['山大管理学院附件4',2],['1月8号',4],
+  ['上海第二工业大学集成电路学院国创赛',1],['华科挑战杯',2],['西安交大 腾飞杯 2027',2],
+  ['请问西交大腾飞杯什么时候报名',1],['国创赛',6],['大挑',20],['2027-01-03',2],
+  ['中国地质大学（北京）',0],['中国地质大学（武汉）',1]
+ ]){
+   await p.fill('#campusQuery',text);assert.equal(await count(),n,text);
+   assert.equal(await p.locator('#relatedNotice').isVisible(),text==='山大国创赛报名时间',text);
+ }
+ await p.goto(base+'#school=sspu&contest=innovation');await p.waitForFunction(()=>document.querySelector('#chooseContest').value==='国创赛');
+ assert.equal(await count(),2);await bounds(p);
+ await p.goto(base+'#contest=cup');await p.waitForFunction(()=>document.querySelector('#chooseContest').value==='挑战杯');
+ assert.equal(await count(),20);
  await p.click('#clearSearch');
  await p.click('#extract summary');await p.click('#tryNote');
  assert.equal(await p.locator('#snippets li').count(),2);assert((await p.locator('#snippets').innerText()).includes('年份待确认'));
+ await p.fill('#sourceNote','2027年1月3日18时前交学院。1月6日（周三）下午六点半截止。2027年1月8日24时提交。2月1日16时30分。');
+ await p.click('#scanNote');
+ assert.deepEqual(await p.locator('#snippets li b').allTextContents(),['2027 年 1 月 3 日 18时','年份待确认 · 1 月 6 日 下午六点半','2027 年 1 月 8 日 24时','年份待确认 · 2 月 1 日 16时30分']);
  const secret='ZZTECH-SENSITIVE';
  await p.fill('#sourceNote',secret+' <img src="https://invalid.invalid/"> 2027年1月3日18:00 院内。2027-01-11 校级。02月30日。2027年2月29日。2032年2月29日。2027年2月3号 24:00。');
  await p.click('#scanNote');
@@ -112,9 +129,21 @@ async function download(p,sel,name){
  await late.close();
  const nojs=await setup(b,390,undefined,false);await nojs.goto(base);await nojs.click('#xjtu-sign summary');assert(await nojs.locator('#xjtu-sign .refs a').first().isVisible());await nojs.close();
  const h=await setup(b,390);await h.goto(site);await h.waitForSelector('#list article');
- await h.fill('#q','西安交大 腾飞杯 2027');await h.waitForSelector('#datesHit a');
+ for(const [q,expect] of [
+  ['山东大学','deadlines/#school=sdu'],['中山大学',null],['燕山大学',null],['东华理工大学',null],['中国地质大学（北京）',null],
+  ['中国地质大学（北京）国创赛报名','deadlines/#extract'],['2024山东大学挑战杯',null],['history',null],['山大数学建模',null],
+  ['山大国创赛报名时间','deadlines/#school=sdu&contest=innovation'],['山大管理学院国创赛','deadlines/#school=sdu&contest=innovation'],
+  ['西安交大腾飞杯报名','deadlines/#school=xjtu'],['西安交通大学国创赛截止','deadlines/#extract'],
+  ['上海二工大国创赛报名时间','deadlines/#school=sspu&contest=innovation'],['挑战杯校赛截止','deadlines/#contest=cup']
+ ]){
+  await h.fill('#q',q);await h.waitForTimeout(330);
+  const a=h.locator('#datesHit a');
+  assert.equal(await a.isVisible()?await a.getAttribute('href'):null,expect,q);
+  if(expect&&/报名|截止/.test(q))assert(!(await h.locator('#status').innerText()).includes('未找到匹配资料'),q);
+ }
+ await h.fill('#q','西安交大 腾飞杯 2027');await h.waitForFunction(()=>document.querySelector('#datesHit a').getAttribute('href')==='deadlines/#school=xjtu');await h.waitForSelector('#datesHit a');
  assert.equal(await h.locator('#datesHit a').getAttribute('href'),'deadlines/#school=xjtu');
- await h.click('#datesHit a');await h.waitForSelector('#xjtu-sign');assert.equal(await h.locator('.slot:visible').count(),2);
+ await h.click('#datesHit a');await h.waitForSelector('#lookup');assert.equal(await h.locator('.slot:visible').count(),2);
  await h.close();assert.deepEqual([...csp,...net,...errors],[]);console.log('PASS');
  }finally{await b.close()}
 })().catch(err=>{console.error(err,csp,net,errors);process.exitCode=1;});
