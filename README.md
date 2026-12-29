@@ -8,6 +8,8 @@
 
 **[查 2027 校赛交稿日历](https://2011185725jk-ctrl.github.io/campus-competition-search/deadlines/)**　[西安交大腾飞杯](https://2011185725jk-ctrl.github.io/campus-competition-search/deadlines/#xjtu-sign)的报名和交作品相隔一个多月。[上海二工大集成电路学院](https://2011185725jk-ctrl.github.io/campus-competition-search/deadlines/#sspu-ic)的国创赛收件日期比校级通知早了 8 天。按学院看清单、存一张带校方出处的图，也能从自己的通知里找日期。仅整理部分校院公开安排，请核对后续通知。
 
+**[学校不在列表里？用自己的通知做日历](https://2011185725jk-ctrl.github.io/campus-competition-search/deadlines/#extract)**　贴几行去掉个人信息的公开通知，挑出自己要报名、交材料和答辩的日期。遇到没写年份的日期要手动补齐。核对后下载 `.ics`，导入日历，提前一天检查。文件里只有日期和固定动作，不含通知原文。
+
 **[选三项，做一张本校选题卡](https://2011185725jk-ctrl.github.io/campus-competition-search/schoolcard/)**　输入学校，挑选一到三个项目。卡片标明赛事、奖项和名单页码，队友扫码就能打开同一组原始出处。试试[南邮](https://2011185725jk-ctrl.github.io/campus-competition-search/schoolcard/#start=g25-56)、[西安交大](https://2011185725jk-ctrl.github.io/campus-competition-search/schoolcard/#start=g25-226)或[苏大](https://2011185725jk-ctrl.github.io/campus-competition-search/schoolcard/#start=g25-96)。仅统计收录范围，未合并不同校名，不作为排名或获奖证明。
 
 **给下一届留一句话**　如果再答辩一次，你会改哪一页？[做一张手记卡](https://2011185725jk-ctrl.github.io/campus-competition-search/studio/) · [English](https://2011185725jk-ctrl.github.io/campus-competition-search/studio-en/) · [下载征稿海报](https://2011185725jk-ctrl.github.io/campus-competition-search/invite.png)
@@ -59,7 +61,7 @@
 
 更新数据后使用 Python 3.10+ 执行 `python build.py` 和 `python check.py`。浏览器回归测试需 Node.js、Playwright 和 Chromium，运行 `node smoke.cjs`，可通过环境变量 `BROWSER_PATH` 指定本机浏览器。
 
-校赛日历的来源和核对日期放在 [schedule.json](schedule.json)，日期按北京时间解释。校级、学院报送、个人提交与答辩分别标注。早一天的复核日由赛寻建议，只在学生或答辩条目中生成。通知有变时保留同一事项的链接编号，复核限定条件和新日期，按需更新示例与分享预览，再重新构建。[离线版](https://2011185725jk-ctrl.github.io/campus-competition-search/deadlines/pocket.html)不自动更新。运行 `node schedule-smoke.cjs` 可检查手机端、链接、粘贴隐私、图片、日历和过期状态。测试冻结日期用于重现当时的页面，增删公告后记得复核相应样例。
+校赛日历的来源和核对日期放在 [schedule.json](schedule.json)，日期按北京时间解释。校级、学院报送、个人提交与答辩分别标注。早一天的复核日由赛寻建议，内置条目只给学生提交或入围答辩提供导出。自行粘贴的通知只导出手动确认过的日期和预设动作。通知有变时保留同一事项的链接编号，复核限定条件和新日期，按需更新示例与分享预览，再重新构建。[离线版](https://2011185725jk-ctrl.github.io/campus-competition-search/deadlines/pocket.html)不自动更新。运行 `node schedule-smoke.cjs` 可检查手机端、链接、粘贴隐私、图片、日历和过期状态。`node notice-smoke.cjs` 还检查个人复核日的年份、去重、清空输入、离线使用和导出内容。测试冻结日期用于重现当时的页面，增删公告后记得复核相应样例。
 
 初始数据取自 [竞赛助手 v11.4.1 的公开索引](https://github.com/2011185725jk-ctrl/write-competition-application/tree/73deadeb3bf267c0c6952dfb844ac4b3513cae84/docs)。entries.json 记录项目来源，info.json 记录名单发布方和原文件摘要，roster.json 按来源、页码、奖项、学校、题名、地区标志排列。每份名单的行序用于分享链接，更新请保留现有顺序，新增届次使用新来源编号，并核对构建脚本中的计数。
 

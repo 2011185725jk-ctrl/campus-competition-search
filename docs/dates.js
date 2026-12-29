@@ -1,4 +1,4 @@
-/* Only pre-reviewed public entries can be shared or added to a calendar. */
+/* Public sharing uses reviewed entries only. Personal exports contain fixed actions and verified dates. */
 (() => {
   'use strict';
   const el=id=>document.getElementById(id);
@@ -195,21 +195,30 @@
     }
     return out;
   }
+  // Common serializer. Accept reviewed public records, or validated dates and
+  // a fixed task label. The free-text notice never enters an event or a URL.
+  function saveDays(events,filename){
+    const stamp=new Date().toISOString().replace(/[-:]|\.\d{3}/g,'');
+    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Saixun//Campus checklist//ZH','CALSCALE:GREGORIAN'];
+    for(const entry of events){
+      const iso=entry.date.replaceAll('-','');
+      lines.push('BEGIN:VEVENT','UID:check-'+entry.id+'-'+entry.date+'@2011185725jk-ctrl.github.io',
+        'DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+prior(entry).replaceAll('-',''),'DTEND;VALUE=DATE:'+iso,
+        'TRANSP:TRANSPARENT','SUMMARY:'+escapeICS(entry.title),'DESCRIPTION:'+escapeICS(entry.description));
+      if(entry.source)lines.push('URL:'+entry.source);
+      lines.push('END:VEVENT');
+    }
+    lines.push('END:VCALENDAR','');
+    const content=lines.map(foldLine).join('\r\n');
+    download(new Blob([content],{type:'text/calendar;charset=utf-8'}),filename);
+  }
   function calendar(r){
     if(!direct(r)||dateCN()>=r.date){tell('复核日已过，请直接查看原通知。');return;}
     const start=prior(r);
-    const content=[
-      'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Saixun//Campus checklist//ZH','CALSCALE:GREGORIAN','BEGIN:VEVENT',
-      'UID:check-'+r.id+'-'+r.date+'@2011185725jk-ctrl.github.io',
-      'DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d{3}/g,''),
-      'DTSTART;VALUE=DATE:'+start.replaceAll('-',''),
-      'DTEND;VALUE=DATE:'+r.date.replaceAll('-',''),
-      'TRANSP:TRANSPARENT',
-      'SUMMARY:'+escapeICS('提前核对 · '+name(r)+' · '+r.unit+' · '+r.contest+' '+r.task),
-      'DESCRIPTION:'+escapeICS('今天是提前一天的复核日。请以最新院校通知为准，日历不会自动更新。\n'+practiceText(r)),
-      'URL:'+r.source,'END:VEVENT','END:VCALENDAR',''
-    ].map(foldLine).join('\r\n');
-    download(new Blob([content],{type:'text/calendar;charset=utf-8'}),'提前核对-'+r.id+'-'+start+'.ics');
+    saveDays([{id:r.id,date:r.date,source:r.source,
+      title:'提前核对 · '+name(r)+' · '+r.unit+' · '+r.contest+' '+r.task,
+      description:'今天是提前一天的复核日。请以最新院校通知为准，日历不会自动更新。\n'+practiceText(r)
+    }],'提前核对-'+r.id+'-'+start+'.ics');
     tell('已生成 '+start+' 的全天复核文件，需手动导入。不会自动同步。');
   }
   function poster(r){
@@ -286,11 +295,93 @@
     }
   }
 
-  /* Date spotting only. No pasted text can reach poster(), calendar(), a URL or storage. */
+  // Personal planning is opt-in. The plain-text preview below is the only
+  // place that can display excerpts. All state is lost on edit or page exit.
   const raw=el('sourceNote'),output=el('snippets'),status=el('scanState');
+  const choices=[],plan=el('plan'),confirm=el('confirmDays'),save=el('savePlan');
+  const actions=new Map([['sign','团队报名'],['submit','提交材料'],['defend','参加答辩']]);
+  let approved='';
   function resetNote(){
+    choices.length=0;approved='';
     output.replaceChildren();status.textContent='';
+    el('reviewDays').replaceChildren();el('planStatus').textContent='';
+    confirm.checked=false;save.disabled=true;el('planActions').hidden=true;plan.hidden=true;
   }
+  function offerDate(li,year,month,date){
+    const wrap=document.createElement('div'),action=document.createElement('select'),label=document.createElement('label');
+    const name='第 '+(choices.length+1)+' 处';
+    wrap.className='choice';li.append(wrap);
+    action.autocomplete='off';action.setAttribute('aria-label',name+'由谁做什么');
+    for(const [id,title] of [['','先跳过'],...actions,['office','校院报送，不加入']]){
+      action.add(new Option(title,id));
+    }
+    action.value='';label.append('这一步',action);wrap.append(label);
+    action.addEventListener('change',previewPlan);
+    let input=null;
+    if(!year){
+      const y=document.createElement('label');
+      input=document.createElement('input');input.type='text';input.inputMode='numeric';
+      input.autocomplete='off';input.placeholder='填写年份';input.maxLength=4;
+      input.setAttribute('aria-label',name+'原文缺少的年份');input.addEventListener('input',previewPlan);
+      y.append('年份',input);y.hidden=true;wrap.append(y);
+    }
+    const error=document.createElement('span');
+    error.className='warning';error.hidden=true;wrap.append(error);
+    choices.push({year,month,date,action,input,error});
+  }
+  function readPlan(){
+    const items=new Map();
+    let invalid=0,duplicates=0;
+    for(const c of choices){
+      const id=c.action.value,selected=actions.has(id);
+      if(c.input)c.input.parentElement.hidden=!selected;
+      c.error.hidden=true;c.error.textContent='';
+      if(!selected)continue;
+      const fail=msg=>{c.error.hidden=false;c.error.textContent=msg;invalid++;};
+      const year=c.year||c.input.value.normalize('NFKC').trim();
+      if(!/^20\d{2}$/.test(year)){fail('通知没写年份。核实后填四位数字。');continue;}
+      const d=new Date(Date.UTC(Number(year),c.month-1,c.date));
+      if(d.getUTCMonth()!==c.month-1){fail('当年没有这个日期。请回看原通知。');continue;}
+      const iso=d.toISOString().slice(0,10);
+      if(iso<=dateCN()){fail('复核日已过。请改选其他日期或跳过。');continue;}
+      const key=iso+'-'+id;
+      if(items.has(key))duplicates++;
+      items.set(key,{date:iso,id:'personal-'+id,title:'提前核对 · '+actions.get(id),
+        description:iso+' 前核对「'+actions.get(id)+'」的材料和时间。具体时刻请查本校最新通知。此项不会自动更新。'});
+    }
+    const events=[...items.values()].sort((a,b)=>a.date.localeCompare(b.date));
+    const key=JSON.stringify(events.map(v=>[v.id,v.date]));
+    return {events,invalid,duplicates,key};
+  }
+  function previewPlan(){
+    const {events,invalid,duplicates,key}=readPlan();
+    const box=el('reviewDays');box.replaceChildren();
+    confirm.checked=false;save.disabled=true;approved='';
+    el('planStatus').textContent='';
+    for(const ev of events){
+      const line=document.createElement('div'),b=document.createElement('strong'),when=document.createElement('span');
+      b.textContent=prior(ev)+'　'+ev.title;
+      when.textContent='按 '+ev.date+' 提前一天';
+      line.append(b,when);box.append(line);
+    }
+    if(duplicates)box.append('同日同一动作合并为一项。');
+    if(invalid)box.append('有 '+invalid+' 处日期需要核实。请修改或选“先跳过”。');
+    if(!events.length&&!invalid)box.textContent='可以只选报名或交稿。校院报送不会加入个人日历。';
+    const ok=events.length>0&&!invalid;
+    el('planActions').hidden=!ok;
+    if(ok)approved=key;
+    save.textContent='下载 '+events.length+' 个复核日';
+  }
+  confirm.addEventListener('change',()=>{save.disabled=!confirm.checked||!approved;});
+  save.addEventListener('click',()=>{
+    const {events,invalid,key}=readPlan();
+    if(!confirm.checked||!events.length||invalid||approved!==key){previewPlan();return;}
+    try{
+      saveDays(events,'校赛复核日-'+events[0].date+'.ics');
+      el('planStatus').textContent='已生成日历文件。导入前可检查动作和日期，不要重复导入。';
+      confirm.checked=false;save.disabled=true;
+    }catch{el('planStatus').textContent='当前浏览器不支持下载，请按上方的日期手动记下。';}
+  });
   function parseNote(){
     resetNote();
     const text=raw.value.normalize('NFKC').slice(0,12000);
@@ -307,8 +398,9 @@
       const after=text.slice(j).split(/[\n。；！？]/u)[0].slice(0,52);
       const li=document.createElement('li'),b=document.createElement('b'),mark=document.createElement('mark');
       b.textContent=(year?year+' 年':'年份待确认 ·')+' '+month+' 月 '+date+' 日'+(m[8]?' '+m[8]:'');
-      mark.textContent=text.slice(i,j);li.append(b,before,mark,after);output.append(li);
+      mark.textContent=text.slice(i,j);li.append(b,before,mark,after);offerDate(li,year,month,date);output.append(li);
     }
+    if(count){plan.hidden=false;previewPlan();}
     status.textContent=count?(count>40?'仅列出前 40 处':'找到了 '+count+' 处日期')+'。请按原文区分报名、学院报送和评审。检查年份、起止范围和具体时刻。':'未找到完整月日。可以试试“1 月 5 日”或“2027-01-05”。';
   }
   function wipe(){raw.value='';resetNote();}

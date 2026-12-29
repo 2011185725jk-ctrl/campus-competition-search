@@ -19,11 +19,21 @@
 <div class="quick"><span>试试</span><button data-school="xjtu">西安交大</button><button data-school="sdu">山大</button><button data-school="sspu">上海二工大</button><button data-school="hust">华科</button><button id="clearSearch">清除筛选</button></div>
 </div>
 <details id="extract" hidden>
-<summary>没找到学校？从自己的通知里找日期 <span aria-hidden="true">＋</span></summary>
-<div class="parse"><p>只粘贴公开通知的相关几行，请先去掉姓名、群号和联系方式。工具在本机找明确的月日，不推断年份或替你判断截止时间。</p>
+<summary>从本校通知找日期，做复核日历 <span aria-hidden="true">＋</span></summary>
+<div class="parse"><p>没有收录你的学校也能用。只贴公开通知中写着日期的几行，去掉姓名、群号和联系方式。日期在本机提取，请按原文确认年份和交件人。</p>
 <label for="sourceNote">通知片段</label><textarea id="sourceNote" autocomplete="off" spellcheck="false" maxlength="12000" rows="4" placeholder="例如，参赛队请在 1 月 6 日前交系里。1 月 12 日学院统一推荐。"></textarea>
 <div><button id="scanNote" type="button">找出日期</button> <button id="tryNote" type="button">填入虚构示例</button> <button id="eraseNote" type="button">清空</button></div>
-<p role="status" id="scanState"></p><ol id="snippets"></ol></div>
+<p role="status" id="scanState"></p><ol id="snippets"></ol>
+<section id="plan" hidden aria-labelledby="planHead">
+<h3 id="planHead">提前一天，给自己留个复核日</h3>
+<p>从上面选出自己要做的事。日历只写所选动作和日期，不含原文、学校、具体时刻或链接。导入后请在自己的日历里核对，变更需手动修改。</p>
+<div id="reviewDays" aria-live="polite"></div>
+<div id="planActions" hidden>
+<label class="confirm"><input type="checkbox" id="confirmDays" autocomplete="off">我已对照最新通知确认日期、年份和分工。</label>
+<button type="button" id="savePlan" disabled>下载复核日历</button><small>全天事项 · .ics 文件，需自行导入</small></div>
+<p role="status" id="planStatus"></p>
+</section>
+</div>
 </details>
 <noscript>你可以直接展开下方条目核对校方通知。筛选、日期提取和下载需要启用 JavaScript。</noscript>
 <section id="datesTable" aria-label="校赛时间与要求">
@@ -348,7 +358,8 @@
 <div class="teamNote" id="help"><h2>把交稿日带去组会</h2>
 <p>勾选只在当前页有效。转发的图片和文字只含本站整理的公开信息，不带勾选、搜索词或粘贴的内容。过期条目仅供回查。</p>
 <p>“存复核日”下载一份日历文件。导入后会在通知所列日期的前一天安排全天核对，提醒由你的日历设置决定。日期变动后请手动更新。</p>
-<p>仅整理部分校赛和院赛。请先核实所在院系、参赛资格、材料模板及当届 AI 使用规则。若有变更，<a href="https://github.com/2011185725jk-ctrl/campus-competition-search/issues/new?template=feedback.md" rel="noreferrer">在 GitHub 留一条公开纠错 ↗</a>，只附校方公开网址和变更位置。请勿上传报名表或个人信息。</p>
+<p>仅整理部分校赛和院赛。请先核实所在院系、参赛资格、材料模板及当届 AI 使用规则。若有变更，请附校方公开网址和变更位置。请勿上传报名表或个人信息。</p>
+<p>哪一步帮你省了时间？哪一步没看懂？可以<a href="https://github.com/2011185725jk-ctrl/campus-competition-search/issues/new?template=feedback.md" rel="noreferrer">在 GitHub 反馈或纠错 ↗</a>。需要登录，内容公开。网站不会代你提交。</p>
 <a href="../">查往届获奖名单与项目原件 →</a></div>
 <div id="message" hidden role="status"></div>
 <dialog id="copyBox"><h2>给队友的消息</h2><textarea readonly aria-label="可手动复制的公开文字"></textarea><button type="button">关闭</button></dialog>
