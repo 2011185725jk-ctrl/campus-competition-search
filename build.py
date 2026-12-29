@@ -175,6 +175,8 @@ for slug,school in schools.items():
  n=sum('国创赛' in x['event'] for x in group)
  desc=f'本库收录{school}国创赛 {n} 条、挑战杯 {len(group)-n} 条获奖记录。仅覆盖已整理的届次与赛道，按名单顺序列出。页码从 PDF 首页算起。'
  entry=f'<p><a href="../schoolcard/#start={group[0]["id"]}">做{e(school)}选题卡 →</a>　<a href="../schools/">查看其他学校 →</a></p>'
+ if slug=='njust' and school=='南京理工大学':
+  entry+='<p>友情链接　<a href="https://manual.njust.wiki/" rel="noopener noreferrer" target="_blank">南京理工大学生存手册 ↗</a>　入学准备与校园生活指南</p>'
  if school in dated:
   entry+=f'<p><a href="../deadlines/#school={dated[school]}">2027 校赛日历 · 查已整理的{e(school)}通知和交件要求 →</a></p>'
  guide(slug,school+'挑战杯与国创赛获奖项目查询',desc,entry+''.join(line(x) for x in allrows if x['school']==school),'school='+slug)

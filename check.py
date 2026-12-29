@@ -84,6 +84,9 @@ for slug,label,count in schools:
     page=(docs/slug/'index.html').read_text('utf8')
     matches=re.findall(r'href="\.\./schoolcard/#start=([^"]+)"',page)
     assert len(matches)==1 and ids[matches[0]]['school']==unescape(label),slug
+    assert page.count('href="https://manual.njust.wiki/"')==int(slug=='njust'),slug
+    if slug=='njust':
+        assert '南京理工大学生存手册' in page and 'rel="noopener noreferrer"' in page
     assert int(count)==counts[unescape(label)]
 assert (docs/'vendor/qrcode-LICENSE.txt').is_file()
 assert (docs/'schoolcard/preview.png').is_file()
